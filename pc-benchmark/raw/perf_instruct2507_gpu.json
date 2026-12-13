@@ -1,0 +1,144 @@
+{
+  "datetime_utc": "2026-12-10T22:08:43.282049+00:00",
+  "model": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\pc-benchmark\\models\\Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "backend": "gpu",
+  "command": [
+    "pc-benchmark\\engine\\cuda\\llama-bench.exe",
+    "-m",
+    "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\pc-benchmark\\models\\Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "-p",
+    "128",
+    "-n",
+    "32",
+    "-r",
+    "2",
+    "-t",
+    "6",
+    "-ngl",
+    "99",
+    "-o",
+    "json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 19.96,
+  "stopped_reason": null,
+  "gpu_before": {
+    "used_mib": 1017,
+    "free_mib": 4939,
+    "utilization_percent": 4
+  },
+  "gpu_peak_used_mib": 3615,
+  "gpu_min_free_mib": 2341,
+  "gpu_samples": [
+    {
+      "used_mib": 1017,
+      "free_mib": 4939,
+      "utilization_percent": 4,
+      "elapsed_seconds": 0.08
+    },
+    {
+      "used_mib": 1086,
+      "free_mib": 4870,
+      "utilization_percent": 4,
+      "elapsed_seconds": 1.97
+    },
+    {
+      "used_mib": 3462,
+      "free_mib": 2494,
+      "utilization_percent": 25,
+      "elapsed_seconds": 3.03
+    },
+    {
+      "used_mib": 3590,
+      "free_mib": 2366,
+      "utilization_percent": 11,
+      "elapsed_seconds": 4.09
+    },
+    {
+      "used_mib": 3595,
+      "free_mib": 2361,
+      "utilization_percent": 5,
+      "elapsed_seconds": 5.15
+    },
+    {
+      "used_mib": 3595,
+      "free_mib": 2361,
+      "utilization_percent": 6,
+      "elapsed_seconds": 6.2
+    },
+    {
+      "used_mib": 3594,
+      "free_mib": 2362,
+      "utilization_percent": 11,
+      "elapsed_seconds": 7.26
+    },
+    {
+      "used_mib": 3594,
+      "free_mib": 2362,
+      "utilization_percent": 18,
+      "elapsed_seconds": 8.32
+    },
+    {
+      "used_mib": 3612,
+      "free_mib": 2344,
+      "utilization_percent": 27,
+      "elapsed_seconds": 9.39
+    },
+    {
+      "used_mib": 3612,
+      "free_mib": 2344,
+      "utilization_percent": 25,
+      "elapsed_seconds": 10.45
+    },
+    {
+      "used_mib": 3590,
+      "free_mib": 2366,
+      "utilization_percent": 22,
+      "elapsed_seconds": 11.52
+    },
+    {
+      "used_mib": 3607,
+      "free_mib": 2349,
+      "utilization_percent": 23,
+      "elapsed_seconds": 12.56
+    },
+    {
+      "used_mib": 3590,
+      "free_mib": 2366,
+      "utilization_percent": 22,
+      "elapsed_seconds": 13.62
+    },
+    {
+      "used_mib": 3594,
+      "free_mib": 2362,
+      "utilization_percent": 22,
+      "elapsed_seconds": 14.66
+    },
+    {
+      "used_mib": 3615,
+      "free_mib": 2341,
+      "utilization_percent": 24,
+      "elapsed_seconds": 15.71
+    },
+    {
+      "used_mib": 3615,
+      "free_mib": 2341,
+      "utilization_percent": 29,
+      "elapsed_seconds": 16.76
+    },
+    {
+      "used_mib": 3559,
+      "free_mib": 2397,
+      "utilization_percent": 28,
+      "elapsed_seconds": 17.87
+    },
+    {
+      "used_mib": 1035,
+      "free_mib": 4921,
+      "utilization_percent": 83,
+      "elapsed_seconds": 18.96
+    }
+  ],
+  "stdout": "[\n  {\n    \"build_commit\": \"ade310008\",\n    \"build_number\": 13146,\n    \"cpu_info\": \"11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz\",\n    \"gpu_info\": \"NVIDIA GeForce RTX 2060\",\n    \"backends\": \"CUDA\",\n    \"model_filename\": \"C:\\\\Users\\\\\\USER\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\\\Documents\\\\Chat to Codex\\\\\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\\\pc-benchmark\\\\models\\\\Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf\",\n    \"model_type\": \"qwen3 4B Q4_K - Medium\",\n    \"model_size\": 2491323904,\n    \"model_n_params\": 4022468096,\n    \"n_batch\": 2048,\n    \"n_ubatch\": 512,\n    \"n_threads\": 6,\n    \"cpu_mask\": \"0x0\",\n    \"cpu_strict\": false,\n    \"poll\": 50,\n    \"type_k\": \"f16\",\n    \"type_v\": \"f16\",\n    \"n_gpu_layers\": 99,\n    \"n_cpu_moe\": 0,\n    \"split_mode\": \"layer\",\n    \"main_gpu\": 0,\n    \"no_kv_offload\": false,\n    \"flash_attn\": -1,\n    \"devices\": \"auto\",\n    \"tensor_split\": \"0.00\",\n    \"tensor_buft_overrides\": \"none\",\n    \"load_mode\": \"auto\",\n    \"lazy_mode\": \"auto\",\n    \"embeddings\": false,\n    \"no_op_offload\": 0,\n    \"no_host\": false,\n    \"repack\": true,\n    \"fit_target\": 0,\n    \"fit_min_ctx\": 0,\n    \"n_prompt\": 128,\n    \"n_gen\": 0,\n    \"n_depth\": 0,\n    \"test_time\": \"2026-12-10T22:08:26Z\",\n    \"avg_ns\": 79246150,\n    \"stddev_ns\": 9973953,\n    \"avg_ts\": 1628.115788,\n    \"stddev_ts\": 204.915328,\n    \"samples_ns\": [ 86298800, 72193500 ],\n    \"samples_ts\": [ 1483.22, 1773.01 ]\n  },\n  {\n    \"build_commit\": \"ade310008\",\n    \"build_number\": 13146,\n    \"cpu_info\": \"11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz\",\n    \"gpu_info\": \"NVIDIA GeForce RTX 2060\",\n    \"backends\": \"CUDA\",\n    \"model_filename\": \"C:\\\\Users\\\\\\USER\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\\\Documents\\\\Chat to Codex\\\\\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\\\pc-benchmark\\\\models\\\\Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf\",\n    \"model_type\": \"qwen3 4B Q4_K - Medium\",\n    \"model_size\": 2491323904,\n    \"model_n_params\": 4022468096,\n    \"n_batch\": 2048,\n    \"n_ubatch\": 512,\n    \"n_threads\": 6,\n    \"cpu_mask\": \"0x0\",\n    \"cpu_strict\": false,\n    \"poll\": 50,\n    \"type_k\": \"f16\",\n    \"type_v\": \"f16\",\n    \"n_gpu_layers\": 99,\n    \"n_cpu_moe\": 0,\n    \"split_mode\": \"layer\",\n    \"main_gpu\": 0,\n    \"no_kv_offload\": false,\n    \"flash_attn\": -1,\n    \"devices\": \"auto\",\n    \"tensor_split\": \"0.00\",\n    \"tensor_buft_overrides\": \"none\",\n    \"load_mode\": \"auto\",\n    \"lazy_mode\": \"auto\",\n    \"embeddings\": false,\n    \"no_op_offload\": 0,\n    \"no_host\": false,\n    \"repack\": true,\n    \"fit_target\": 0,\n    \"fit_min_ctx\": 0,\n    \"n_prompt\": 0,\n    \"n_gen\": 32,\n    \"n_depth\": 0,\n    \"test_time\": \"2026-12-10T22:08:40Z\",\n    \"avg_ns\": 382054550,\n    \"stddev_ns\": 210647,\n    \"avg_ts\": 83.757686,\n    \"stddev_ts\": 0.046180,\n    \"samples_ns\": [ 381905600, 382203500 ],\n    \"samples_ts\": [ 83.7903, 83.725 ]\n  }\n]\n",
+  "stderr": "ggml_cuda_init: found 1 CUDA devices (Total VRAM: 6143 MiB):\n  Device 0: NVIDIA GeForce RTX 2060, compute capability 7.5, VMM: yes, VRAM: 6143 MiB\nload_backend: loaded CUDA backend from C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\pc-benchmark\\engine\\cuda\\ggml-cuda.dll\nload_backend: loaded RPC backend from C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\pc-benchmark\\engine\\cuda\\ggml-rpc.dll\nload_backend: loaded CPU backend from C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\pc-benchmark\\engine\\cuda\\ggml-cpu-icelake.dll\n"
+}

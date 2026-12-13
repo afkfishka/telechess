@@ -1,0 +1,26 @@
+{
+  "model": "qwen35_4b",
+  "file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\models\\Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+  "bytes": 3013027808,
+  "transfer_seconds": 90.265,
+  "run": "LD_LIBRARY_PATH=/data/local/tmp/briilliant_v4/runtime /data/local/tmp/briilliant_v4/runtime/llama-server -m /data/local/tmp/briilliant_v4/models/Qwen_Qwen3.5-4B-Q4_K_M.gguf -c 2048 -t 4 -tb 4 -np 1 --reasoning off --host 127.0.0.1 --port 9931 --no-webui",
+  "started_at_utc": "2026-12-10T23:24:03.622021+00:00",
+  "before": {
+    "battery_c": 37.1,
+    "battery_level": 30,
+    "available_kb": 4520012
+  },
+  "cold_load_seconds": 14.437,
+  "after_load": {
+    "battery_c": 37.1,
+    "battery_level": 30,
+    "available_kb": 2260132
+  },
+  "run_seconds": 2173.869,
+  "exit_code": 1,
+  "after": {
+    "battery_c": 39.4,
+    "battery_level": 24,
+    "available_kb": 593800
+  }
+}

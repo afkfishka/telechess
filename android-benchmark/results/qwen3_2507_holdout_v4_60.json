@@ -1,0 +1,407 @@
+{
+  "model": "/data/local/tmp/briilliant_v4/models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "corpus_file": "holdout_v4.json",
+  "corpus_sha256": "b5cc331c9030b9ba60dfd56353c58f393e80603a067f1726a2048a6f55e68cf6",
+  "config": {
+    "max_tokens": 192,
+    "context_tokens": 2048,
+    "temperature": 0.0,
+    "schema": true,
+    "rubric_sha256": "33ca8028109fee07be960123c9437c493d7b3b9f14b78354aaeafd269d40f8b7"
+  },
+  "results": [
+    {
+      "id": "v4-unanswered-detail",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1753,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\"target_message_id\": 406121, \"author\": \"Илья\", \"category\": \"excellent\", \"evidence_ids\": [406119, 406120, 406122], \"explanation\": \"Илья отвечает на прямой вопрос Машы о формате печати, подчёркивая положительную оценку результата, что создаёт позитивный настрой и готовность к дальнейшему диалогу, несмотря на срочность запроса.\"}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 136,
+        "prompt_tokens": 1279,
+        "total_tokens": 1415,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "seconds": 90.351
+    },
+    {
+      "id": "v4-missed-reference",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2043,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 406725,\n  \"author\": \"Лев\",\n  \"category\": \"excellent\",\n  \"evidence_ids\": [406723, 406724, 406726],\n  \"explanation\": \"Лев подчёркивает важность сроков, что соответствует запросу Сони по поиску документа и помогает ей понять контекст, не требуя лишних деталей, при этом отвечает на её вопрос о наличии информации о сроках, что делает ответ полезным и тактичным.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 147,
+        "prompt_tokens": 1420,
+        "total_tokens": 1567,
+        "prompt_tokens_details": {
+          "cached_tokens": 439
+        }
+      },
+      "seconds": 76.748
+    },
+    {
+      "id": "v4-offline-note",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1786,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 407721,\n  \"author\": \"Саша\",\n  \"category\": \"best\",\n  \"evidence_ids\": [407719, 407720, 407722],\n  \"explanation\": \"Саша предлагает конкретное и эффективное решение — сохранить файл на флешке и скинуть в чат, что позволяет Полине открыть материал без интернета, что напрямую решает проблему пропажи интернета в аудитории и обеспечивает независимость от сети.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 141,
+        "prompt_tokens": 1293,
+        "total_tokens": 1434,
+        "prompt_tokens_details": {
+          "cached_tokens": 438
+        }
+      },
+      "seconds": 68.858
+    },
+    {
+      "id": "v4-unresolved-choice",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 386,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 406603,\n  \"author\": \"Даня\",\n  \"category\": \"good\",\n  \"evidence_ids\": [406601, 406602, 406604],\n  \"explanation\": \"Даня указывает на предпочтение обеих упаковок, что соответствует запросу Жени о выборе размера, не связанного с дизайном, и таким образом поддерживает процесс принятия решения, несмотря на неясность в контексте.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 131,
+        "prompt_tokens": 605,
+        "total_tokens": 736,
+        "prompt_tokens_details": {
+          "cached_tokens": 439
+        }
+      },
+      "seconds": 33.884
+    },
+    {
+      "id": "v4-cooperate",
+      "window": {
+        "available_messages": 27,
+        "included_messages": 27,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2165,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 409125,\n  \"author\": \"Глеб\",\n  \"category\": \"best\",\n  \"evidence_ids\": [409123, 409124, 409126],\n  \"explanation\": \"Глеб предлагает конкретное, чёткое и эффективное деление задач с участием всех участников, что решает проблему одиночной работы и устраняет риск повторения ошибок, подтверждённый согласием Саши и Полины.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 129,
+        "prompt_tokens": 1461,
+        "total_tokens": 1590,
+        "prompt_tokens_details": {
+          "cached_tokens": 438
+        }
+      },
+      "seconds": 74.44
+    },
+    {
+      "id": "v4-groceries",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1903,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\"target_message_id\": 401125, \"author\": \"Лев\", \"category\": \"good\", \"evidence_ids\": [401124], \"explanation\": \"Лев предлагает проверить наличие огурцов позже, что соответствует логичному и полезному действию, учитывая, что Соня не знает, что в холодильнике, и не может проверить в данный момент.\"}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 102,
+        "prompt_tokens": 1393,
+        "total_tokens": 1495,
+        "prompt_tokens_details": {
+          "cached_tokens": 438
+        }
+      },
+      "seconds": 64.497
+    },
+    {
+      "id": "v4-sticker",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 235,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 400203,\n  \"author\": \"Макс\",\n  \"category\": \"excellent\",\n  \"evidence_ids\": [400204],\n  \"explanation\": \"Макс использует эмодзи 🌧️ для подтверждения прогноза погоды, что соответствует контексту и поддерживает диалог, а Яна отвечает аналогичным эмодзи, что показывает взаимодействие и согласие, подчёркивая точность и тактичность действия.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 133,
+        "prompt_tokens": 558,
+        "total_tokens": 691,
+        "prompt_tokens_details": {
+          "cached_tokens": 438
+        }
+      },
+      "seconds": 31.977
+    },
+    {
+      "id": "v4-forward-secret",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 430,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 407203,\n  \"author\": \"Макс\",\n  \"category\": \"blunder\",\n  \"evidence_ids\": [407204],\n  \"explanation\": \"Макс переслал письмо с персональными данными в публичный чат, что привело к угрозе приватности участников и вызвало немедленную реакцию Ромы — это явная ошибка с серьёзными последствиями.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 123,
+        "prompt_tokens": 630,
+        "total_tokens": 753,
+        "prompt_tokens_details": {
+          "cached_tokens": 438
+        }
+      },
+      "seconds": 32.688
+    },
+    {
+      "id": "v4-late-note",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1683,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 403721,\n  \"author\": \"Яна\",\n  \"category\": \"excellent\",\n  \"evidence_ids\": [403719, 403720, 403722],\n  \"explanation\": \"Яна предлагает конкретное и полезное действие — написать в общий чат и закрепить сообщение, что решает проблему недостаточного информирования о смене времени репетиции, подтверждено тем, что Макс упомянул несогласие по поводу времени, а Рома подтверждает, что увидел сообщение.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 159,
+        "prompt_tokens": 1251,
+        "total_tokens": 1410,
+        "prompt_tokens_details": {
+          "cached_tokens": 438
+        }
+      },
+      "seconds": 73.646
+    },
+    {
+      "id": "v4-typing",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1698,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 401321,\n  \"author\": \"Влад\",\n  \"category\": \"good\",\n  \"evidence_ids\": [401319, 401320],\n  \"explanation\": \"Влад отвечает на прямой запрос Эли о проверке конспекта, указывая, что сам не закончил свой материал, что демонстрирует честность и уважение к ситуации, не уклоняясь от ответа.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 119,
+        "prompt_tokens": 1237,
+        "total_tokens": 1356,
+        "prompt_tokens_details": {
+          "cached_tokens": 438
+        }
+      },
+      "seconds": 67.439
+    }
+  ],
+  "summary": {
+    "tested": 10,
+    "total_cases": 100,
+    "gold_distribution": {
+      "miss": 8,
+      "excellent": 8,
+      "great": 7,
+      "none": 20,
+      "blunder": 6,
+      "good": 12,
+      "best": 7,
+      "book": 12,
+      "inaccuracy": 8,
+      "mistake": 8,
+      "brilliant": 4
+    },
+    "tested_gold_distribution": {
+      "miss": 3,
+      "excellent": 1,
+      "great": 1,
+      "none": 3,
+      "blunder": 1,
+      "good": 1
+    },
+    "format_ok": 10,
+    "json_or_schema_failure": 0,
+    "format_error_types": {},
+    "category_exact": 1,
+    "category_accepted": 1,
+    "category_accuracy": 0.1,
+    "category_accepted_accuracy": 0.1,
+    "target_id_correct": 10,
+    "author_correct": 10,
+    "author_and_target_correct": 10,
+    "joint_category_author_id_evidence": 0,
+    "event": {
+      "tp": 5,
+      "fp": 2,
+      "fn": 1,
+      "tn": 2,
+      "precision": 0.7143,
+      "recall": 0.8333,
+      "f1": 0.7692
+    },
+    "important_category_exact": 1,
+    "important_n": 6,
+    "evidence": {
+      "validated_ids": 10,
+      "mean_f1_on_gold_events": 0.7778,
+      "all_expected_ids_matched": 5,
+      "invalid_id_cases": 0
+    },
+    "hallucination_hints": {
+      "warning_cases": 0,
+      "hits": {}
+    },
+    "false_brilliant": 0,
+    "false_blunder": 0,
+    "predicted_none": 0,
+    "always_none_baseline": {
+      "category_accuracy": 0.3,
+      "event_recall": 0.0,
+      "event_f1": 0.0
+    },
+    "seconds": {
+      "mean": 61.453,
+      "median": 68.148,
+      "p90": 76.748,
+      "total": 614.528
+    },
+    "window": {
+      "cases_with_truncation": 0,
+      "mean_included_messages": 17.9,
+      "mean_dropped_messages": 0,
+      "maximum_dropped_messages": 0
+    },
+    "usage": {
+      "prompt_tokens": 11127,
+      "completion_tokens": 1320
+    },
+    "by_category": {
+      "brilliant": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "great": {
+        "tested": 1,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "best": 1
+        }
+      },
+      "best": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "excellent": {
+        "tested": 1,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "best": 1
+        }
+      },
+      "good": {
+        "tested": 1,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "excellent": 1
+        }
+      },
+      "book": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "inaccuracy": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "mistake": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "miss": {
+        "tested": 3,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "excellent": 2,
+          "good": 1
+        }
+      },
+      "blunder": {
+        "tested": 1,
+        "exact": 1,
+        "accepted": 1,
+        "predicted": {
+          "blunder": 1
+        }
+      },
+      "none": {
+        "tested": 3,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "good": 2,
+          "excellent": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1032 @@
+{
+  "datetime_utc": "2026-12-10T22:08:04.076977+00:00",
+  "model": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\models\\Qwen3.5-2B-Q4_K_M.gguf",
+  "backend": "gpu",
+  "command": [
+    "pc-benchmark\\engine\\cuda\\llama-bench.exe",
+    "-m",
+    "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\models\\Qwen3.5-2B-Q4_K_M.gguf",
+    "-p",
+    "128",
+    "-n",
+    "32",
+    "-r",
+    "2",
+    "-t",
+    "6",
+    "-ngl",
+    "99",
+    "-o",
+    "json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 175.43,
+  "stopped_reason": null,
+  "gpu_before": {
+    "used_mib": 1047,
+    "free_mib": 4909,
+    "utilization_percent": 28
+  },
+  "gpu_peak_used_mib": 2562,
+  "gpu_min_free_mib": 3394,
+  "gpu_samples": [
+    {
+      "used_mib": 1047,
+      "free_mib": 4909,
+      "utilization_percent": 28,
+      "elapsed_seconds": 0.06
+    },
+    {
+      "used_mib": 2382,
+      "free_mib": 3574,
+      "utilization_percent": 5,
+      "elapsed_seconds": 2.0
+    },
+    {
+      "used_mib": 2535,
+      "free_mib": 3421,
+      "utilization_percent": 10,
+      "elapsed_seconds": 3.06
+    },
+    {
+      "used_mib": 2537,
+      "free_mib": 3419,
+      "utilization_percent": 4,
+      "elapsed_seconds": 4.12
+    },
+    {
+      "used_mib": 2541,
+      "free_mib": 3415,
+      "utilization_percent": 5,
+      "elapsed_seconds": 5.18
+    },
+    {
+      "used_mib": 2547,
+      "free_mib": 3409,
+      "utilization_percent": 6,
+      "elapsed_seconds": 6.22
+    },
+    {
+      "used_mib": 2547,
+      "free_mib": 3409,
+      "utilization_percent": 7,
+      "elapsed_seconds": 7.27
+    },
+    {
+      "used_mib": 2547,
+      "free_mib": 3409,
+      "utilization_percent": 17,
+      "elapsed_seconds": 8.33
+    },
+    {
+      "used_mib": 2524,
+      "free_mib": 3432,
+      "utilization_percent": 28,
+      "elapsed_seconds": 9.38
+    },
+    {
+      "used_mib": 2524,
+      "free_mib": 3432,
+      "utilization_percent": 26,
+      "elapsed_seconds": 10.43
+    },
+    {
+      "used_mib": 2524,
+      "free_mib": 3432,
+      "utilization_percent": 22,
+      "elapsed_seconds": 11.48
+    },
+    {
+      "used_mib": 2544,
+      "free_mib": 3412,
+      "utilization_percent": 22,
+      "elapsed_seconds": 12.53
+    },
+    {
+      "used_mib": 2544,
+      "free_mib": 3412,
+      "utilization_percent": 22,
+      "elapsed_seconds": 13.58
+    },
+    {
+      "used_mib": 2544,
+      "free_mib": 3412,
+      "utilization_percent": 22,
+      "elapsed_seconds": 14.63
+    },
+    {
+      "used_mib": 2544,
+      "free_mib": 3412,
+      "utilization_percent": 24,
+      "elapsed_seconds": 15.68
+    },
+    {
+      "used_mib": 2524,
+      "free_mib": 3432,
+      "utilization_percent": 28,
+      "elapsed_seconds": 16.72
+    },
+    {
+      "used_mib": 2543,
+      "free_mib": 3413,
+      "utilization_percent": 28,
+      "elapsed_seconds": 17.77
+    },
+    {
+      "used_mib": 2543,
+      "free_mib": 3413,
+      "utilization_percent": 29,
+      "elapsed_seconds": 18.83
+    },
+    {
+      "used_mib": 2533,
+      "free_mib": 3423,
+      "utilization_percent": 28,
+      "elapsed_seconds": 19.88
+    },
+    {
+      "used_mib": 2519,
+      "free_mib": 3437,
+      "utilization_percent": 26,
+      "elapsed_seconds": 20.93
+    },
+    {
+      "used_mib": 2542,
+      "free_mib": 3414,
+      "utilization_percent": 21,
+      "elapsed_seconds": 21.98
+    },
+    {
+      "used_mib": 2542,
+      "free_mib": 3414,
+      "utilization_percent": 23,
+      "elapsed_seconds": 23.02
+    },
+    {
+      "used_mib": 2537,
+      "free_mib": 3419,
+      "utilization_percent": 22,
+      "elapsed_seconds": 24.08
+    },
+    {
+      "used_mib": 2542,
+      "free_mib": 3414,
+      "utilization_percent": 23,
+      "elapsed_seconds": 25.12
+    },
+    {
+      "used_mib": 2542,
+      "free_mib": 3414,
+      "utilization_percent": 23,
+      "elapsed_seconds": 26.17
+    },
+    {
+      "used_mib": 2541,
+      "free_mib": 3415,
+      "utilization_percent": 28,
+      "elapsed_seconds": 27.23
+    },
+    {
+      "used_mib": 2558,
+      "free_mib": 3398,
+      "utilization_percent": 28,
+      "elapsed_seconds": 28.29
+    },
+    {
+      "used_mib": 2560,
+      "free_mib": 3396,
+      "utilization_percent": 28,
+      "elapsed_seconds": 29.33
+    },
+    {
+      "used_mib": 2560,
+      "free_mib": 3396,
+      "utilization_percent": 27,
+      "elapsed_seconds": 30.38
+    },
+    {
+      "used_mib": 2536,
+      "free_mib": 3420,
+      "utilization_percent": 22,
+      "elapsed_seconds": 31.43
+    },
+    {
+      "used_mib": 2556,
+      "free_mib": 3400,
+      "utilization_percent": 23,
+      "elapsed_seconds": 32.48
+    },
+    {
+      "used_mib": 2556,
+      "free_mib": 3400,
+      "utilization_percent": 22,
+      "elapsed_seconds": 33.53
+    },
+    {
+      "used_mib": 2555,
+      "free_mib": 3401,
+      "utilization_percent": 22,
+      "elapsed_seconds": 34.57
+    },
+    {
+      "used_mib": 2550,
+      "free_mib": 3406,
+      "utilization_percent": 22,
+      "elapsed_seconds": 35.63
+    },
+    {
+      "used_mib": 2550,
+      "free_mib": 3406,
+      "utilization_percent": 28,
+      "elapsed_seconds": 36.68
+    },
+    {
+      "used_mib": 2540,
+      "free_mib": 3416,
+      "utilization_percent": 28,
+      "elapsed_seconds": 37.73
+    },
+    {
+      "used_mib": 2540,
+      "free_mib": 3416,
+      "utilization_percent": 28,
+      "elapsed_seconds": 38.79
+    },
+    {
+      "used_mib": 2540,
+      "free_mib": 3416,
+      "utilization_percent": 28,
+      "elapsed_seconds": 39.84
+    },
+    {
+      "used_mib": 2557,
+      "free_mib": 3399,
+      "utilization_percent": 28,
+      "elapsed_seconds": 40.9
+    },
+    {
+      "used_mib": 2557,
+      "free_mib": 3399,
+      "utilization_percent": 23,
+      "elapsed_seconds": 41.95
+    },
+    {
+      "used_mib": 2535,
+      "free_mib": 3421,
+      "utilization_percent": 22,
+      "elapsed_seconds": 42.99
+    },
+    {
+      "used_mib": 2555,
+      "free_mib": 3401,
+      "utilization_percent": 22,
+      "elapsed_seconds": 44.05
+    },
+    {
+      "used_mib": 2555,
+      "free_mib": 3401,
+      "utilization_percent": 23,
+      "elapsed_seconds": 45.11
+    },
+    {
+      "used_mib": 2559,
+      "free_mib": 3397,
+      "utilization_percent": 22,
+      "elapsed_seconds": 46.16
+    },
+    {
+      "used_mib": 2559,
+      "free_mib": 3397,
+      "utilization_percent": 28,
+      "elapsed_seconds": 47.21
+    },
+    {
+      "used_mib": 2539,
+      "free_mib": 3417,
+      "utilization_percent": 29,
+      "elapsed_seconds": 48.25
+    },
+    {
+      "used_mib": 2559,
+      "free_mib": 3397,
+      "utilization_percent": 28,
+      "elapsed_seconds": 49.3
+    },
+    {
+      "used_mib": 2559,
+      "free_mib": 3397,
+      "utilization_percent": 29,
+      "elapsed_seconds": 50.34
+    },
+    {
+      "used_mib": 2535,
+      "free_mib": 3421,
+      "utilization_percent": 28,
+      "elapsed_seconds": 51.4
+    },
+    {
+      "used_mib": 2552,
+      "free_mib": 3404,
+      "utilization_percent": 22,
+      "elapsed_seconds": 52.45
+    },
+    {
+      "used_mib": 2552,
+      "free_mib": 3404,
+      "utilization_percent": 22,
+      "elapsed_seconds": 53.49
+    },
+    {
+      "used_mib": 2535,
+      "free_mib": 3421,
+      "utilization_percent": 24,
+      "elapsed_seconds": 54.54
+    },
+    {
+      "used_mib": 2555,
+      "free_mib": 3401,
+      "utilization_percent": 21,
+      "elapsed_seconds": 55.58
+    },
+    {
+      "used_mib": 2555,
+      "free_mib": 3401,
+      "utilization_percent": 15,
+      "elapsed_seconds": 56.64
+    },
+    {
+      "used_mib": 2539,
+      "free_mib": 3417,
+      "utilization_percent": 28,
+      "elapsed_seconds": 57.7
+    },
+    {
+      "used_mib": 2559,
+      "free_mib": 3397,
+      "utilization_percent": 28,
+      "elapsed_seconds": 58.75
+    },
+    {
+      "used_mib": 2559,
+      "free_mib": 3397,
+      "utilization_percent": 29,
+      "elapsed_seconds": 59.79
+    },
+    {
+      "used_mib": 2560,
+      "free_mib": 3396,
+      "utilization_percent": 28,
+      "elapsed_seconds": 60.85
+    },
+    {
+      "used_mib": 2537,
+      "free_mib": 3419,
+      "utilization_percent": 23,
+      "elapsed_seconds": 61.9
+    },
+    {
+      "used_mib": 2551,
+      "free_mib": 3405,
+      "utilization_percent": 22,
+      "elapsed_seconds": 62.95
+    },
+    {
+      "used_mib": 2554,
+      "free_mib": 3402,
+      "utilization_percent": 22,
+      "elapsed_seconds": 63.99
+    },
+    {
+      "used_mib": 2553,
+      "free_mib": 3403,
+      "utilization_percent": 23,
+      "elapsed_seconds": 65.04
+    },
+    {
+      "used_mib": 2542,
+      "free_mib": 3414,
+      "utilization_percent": 22,
+      "elapsed_seconds": 66.1
+    },
+    {
+      "used_mib": 2542,
+      "free_mib": 3414,
+      "utilization_percent": 27,
+      "elapsed_seconds": 67.16
+    },
+    {
+      "used_mib": 2540,
+      "free_mib": 3416,
+      "utilization_percent": 28,
+      "elapsed_seconds": 68.21
+    },
+    {
+      "used_mib": 2540,
+      "free_mib": 3416,
+      "utilization_percent": 28,
+      "elapsed_seconds": 69.26
+    },
+    {
+      "used_mib": 2562,
+      "free_mib": 3394,
+      "utilization_percent": 28,
+      "elapsed_seconds": 70.32
+    },
+    {
+      "used_mib": 2562,
+      "free_mib": 3394,
+      "utilization_percent": 28,
+      "elapsed_seconds": 71.37
+    },
+    {
+      "used_mib": 2562,
+      "free_mib": 3394,
+      "utilization_percent": 24,
+      "elapsed_seconds": 72.42
+    },
+    {
+      "used_mib": 2562,
+      "free_mib": 3394,
+      "utilization_percent": 23,
+      "elapsed_seconds": 73.48
+    },
+    {
+      "used_mib": 2536,
+      "free_mib": 3420,
+      "utilization_percent": 22,
+      "elapsed_seconds": 74.54
+    },
+    {
+      "used_mib": 2536,
+      "free_mib": 3420,
+      "utilization_percent": 22,
+      "elapsed_seconds": 75.6
+    },
+    {
+      "used_mib": 2556,
+      "free_mib": 3400,
+      "utilization_percent": 22,
+      "elapsed_seconds": 76.64
+    },
+    {
+      "used_mib": 2556,
+      "free_mib": 3400,
+      "utilization_percent": 28,
+      "elapsed_seconds": 77.69
+    },
+    {
+      "used_mib": 2540,
+      "free_mib": 3416,
+      "utilization_percent": 28,
+      "elapsed_seconds": 78.75
+    },
+    {
+      "used_mib": 2560,
+      "free_mib": 3396,
+      "utilization_percent": 28,
+      "elapsed_seconds": 79.81
+    },
+    {
+      "used_mib": 2560,
+      "free_mib": 3396,
+      "utilization_percent": 28,
+      "elapsed_seconds": 80.86
+    },
+    {
+      "used_mib": 2536,
+      "free_mib": 3420,
+      "utilization_percent": 24,
+      "elapsed_seconds": 81.92
+    },
+    {
+      "used_mib": 2542,
+      "free_mib": 3414,
+      "utilization_percent": 22,
+      "elapsed_seconds": 82.96
+    },
+    {
+      "used_mib": 2542,
+      "free_mib": 3414,
+      "utilization_percent": 22,
+      "elapsed_seconds": 84.02
+    },
+    {
+      "used_mib": 2536,
+      "free_mib": 3420,
+      "utilization_percent": 22,
+      "elapsed_seconds": 85.07
+    },
+    {
+      "used_mib": 2552,
+      "free_mib": 3404,
+      "utilization_percent": 22,
+      "elapsed_seconds": 86.13
+    },
+    {
+      "used_mib": 2556,
+      "free_mib": 3400,
+      "utilization_percent": 25,
+      "elapsed_seconds": 87.17
+    },
+    {
+      "used_mib": 2540,
+      "free_mib": 3416,
+      "utilization_percent": 28,
+      "elapsed_seconds": 88.23
+    },
+    {
+      "used_mib": 2555,
+      "free_mib": 3401,
+      "utilization_percent": 28,
+      "elapsed_seconds": 89.3
+    },
+    {
+      "used_mib": 2555,
+      "free_mib": 3401,
+      "utilization_percent": 29,
+      "elapsed_seconds": 90.34
+    },
+    {
+      "used_mib": 2540,
+      "free_mib": 3416,
+      "utilization_percent": 28,
+      "elapsed_seconds": 91.38
+    },
+    {
+      "used_mib": 2560,
+      "free_mib": 3396,
+      "utilization_percent": 26,
+      "elapsed_seconds": 92.42
+    },
+    {
+      "used_mib": 2560,
+      "free_mib": 3396,
+      "utilization_percent": 23,
+      "elapsed_seconds": 93.48
+    },
+    {
+      "used_mib": 2536,
+      "free_mib": 3420,
+      "utilization_percent": 22,
+      "elapsed_seconds": 94.53
+    },
+    {
+      "used_mib": 2536,
+      "free_mib": 3420,
+      "utilization_percent": 22,
+      "elapsed_seconds": 95.59
+    },
+    {
+      "used_mib": 2546,
+      "free_mib": 3410,
+      "utilization_percent": 22,
+      "elapsed_seconds": 96.63
+    },
+    {
+      "used_mib": 2546,
+      "free_mib": 3410,
+      "utilization_percent": 24,
+      "elapsed_seconds": 97.69
+    },
+    {
+      "used_mib": 2541,
+      "free_mib": 3415,
+      "utilization_percent": 28,
+      "elapsed_seconds": 98.74
+    },
+    {
+      "used_mib": 2560,
+      "free_mib": 3396,
+      "utilization_percent": 28,
+      "elapsed_seconds": 99.8
+    },
+    {
+      "used_mib": 2560,
+      "free_mib": 3396,
+      "utilization_percent": 28,
+      "elapsed_seconds": 100.85
+    },
+    {
+      "used_mib": 2554,
+      "free_mib": 3402,
+      "utilization_percent": 27,
+      "elapsed_seconds": 101.91
+    },
+    {
+      "used_mib": 2537,
+      "free_mib": 3419,
+      "utilization_percent": 22,
+      "elapsed_seconds": 102.97
+    },
+    {
+      "used_mib": 2546,
+      "free_mib": 3410,
+      "utilization_percent": 22,
+      "elapsed_seconds": 104.02
+    },
+    {
+      "used_mib": 2546,
+      "free_mib": 3410,
+      "utilization_percent": 23,
+      "elapsed_seconds": 105.08
+    },
+    {
+      "used_mib": 2539,
+      "free_mib": 3417,
+      "utilization_percent": 22,
+      "elapsed_seconds": 106.13
+    },
+    {
+      "used_mib": 2544,
+      "free_mib": 3412,
+      "utilization_percent": 23,
+      "elapsed_seconds": 107.17
+    },
+    {
+      "used_mib": 2529,
+      "free_mib": 3427,
+      "utilization_percent": 29,
+      "elapsed_seconds": 108.22
+    },
+    {
+      "used_mib": 2548,
+      "free_mib": 3408,
+      "utilization_percent": 28,
+      "elapsed_seconds": 109.27
+    },
+    {
+      "used_mib": 2529,
+      "free_mib": 3427,
+      "utilization_percent": 29,
+      "elapsed_seconds": 110.31
+    },
+    {
+      "used_mib": 2529,
+      "free_mib": 3427,
+      "utilization_percent": 28,
+      "elapsed_seconds": 111.37
+    },
+    {
+      "used_mib": 2529,
+      "free_mib": 3427,
+      "utilization_percent": 28,
+      "elapsed_seconds": 112.43
+    },
+    {
+      "used_mib": 2546,
+      "free_mib": 3410,
+      "utilization_percent": 30,
+      "elapsed_seconds": 113.48
+    },
+    {
+      "used_mib": 2546,
+      "free_mib": 3410,
+      "utilization_percent": 26,
+      "elapsed_seconds": 114.53
+    },
+    {
+      "used_mib": 2546,
+      "free_mib": 3410,
+      "utilization_percent": 4,
+      "elapsed_seconds": 115.59
+    },
+    {
+      "used_mib": 2524,
+      "free_mib": 3432,
+      "utilization_percent": 13,
+      "elapsed_seconds": 116.63
+    },
+    {
+      "used_mib": 2549,
+      "free_mib": 3407,
+      "utilization_percent": 16,
+      "elapsed_seconds": 117.68
+    },
+    {
+      "used_mib": 2549,
+      "free_mib": 3407,
+      "utilization_percent": 27,
+      "elapsed_seconds": 118.73
+    },
+    {
+      "used_mib": 2529,
+      "free_mib": 3427,
+      "utilization_percent": 28,
+      "elapsed_seconds": 119.77
+    },
+    {
+      "used_mib": 2546,
+      "free_mib": 3410,
+      "utilization_percent": 28,
+      "elapsed_seconds": 120.83
+    },
+    {
+      "used_mib": 2546,
+      "free_mib": 3410,
+      "utilization_percent": 28,
+      "elapsed_seconds": 121.88
+    },
+    {
+      "used_mib": 2529,
+      "free_mib": 3427,
+      "utilization_percent": 28,
+      "elapsed_seconds": 122.93
+    },
+    {
+      "used_mib": 2529,
+      "free_mib": 3427,
+      "utilization_percent": 23,
+      "elapsed_seconds": 123.97
+    },
+    {
+      "used_mib": 2553,
+      "free_mib": 3403,
+      "utilization_percent": 22,
+      "elapsed_seconds": 125.03
+    },
+    {
+      "used_mib": 2443,
+      "free_mib": 3513,
+      "utilization_percent": 12,
+      "elapsed_seconds": 126.07
+    },
+    {
+      "used_mib": 2422,
+      "free_mib": 3534,
+      "utilization_percent": 4,
+      "elapsed_seconds": 127.11
+    },
+    {
+      "used_mib": 2427,
+      "free_mib": 3529,
+      "utilization_percent": 11,
+      "elapsed_seconds": 128.16
+    },
+    {
+      "used_mib": 2447,
+      "free_mib": 3509,
+      "utilization_percent": 12,
+      "elapsed_seconds": 129.2
+    },
+    {
+      "used_mib": 2447,
+      "free_mib": 3509,
+      "utilization_percent": 17,
+      "elapsed_seconds": 130.24
+    },
+    {
+      "used_mib": 2428,
+      "free_mib": 3528,
+      "utilization_percent": 22,
+      "elapsed_seconds": 131.3
+    },
+    {
+      "used_mib": 2436,
+      "free_mib": 3520,
+      "utilization_percent": 29,
+      "elapsed_seconds": 132.36
+    },
+    {
+      "used_mib": 2423,
+      "free_mib": 3533,
+      "utilization_percent": 23,
+      "elapsed_seconds": 133.42
+    },
+    {
+      "used_mib": 2441,
+      "free_mib": 3515,
+      "utilization_percent": 22,
+      "elapsed_seconds": 134.46
+    },
+    {
+      "used_mib": 2441,
+      "free_mib": 3515,
+      "utilization_percent": 22,
+      "elapsed_seconds": 135.51
+    },
+    {
+      "used_mib": 2423,
+      "free_mib": 3533,
+      "utilization_percent": 22,
+      "elapsed_seconds": 136.56
+    },
+    {
+      "used_mib": 2447,
+      "free_mib": 3509,
+      "utilization_percent": 22,
+      "elapsed_seconds": 137.6
+    },
+    {
+      "used_mib": 2447,
+      "free_mib": 3509,
+      "utilization_percent": 26,
+      "elapsed_seconds": 138.66
+    },
+    {
+      "used_mib": 2446,
+      "free_mib": 3510,
+      "utilization_percent": 29,
+      "elapsed_seconds": 139.72
+    },
+    {
+      "used_mib": 2446,
+      "free_mib": 3510,
+      "utilization_percent": 28,
+      "elapsed_seconds": 140.77
+    },
+    {
+      "used_mib": 2427,
+      "free_mib": 3529,
+      "utilization_percent": 28,
+      "elapsed_seconds": 141.82
+    },
+    {
+      "used_mib": 2427,
+      "free_mib": 3529,
+      "utilization_percent": 33,
+      "elapsed_seconds": 142.87
+    },
+    {
+      "used_mib": 2444,
+      "free_mib": 3512,
+      "utilization_percent": 25,
+      "elapsed_seconds": 143.92
+    },
+    {
+      "used_mib": 2444,
+      "free_mib": 3512,
+      "utilization_percent": 22,
+      "elapsed_seconds": 144.96
+    },
+    {
+      "used_mib": 2422,
+      "free_mib": 3534,
+      "utilization_percent": 22,
+      "elapsed_seconds": 146.02
+    },
+    {
+      "used_mib": 2442,
+      "free_mib": 3514,
+      "utilization_percent": 23,
+      "elapsed_seconds": 147.08
+    },
+    {
+      "used_mib": 2429,
+      "free_mib": 3527,
+      "utilization_percent": 22,
+      "elapsed_seconds": 148.14
+    },
+    {
+      "used_mib": 2429,
+      "free_mib": 3527,
+      "utilization_percent": 25,
+      "elapsed_seconds": 149.19
+    },
+    {
+      "used_mib": 2429,
+      "free_mib": 3527,
+      "utilization_percent": 28,
+      "elapsed_seconds": 150.23
+    },
+    {
+      "used_mib": 2433,
+      "free_mib": 3523,
+      "utilization_percent": 28,
+      "elapsed_seconds": 151.3
+    },
+    {
+      "used_mib": 2445,
+      "free_mib": 3511,
+      "utilization_percent": 28,
+      "elapsed_seconds": 152.35
+    },
+    {
+      "used_mib": 2445,
+      "free_mib": 3511,
+      "utilization_percent": 25,
+      "elapsed_seconds": 153.41
+    },
+    {
+      "used_mib": 2423,
+      "free_mib": 3533,
+      "utilization_percent": 22,
+      "elapsed_seconds": 154.47
+    },
+    {
+      "used_mib": 2423,
+      "free_mib": 3533,
+      "utilization_percent": 22,
+      "elapsed_seconds": 155.53
+    },
+    {
+      "used_mib": 2440,
+      "free_mib": 3516,
+      "utilization_percent": 23,
+      "elapsed_seconds": 156.57
+    },
+    {
+      "used_mib": 2440,
+      "free_mib": 3516,
+      "utilization_percent": 22,
+      "elapsed_seconds": 157.61
+    },
+    {
+      "used_mib": 2444,
+      "free_mib": 3512,
+      "utilization_percent": 24,
+      "elapsed_seconds": 158.66
+    },
+    {
+      "used_mib": 2447,
+      "free_mib": 3509,
+      "utilization_percent": 29,
+      "elapsed_seconds": 159.71
+    },
+    {
+      "used_mib": 2448,
+      "free_mib": 3508,
+      "utilization_percent": 28,
+      "elapsed_seconds": 160.75
+    },
+    {
+      "used_mib": 2446,
+      "free_mib": 3510,
+      "utilization_percent": 29,
+      "elapsed_seconds": 161.8
+    },
+    {
+      "used_mib": 2446,
+      "free_mib": 3510,
+      "utilization_percent": 28,
+      "elapsed_seconds": 162.85
+    },
+    {
+      "used_mib": 2423,
+      "free_mib": 3533,
+      "utilization_percent": 27,
+      "elapsed_seconds": 163.89
+    },
+    {
+      "used_mib": 2443,
+      "free_mib": 3513,
+      "utilization_percent": 23,
+      "elapsed_seconds": 164.94
+    },
+    {
+      "used_mib": 2444,
+      "free_mib": 3512,
+      "utilization_percent": 22,
+      "elapsed_seconds": 165.99
+    },
+    {
+      "used_mib": 2447,
+      "free_mib": 3509,
+      "utilization_percent": 22,
+      "elapsed_seconds": 167.05
+    },
+    {
+      "used_mib": 2447,
+      "free_mib": 3509,
+      "utilization_percent": 22,
+      "elapsed_seconds": 168.11
+    },
+    {
+      "used_mib": 2432,
+      "free_mib": 3524,
+      "utilization_percent": 23,
+      "elapsed_seconds": 169.17
+    },
+    {
+      "used_mib": 2451,
+      "free_mib": 3505,
+      "utilization_percent": 28,
+      "elapsed_seconds": 170.23
+    },
+    {
+      "used_mib": 2430,
+      "free_mib": 3526,
+      "utilization_percent": 28,
+      "elapsed_seconds": 171.29
+    },
+    {
+      "used_mib": 2448,
+      "free_mib": 3508,
+      "utilization_percent": 28,
+      "elapsed_seconds": 172.35
+    },
+    {
+      "used_mib": 2448,
+      "free_mib": 3508,
+      "utilization_percent": 28,
+      "elapsed_seconds": 173.39
+    },
+    {
+      "used_mib": 1108,
+      "free_mib": 4848,
+      "utilization_percent": 28,
+      "elapsed_seconds": 174.43
+    }
+  ],
+  "stdout": "[\n  {\n    \"build_commit\": \"ade310008\",\n    \"build_number\": 13146,\n    \"cpu_info\": \"11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz\",\n    \"gpu_info\": \"NVIDIA GeForce RTX 2060\",\n    \"backends\": \"CUDA\",\n    \"model_filename\": \"C:\\\\Users\\\\\\USER\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\\\Documents\\\\Chat to Codex\\\\\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\\\android-benchmark\\\\models\\\\Qwen3.5-2B-Q4_K_M.gguf\",\n    \"model_type\": \"qwen35 2B Q4_K - Medium\",\n    \"model_size\": 1385235712,\n    \"model_n_params\": 1942653248,\n    \"n_batch\": 2048,\n    \"n_ubatch\": 512,\n    \"n_threads\": 6,\n    \"cpu_mask\": \"0x0\",\n    \"cpu_strict\": false,\n    \"poll\": 50,\n    \"type_k\": \"f16\",\n    \"type_v\": \"f16\",\n    \"n_gpu_layers\": 99,\n    \"n_cpu_moe\": 0,\n    \"split_mode\": \"layer\",\n    \"main_gpu\": 0,\n    \"no_kv_offload\": false,\n    \"flash_attn\": -1,\n    \"devices\": \"auto\",\n    \"tensor_split\": \"0.00\",\n    \"tensor_buft_overrides\": \"none\",\n    \"load_mode\": \"auto\",\n    \"lazy_mode\": \"auto\",\n    \"embeddings\": false,\n    \"no_op_offload\": 0,\n    \"no_host\": false,\n    \"repack\": true,\n    \"fit_target\": 0,\n    \"fit_min_ctx\": 0,\n    \"n_prompt\": 128,\n    \"n_gen\": 0,\n    \"n_depth\": 0,\n    \"test_time\": \"2026-12-10T22:05:11Z\",\n    \"avg_ns\": 110177150,\n    \"stddev_ns\": 87335112,\n    \"avg_ts\": 1693.955322,\n    \"stddev_ts\": 1342.762796,\n    \"samples_ns\": [ 171932400, 48421900 ],\n    \"samples_ts\": [ 744.479, 2643.43 ]\n  },\n  {\n    \"build_commit\": \"ade310008\",\n    \"build_number\": 13146,\n    \"cpu_info\": \"11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz\",\n    \"gpu_info\": \"NVIDIA GeForce RTX 2060\",\n    \"backends\": \"CUDA\",\n    \"model_filename\": \"C:\\\\Users\\\\\\USER\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\\\Documents\\\\Chat to Codex\\\\\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\\\android-benchmark\\\\models\\\\Qwen3.5-2B-Q4_K_M.gguf\",\n    \"model_type\": \"qwen35 2B Q4_K - Medium\",\n    \"model_size\": 1385235712,\n    \"model_n_params\": 1942653248,\n    \"n_batch\": 2048,\n    \"n_ubatch\": 512,\n    \"n_threads\": 6,\n    \"cpu_mask\": \"0x0\",\n    \"cpu_strict\": false,\n    \"poll\": 50,\n    \"type_k\": \"f16\",\n    \"type_v\": \"f16\",\n    \"n_gpu_layers\": 99,\n    \"n_cpu_moe\": 0,\n    \"split_mode\": \"layer\",\n    \"main_gpu\": 0,\n    \"no_kv_offload\": false,\n    \"flash_attn\": -1,\n    \"devices\": \"auto\",\n    \"tensor_split\": \"0.00\",\n    \"tensor_buft_overrides\": \"none\",\n    \"load_mode\": \"auto\",\n    \"lazy_mode\": \"auto\",\n    \"embeddings\": false,\n    \"no_op_offload\": 0,\n    \"no_host\": false,\n    \"repack\": true,\n    \"fit_target\": 0,\n    \"fit_min_ctx\": 0,\n    \"n_prompt\": 0,\n    \"n_gen\": 32,\n    \"n_depth\": 0,\n    \"test_time\": \"2026-12-10T22:07:13Z\",\n    \"avg_ns\": 301252800,\n    \"stddev_ns\": 116868346,\n    \"avg_ts\": 114.866701,\n    \"stddev_ts\": 44.561516,\n    \"samples_ns\": [ 383891200, 218614400 ],\n    \"samples_ts\": [ 83.357, 146.376 ]\n  }\n]\n",
+  "stderr": "ggml_cuda_init: found 1 CUDA devices (Total VRAM: 6143 MiB):\n  Device 0: NVIDIA GeForce RTX 2060, compute capability 7.5, VMM: yes, VRAM: 6143 MiB\nload_backend: loaded CUDA backend from C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\pc-benchmark\\engine\\cuda\\ggml-cuda.dll\nload_backend: loaded RPC backend from C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\pc-benchmark\\engine\\cuda\\ggml-rpc.dll\nload_backend: loaded CPU backend from C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\pc-benchmark\\engine\\cuda\\ggml-cpu-icelake.dll\n"
+}

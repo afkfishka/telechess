@@ -1,0 +1,12 @@
+{
+  "upstream_commit": "448b689412e49a9d5eeec00c35c2723956aeb5db",
+  "cmake_commit": "1a83ea88ff3efcbad4cb6dd723126e8ebe7c1879",
+  "sdk_version": "1.4.6.5",
+  "python_version": "3.11.9",
+  "llama_cpp_release": "b13146",
+  "native_exe_sha256": "7ff609870407d94d7af64dda9f3cd81ac6509fb28cc51beed3b5f2083612ff18",
+  "native_exe_bytes": 289509888,
+  "native_exe_file_version": "7.5.1.1",
+  "candidate_plugin_sha256": "aeb3ded91a4791a486988dfb72490e35762970895a3cfe3cc8be2a761d9a8c61",
+  "candidate_plugin_version": "0.3.2-poc"
+}

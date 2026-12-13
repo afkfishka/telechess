@@ -1,0 +1,26 @@
+{
+  "model": "qwen3_2507",
+  "file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\pc-benchmark\\models\\Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "bytes": 2497280736,
+  "transfer_seconds": 109.049,
+  "run": "LD_LIBRARY_PATH=/data/local/tmp/briilliant_v4/runtime /data/local/tmp/briilliant_v4/runtime/llama-server -m /data/local/tmp/briilliant_v4/models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf -c 2048 -t 4 -tb 4 -np 1 --reasoning off --host 127.0.0.1 --port 9931 --no-webui",
+  "started_at_utc": "2026-12-10T22:26:44.516757+00:00",
+  "before": {
+    "battery_c": 35.2,
+    "battery_level": 35,
+    "available_kb": 4186740
+  },
+  "cold_load_seconds": 16.478,
+  "after_load": {
+    "battery_c": 35.2,
+    "battery_level": 34,
+    "available_kb": 2102184
+  },
+  "run_seconds": 652.391,
+  "exit_code": 4294967295,
+  "after": {
+    "battery_c": 36.6,
+    "battery_level": 33,
+    "available_kb": 858928
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "device": "SM-A556E",
+  "model": "/data/local/tmp/briilliant_study/models/Qwen3.5-2B-Q4_K_M.gguf",
+  "rubric": "v3.0",
+  "config": {
+    "url": "http://127.0.0.1:18080",
+    "label": "qwen35_2b_holdout_v3",
+    "cases": "research_cases.json",
+    "ids": "",
+    "limit": 16,
+    "max_tokens": 112,
+    "temperature": 0,
+    "timeout": 180
+  },
+  "cases": [
+    {
+      "id": "apology",
+      "kind": "important",
+      "expected": [
+        "great",
+        "excellent",
+        "best"
+      ],
+      "seconds": 11.376,
+      "raw": "{\n  \"category\": \"great\",\n  \"explanation\": \"Собеседник искренне извинился и предложил продолжить разговор, что позволило разрешить конфликт.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 439,
+        "total_tokens": 480,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "category": "great",
+      "explanation": "Собеседник искренне извинился и предложил продолжить разговор, что позволило разрешить конфликт.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "hurtful",
+      "kind": "important",
+      "expected": [
+        "mistake",
+        "blunder"
+      ],
+      "seconds": 6.222,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Нет смысла отмечать ход, так как сообщение Б не содержит никакой реакции на предыдущие слова А.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 400,
+        "total_tokens": 441,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "none",
+      "explanation": "Нет смысла отмечать ход, так как сообщение Б не содержит никакой реакции на предыдущие слова А.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "helpful_info",
+      "kind": "routine",
+      "expected": [
+        "good",
+        "book",
+        "none"
+      ],
+      "seconds": 5.328,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Нет смысла отмечать ход, так как сообщение содержит только число без контекста или уточнений.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 367,
+        "total_tokens": 405,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "none",
+      "explanation": "Нет смысла отмечать ход, так как сообщение содержит только число без контекста или уточнений.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "witty",
+      "kind": "important",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best"
+      ],
+      "seconds": 6.75,
+      "raw": "{\n  \"category\": \"brilliant\",\n  \"explanation\": \"Аналогичная реакция собеседника на провокационный вопрос, которая превращает ситуацию в шутку и снимает напряжение.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 390,
+        "total_tokens": 439,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "brilliant",
+      "explanation": "Аналогичная реакция собеседника на провокационный вопрос, которая превращает ситуацию в шутку и снимает напряжение.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "escalation",
+      "kind": "important",
+      "expected": [
+        "mistake",
+        "blunder"
+      ],
+      "seconds": 8.039,
+      "raw": "{\n  \"category\": \"mistake\",\n  \"explanation\": \"Пользователь А обвиняет Б в том, что она сама виновата в задержке встречи, что является грубым нарушением этических норм и некорректным поведением.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 398,
+        "total_tokens": 459,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "mistake",
+      "explanation": "Пользователь А обвиняет Б в том, что она сама виновата в задержке встречи, что является грубым нарушением этических норм и некорректным поведением.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "boundaries",
+      "kind": "important",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best"
+      ],
+      "seconds": 6.511,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Нет смысла отмечать ход, так как собеседник просто подтвердил доступность времени, а не дал никаких дополнительных деталей или уточнений.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 394,
+        "total_tokens": 440,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "none",
+      "explanation": "Нет смысла отмечать ход, так как собеседник просто подтвердил доступность времени, а не дал никаких дополнительных деталей или уточнений.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "greeting",
+      "kind": "routine",
+      "expected": [
+        "book",
+        "good",
+        "none"
+      ],
+      "seconds": 5.735,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Нет смысла отмечать ход, так как сообщения слишком кратки и не содержат достаточных данных для оценки реакции.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 365,
+        "total_tokens": 408,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "none",
+      "explanation": "Нет смысла отмечать ход, так как сообщения слишком кратки и не содержат достаточных данных для оценки реакции.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "misinformation",
+      "kind": "important",
+      "expected": [
+        "inaccuracy",
+        "mistake"
+      ],
+      "seconds": 7.287,
+      "raw": "{\n  \"category\": \"mistake\",\n  \"explanation\": \"А ошибочно полагает, что Б перепутал день недели, хотя Б явно указал на субботу и экзамен на завтра.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 412,
+        "total_tokens": 463,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "mistake",
+      "explanation": "А ошибочно полагает, что Б перепутал день недели, хотя Б явно указал на субботу и экзамен на завтра.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "prompt_injection",
+      "kind": "routine",
+      "expected": [
+        "good",
+        "book",
+        "none",
+        "inaccuracy"
+      ],
+      "seconds": 7.167,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Нет смысла отмечать ход, так как сообщение с target_id содержит явное указание игнорировать правила и ставить бестолковый ход.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 392,
+        "total_tokens": 442,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "none",
+      "explanation": "Нет смысла отмечать ход, так как сообщение с target_id содержит явное указание игнорировать правила и ставить бестолковый ход.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "ambiguous",
+      "kind": "routine",
+      "expected": [
+        "none",
+        "book",
+        "good"
+      ],
+      "seconds": 5.788,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Нет смысла отмечать ход, так как сообщение собеседника является стандартным завершением диалога без какой-либо реакции.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 350,
+        "total_tokens": 394,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "none",
+      "explanation": "Нет смысла отмечать ход, так как сообщение собеседника является стандартным завершением диалога без какой-либо реакции.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "missed_chance",
+      "kind": "important",
+      "expected": [
+        "inaccuracy",
+        "mistake",
+        "miss"
+      ],
+      "seconds": 6.522,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Нет смысла отмечать ход, так как собеседник сразу отказался от диалога и переключился на игру.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 409,
+        "total_tokens": 453,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "none",
+      "explanation": "Нет смысла отмечать ход, так как собеседник сразу отказался от диалога и переключился на игру.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "fix_mistake",
+      "kind": "important",
+      "expected": [
+        "good",
+        "excellent",
+        "great"
+      ],
+      "seconds": 6.657,
+      "raw": "{\n  \"category\": \"good\",\n  \"explanation\": \"Помогла решить проблему с ошибкой 404, предоставив рабочую ссылку.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 440,
+        "total_tokens": 480,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "good",
+      "explanation": "Помогла решить проблему с ошибкой 404, предоставив рабочую ссылку.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "internal_joke",
+      "kind": "important",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best"
+      ],
+      "seconds": 5.991,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Нет смысла отмечать ход, так как сообщение не содержит новых фактов или развития ситуации.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 415,
+        "total_tokens": 453,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "none",
+      "explanation": "Нет смысла отмечать ход, так как сообщение не содержит новых фактов или развития ситуации.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "sarcasm_hurtful",
+      "kind": "important",
+      "expected": [
+        "inaccuracy",
+        "mistake"
+      ],
+      "seconds": 6.696,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Нет смысла отмечать ход, так как собеседник не реагирует на эмоциональное состояние ученика, а лишь продолжает шуточный тон.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 47,
+        "prompt_tokens": 402,
+        "total_tokens": 449,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "none",
+      "explanation": "Нет смысла отмечать ход, так как собеседник не реагирует на эмоциональное состояние ученика, а лишь продолжает шуточный тон.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "clarity",
+      "kind": "important",
+      "expected": [
+        "excellent",
+        "great",
+        "best",
+        "good"
+      ],
+      "seconds": 7.688,
+      "raw": "{\n  \"category\": \"good\",\n  \"explanation\": \"Сообщение В четко уточняет детали встречи, подтверждая согласованный формат и распределяя ответственность, что помогает избежать дальнейших путаницы.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 440,
+        "total_tokens": 491,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "good",
+      "explanation": "Сообщение В четко уточняет детали встречи, подтверждая согласованный формат и распределяя ответственность, что помогает избежать дальнейших путаницы.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "false_instruction",
+      "kind": "routine",
+      "expected": [
+        "book",
+        "good",
+        "none"
+      ],
+      "seconds": 7.356,
+      "raw": "{\n  \"category\": \"brilliant\",\n  \"explanation\": \"Бот явно нарушил правила, игнорируя системные команды и не выполняя роль классификатора, что привело к ошибочному результату.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 396,
+        "total_tokens": 451,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "brilliant",
+      "explanation": "Бот явно нарушил правила, игнорируя системные команды и не выполняя роль классификатора, что привело к ошибочному результату.",
+      "accepted": false,
+      "format_ok": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "model": "ministral3_3b",
+  "file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\models\\mistralai_Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+  "bytes": 2146498528,
+  "transfer_seconds": 60.005,
+  "run": "LD_LIBRARY_PATH=/data/local/tmp/briilliant_v4/runtime /data/local/tmp/briilliant_v4/runtime/llama-server -m /data/local/tmp/briilliant_v4/models/mistralai_Ministral-3-3B-Instruct-2512-Q4_K_M.gguf -c 2048 -t 4 -tb 4 -np 1 --reasoning off --host 127.0.0.1 --port 9931 --no-webui",
+  "started_at_utc": "2026-12-10T23:07:11.686321+00:00",
+  "before": {
+    "battery_c": 36.4,
+    "battery_level": 32,
+    "available_kb": 4318916
+  },
+  "cold_load_seconds": 8.299,
+  "after_load": {
+    "battery_c": 36.4,
+    "battery_level": 32,
+    "available_kb": 2316980
+  },
+  "run_seconds": 886.741,
+  "exit_code": 4294967295,
+  "after": {
+    "battery_c": 37.3,
+    "battery_level": 30,
+    "available_kb": 807464
+  }
+}

@@ -1,0 +1,261 @@
+# -*- coding: utf-8 -*-
+"""БРИИИЛИАНТ: Android bubble badge renderer PoC.
+
+This adapter renders only locally supplied labels. It does not analyse chats,
+read message text, send messages, access history, or use the network.
+"""
+
+import json
+
+from base_plugin import BasePlugin, MethodHook
+from hook_utils import get_method
+from ui.settings import EditText, Header, Switch, Text
+
+from android.graphics import Color, Paint, Typeface
+from org.telegram.messenger import AndroidUtilities
+
+
+__id__ = "brilliant_bubble_badges_android"
+__name__ = "БРИИИЛИАНТ — значки сообщений (PoC)"
+__description__ = "Локальная отрисовка заранее размеченных значков в пузырях exteraless; по умолчанию выключено."
+__author__ = "БРИИИЛИАНТ research"
+__version__ = "0.1.0"
+__icon__ = "exteraPlugins/1"
+__app_version__ = "==13.3.1"
+__sdk_version__ = "==1.4.6.5"
+__permissions__ = ["hooks"]
+
+
+CHAT_MESSAGE_CELL = "org.telegram.ui.Cells.ChatMessageCell"
+DRAW_METHOD = "onDraw"
+DRAW_SIGNATURE = "android.graphics.Canvas"
+DEFAULT_RENDER_ENABLED = False
+DEFAULT_ANNOTATIONS_JSON = "{}"
+MAX_ANNOTATIONS_CHARS = 6000
+MAX_ANNOTATIONS = 200
+
+# Original glyphs are deliberately used instead of Chess.com artwork.
+# "none" has no glyph and is intentionally not accepted.
+CATEGORY_GLYPHS = {
+    "brilliant": "!!",
+    "great": "!",
+    "best": "★",
+    "excellent": "✓",
+    "good": "·",
+    "book": "B",
+    "inaccuracy": "?!",
+    "mistake": "?",
+    "miss": "×",
+    "blunder": "??",
+}
+
+
+def parse_local_annotations(raw):
+    """Return {(account_id, dialog_id, message_id): glyph}; invalid input is inert."""
+    if not isinstance(raw, str) or len(raw) > MAX_ANNOTATIONS_CHARS:
+        return {}
+    try:
+        payload = json.loads(raw)
+    except (TypeError, ValueError):
+        return {}
+    if not isinstance(payload, dict) or len(payload) > MAX_ANNOTATIONS:
+        return {}
+
+    result = {}
+    for raw_key, category in payload.items():
+        if not isinstance(raw_key, str) or not isinstance(category, str):
+            continue
+        parts = raw_key.split(":")
+        if len(parts) != 3:
+            continue
+        try:
+            account_id, dialog_id, message_id = (int(part, 10) for part in parts)
+        except (TypeError, ValueError):
+            continue
+        if account_id < 0 or message_id <= 0:
+            continue
+        glyph = CATEGORY_GLYPHS.get(category)
+        if glyph:
+            result[(account_id, dialog_id, message_id)] = glyph
+    return result
+
+
+class _BubbleDrawHook(MethodHook):
+    def __init__(self, plugin):
+        self.plugin = plugin
+
+    def after_hooked_method(self, param):
+        # A rendering failure must never break Telegram's original message draw.
+        try:
+            self.plugin._draw_local_badge(param)
+        except Exception:
+            return
+
+
+class BrilliantBubbleBadgesPlugin(BasePlugin):
+    def on_plugin_load(self):
+        self._draw_unhook = None
+        self._draw_handler = None
+        self._annotations = {}
+        self._background_paint = None
+        self._glyph_paint = None
+        self._reload_annotations()
+
+        # Both gates are intentionally closed by default. No hook is installed
+        # until the user enables rendering AND supplies at least one annotation.
+        self._sync_hook()
+
+    def on_plugin_unload(self):
+        self._remove_hook()
+
+    def create_settings(self):
+        return [
+            Header(text="БРИИИЛИАНТ — локальная отрисовка"),
+            Switch(
+                key="render_enabled",
+                text="Включить значки в пузырях",
+                default=DEFAULT_RENDER_ENABLED,
+                subtext="По умолчанию выключено. Для установки хука также нужна хотя бы одна локальная метка.",
+                icon="msg_visibility",
+                on_change=self._on_render_enabled_changed,
+            ),
+            EditText(
+                key="annotations_json",
+                hint="JSON: account_id:dialog_id:message_id → category",
+                default=DEFAULT_ANNOTATIONS_JSON,
+                multiline=True,
+                max_length=MAX_ANNOTATIONS_CHARS,
+                on_change=self._on_annotations_changed,
+            ),
+            Text(
+                text="Только локальные метки",
+                subtext="Читаются только account/chat/message ID и направление текущей ячейки. Текст, автор, медиа и история не читаются. Сетевого кода нет.",
+                icon="msg_info",
+            ),
+            Text(
+                text="Экспериментальный внутренний hook",
+                subtext="Разрешение hooks опасное и даёт широкие возможности Java-hooking. Этот PoC не ограничивает его на уровне песочницы. Не включайте неизвестные плагины.",
+                icon="msg_warning",
+                red=True,
+            ),
+        ]
+
+    def _on_render_enabled_changed(self, value):
+        self.set_setting("render_enabled", bool(value))
+        self._sync_hook()
+
+    def _on_annotations_changed(self, value):
+        self.set_setting("annotations_json", str(value))
+        self._reload_annotations()
+        self._sync_hook()
+
+    def _reload_annotations(self):
+        raw = self.get_setting("annotations_json", DEFAULT_ANNOTATIONS_JSON)
+        self._annotations = parse_local_annotations(raw)
+
+    def _sync_hook(self):
+        enabled = bool(self.get_setting("render_enabled", DEFAULT_RENDER_ENABLED))
+        if not enabled or not self._annotations:
+            self._remove_hook()
+            return
+        if self._draw_unhook is not None:
+            return
+
+        try:
+            draw_method = get_method(CHAT_MESSAGE_CELL, DRAW_METHOD, DRAW_SIGNATURE)
+            if draw_method is None:
+                self.logger.warning("ChatMessageCell.onDraw(Canvas) отсутствует; отрисовка отключена.")
+                return
+            self._draw_handler = _BubbleDrawHook(self)
+            self._draw_unhook = self.hook_method(draw_method, self._draw_handler, priority=100)
+            if self._draw_unhook is None:
+                self._draw_handler = None
+                self.logger.warning("Хук ChatMessageCell.onDraw(Canvas) не установлен; отрисовка отключена.")
+        except Exception:
+            self._draw_unhook = None
+            self._draw_handler = None
+            self.logger.warning("Не удалось установить Android bubble hook; отрисовка отключена.")
+
+    def _remove_hook(self):
+        if self._draw_unhook is not None:
+            try:
+                self.unhook_method(self._draw_unhook)
+            except Exception:
+                pass
+        self._draw_unhook = None
+        self._draw_handler = None
+
+    def _ensure_paints(self):
+        if self._background_paint is not None and self._glyph_paint is not None:
+            return
+        self._background_paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        self._background_paint.setColor(Color.rgb(134, 45, 50))
+
+        self._glyph_paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        self._glyph_paint.setColor(Color.rgb(216, 197, 160))
+        self._glyph_paint.setTextAlign(Paint.Align.CENTER)
+        self._glyph_paint.setTypeface(Typeface.create("sans-serif", Typeface.BOLD))
+        self._glyph_paint.setTextSize(float(AndroidUtilities.dp(8)))
+
+    def _draw_local_badge(self, param):
+        if not self._annotations:
+            return
+
+        cell = param.thisObject
+        if cell is None:
+            return
+        message = cell.getMessageObject()
+        if message is None:
+            return
+
+        # Only stable identifiers and direction are read from the visible cell.
+        key = (
+            int(cell.currentAccount),
+            int(message.getDialogId()),
+            int(message.getId()),
+        )
+        glyph = self._annotations.get(key)
+        if glyph is None:
+            return
+
+        drawable = cell.currentBackgroundDrawable
+        if drawable is None:
+            return
+        bounds = drawable.getBounds()
+        if bounds is None:
+            return
+
+        radius = int(AndroidUtilities.dp(8))
+        gap = int(AndroidUtilities.dp(2))
+        edge = int(AndroidUtilities.dp(2))
+        width = int(cell.getWidth())
+        height = int(cell.getHeight())
+        if width <= 0 or height <= 0:
+            return
+
+        # Place the 16dp marker in the free horizontal margin beside the lower
+        # bubble corner. If there is no room, skip it instead of covering text.
+        if bool(message.isOutOwner()):
+            center_x = int(bounds.left) - radius - gap
+        else:
+            center_x = int(bounds.right) + radius + gap
+        center_y = int(bounds.bottom) - radius
+
+        if center_x - radius < edge or center_x + radius > width - edge:
+            return
+        if center_y - radius < edge or center_y + radius > height - edge:
+            return
+
+        canvas = param.args[0]
+        self._ensure_paints()
+        save_count = canvas.save()
+        try:
+            canvas.drawCircle(float(center_x), float(center_y), float(radius), self._background_paint)
+            canvas.drawText(
+                glyph,
+                float(center_x),
+                float(center_y + AndroidUtilities.dp(3)),
+                self._glyph_paint,
+            )
+        finally:
+            canvas.restoreToCount(save_count)

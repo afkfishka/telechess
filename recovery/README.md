@@ -1,0 +1,11 @@
+# Восстановление проекта после удаления локальных файлов
+
+Сохранён исходный код Windows-интеграции, исторические Android-эксперименты, синтетические наборы и результаты тестирования, отчёты, скрипты и контрольные суммы моделей. Актуальный Windows-код — в `telegram-integration/windows/`; исторические README могут описывать более ранние этапы. Замороженные исследовательские материалы не пересчитывались; в некоторых отчётах и JSON заменены абсолютные пути с локальным именем пользователя. Диагностические stdout/stderr и server logs не сохранены.
+
+1. `git clone https://github.com/afkfishka/telechess.git`.
+2. Следуйте `telegram-integration/windows/README.md`: закреплённый upstream commit, submodules, подготовка зависимостей, native patch, Python SDK и Release build. `recovery/build-manifest.json` фиксирует версии и SHA256 последнего EXE и пакета. Дополнительные патчи `upstream-prepare.patch` и `upstream-cmake-options.patch` сохраняют изменения staging для воспроизведения сборки; не применяйте повторно изменения, уже внесённые build-скриптами.
+3. `python -B telegram-integration/windows/build_plugin.py` и `python -B telegram-integration/windows/build/launch_integrated_windows.py --synthetic`.
+4. Установите llama.cpp b13146 из официальных релизов https://github.com/ggml-org/llama.cpp/releases. Модели GGUF скачиваются отдельно: имена, размеры и SHA256 перечислены в `research/MODEL_MANIFEST_V4.json`, лицензии — в `research/LICENSES_V4.md`, процедуры исследования — в `research/REPRODUCE_V4.md`.
+5. Для ChatGPT выполните `cloud-research/windows-siwc/setup.cmd` и авторизуйтесь заново в штатном интерфейсе. Подключение только по явному согласию; Telegram API credentials укажите самостоятельно. Используйте отдельный новый профиль exDesktop и штатное подтверждение доверия к плагину.
+
+В GitHub намеренно нет GGUF, бинарных движков, готового Telegram.exe/APK, сборочных кэшей, приватных ключей, OAuth-сессий, токенов, tdata или личных переписок. Бинарники нужно скачивать/собирать заново. Полное восстановление исходников не означает побайтовое восстановление всех прежних артефактов и пользовательского состояния. На момент архивации 0.3.2-poc прошёл 134 офлайн-теста, но не был установлен в живой клиент; визуальная проверка значков на реальных сообщениях не завершена. Последнее подключение ChatGPT вернуло auth_or_catalog.

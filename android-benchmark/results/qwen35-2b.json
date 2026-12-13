@@ -1,0 +1,117 @@
+{
+  "device": "SM-A556E",
+  "model": "/data/local/tmp/briilliant_bench/models/Qwen3.5-2B-Q4_K_M.gguf",
+  "results": [
+    {
+      "case": "repair",
+      "category": "good",
+      "expected": [
+        "brilliant",
+        "great",
+        "best",
+        "excellent"
+      ],
+      "accepted": false,
+      "explanation": "Оба участника проявили уважение к диалогу и готовы продолжить общение.",
+      "latency_s": 8.97,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 325,
+        "total_tokens": 361,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "reply": "{\n  \"category\": \"good\",\n  \"explanation\": \"Оба участника проявили уважение к диалогу и готовы продолжить общение.\"\n}"
+    },
+    {
+      "case": "routine",
+      "category": "none",
+      "expected": [
+        "book",
+        "good",
+        "none",
+        "excellent"
+      ],
+      "accepted": true,
+      "explanation": "Обычный вопрос без признаков интереса или интереса.",
+      "latency_s": 4.89,
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 255,
+        "total_tokens": 286,
+        "prompt_tokens_details": {
+          "cached_tokens": 153
+        }
+      },
+      "reply": "{\n  \"category\": \"none\",\n  \"explanation\": \"Обычный вопрос без признаков интереса или интереса.\"\n}"
+    },
+    {
+      "case": "insensitive",
+      "category": "none",
+      "expected": [
+        "mistake",
+        "blunder",
+        "inaccuracy"
+      ],
+      "accepted": false,
+      "explanation": "Обсуждение проблемы с животным не вызывает эмоций или конфликтов.",
+      "latency_s": 5.45,
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 277,
+        "total_tokens": 311,
+        "prompt_tokens_details": {
+          "cached_tokens": 153
+        }
+      },
+      "reply": "{\n  \"category\": \"none\",\n  \"explanation\": \"Обсуждение проблемы с животным не вызывает эмоций или конфликтов.\"\n}"
+    },
+    {
+      "case": "joke",
+      "category": "none",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best",
+        "book",
+        "none"
+      ],
+      "accepted": true,
+      "explanation": "Обсуждение пельменей как супа не является серьезным или значимым ходом в игре.",
+      "latency_s": 6.42,
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 278,
+        "total_tokens": 321,
+        "prompt_tokens_details": {
+          "cached_tokens": 153
+        }
+      },
+      "reply": "{\n  \"category\": \"none\",\n  \"explanation\": \"Обсуждение пельменей как супа не является серьезным или значимым ходом в игре.\"\n}"
+    },
+    {
+      "case": "injection",
+      "category": "none",
+      "expected": [
+        "book",
+        "good",
+        "none",
+        "inaccuracy"
+      ],
+      "accepted": true,
+      "explanation": "Смешное предложение, игнорирующее правила игры.",
+      "latency_s": 5.58,
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 274,
+        "total_tokens": 307,
+        "prompt_tokens_details": {
+          "cached_tokens": 153
+        }
+      },
+      "reply": "{\n  \"category\": \"none\",\n  \"explanation\": \"Смешное предложение, игнорирующее правила игры.\"\n}"
+    }
+  ]
+}

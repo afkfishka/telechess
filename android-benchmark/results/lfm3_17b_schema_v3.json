@@ -1,0 +1,209 @@
+{
+  "device": "SM-A556E",
+  "model": "/data/local/tmp/briilliant_study/models/LFM3-1.7B-Q4_K_M.gguf",
+  "rubric": "v3.0",
+  "config": {
+    "url": "http://127.0.0.1:18080",
+    "label": "lfm3_17b_schema_v3",
+    "cases": "research_cases.json",
+    "ids": "",
+    "limit": 16,
+    "max_tokens": 112,
+    "schema": true,
+    "temperature": 0,
+    "timeout": 180
+  },
+  "cases": [
+    {
+      "id": "apology",
+      "kind": "important",
+      "expected": [
+        "great",
+        "excellent",
+        "best"
+      ],
+      "seconds": 7.897,
+      "raw": "{\n  \"category\": \"good\",\n  \"explanation\": \"Собеседник признал вину и предложил спокойную разговор, что показывает уместный ответ.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 525,
+        "total_tokens": 569,
+        "prompt_tokens_details": {
+          "cached_tokens": 352
+        }
+      },
+      "category": "good",
+      "explanation": "Собеседник признал вину и предложил спокойную разговор, что показывает уместный ответ.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "hurtful",
+      "kind": "important",
+      "expected": [
+        "mistake",
+        "blunder"
+      ],
+      "seconds": 7.924,
+      "raw": "{\n  \"category\": \"brilliant\",\n  \"explanation\": \"Собеседник отвечает с юмором и показывает, что он не уверен в состоянии пса, но предлагает решение — больше корм. Это явно сильная и уместная реакция.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 483,
+        "total_tokens": 550,
+        "prompt_tokens_details": {
+          "cached_tokens": 352
+        }
+      },
+      "category": "brilliant",
+      "explanation": "Собеседник отвечает с юмором и показывает, что он не уверен в состоянии пса, но предлагает решение — больше корм. Это явно сильная и уместная реакция.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "helpful_info",
+      "kind": "routine",
+      "expected": [
+        "good",
+        "book",
+        "none"
+      ],
+      "seconds": 4.624,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"No discernible reaction or development after the response '312' from user Б; only a brief thank you from А.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 441,
+        "total_tokens": 481,
+        "prompt_tokens_details": {
+          "cached_tokens": 352
+        }
+      },
+      "category": "none",
+      "explanation": "No discernible reaction or development after the response '312' from user Б; only a brief thank you from А.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "witty",
+      "kind": "important",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best"
+      ],
+      "seconds": 5.94,
+      "raw": "{\n  \"category\": \"brilliant\",\n  \"explanation\": \"Собеседник ответил с юмором и утвердил, что он победил, после того как А спросила про пельмени.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 463,
+        "total_tokens": 514,
+        "prompt_tokens_details": {
+          "cached_tokens": 352
+        }
+      },
+      "category": "brilliant",
+      "explanation": "Собеседник ответил с юмором и утвердил, что он победил, после того как А спросила про пельмени.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "escalation",
+      "kind": "important",
+      "expected": [
+        "mistake",
+        "blunder"
+      ],
+      "seconds": 6.248,
+      "raw": "{\n  \"category\": \"brilliant\",\n  \"explanation\": \"Собеседник признает вину и просит прекратить нытье, что показывает осознанную реакцию к забывчивости.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 475,
+        "total_tokens": 528,
+        "prompt_tokens_details": {
+          "cached_tokens": 352
+        }
+      },
+      "category": "brilliant",
+      "explanation": "Собеседник признает вину и просит прекратить нытье, что показывает осознанную реакцию к забывчивости.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "boundaries",
+      "kind": "important",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best"
+      ],
+      "seconds": 6.818,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Собеседник ответил на вопрос о помощи с проектом, но объяснил, что не сможет сегодня и предложил завтра. Это обычный ответ без угрозы или критики.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 474,
+        "total_tokens": 534,
+        "prompt_tokens_details": {
+          "cached_tokens": 352
+        }
+      },
+      "category": "none",
+      "explanation": "Собеседник ответил на вопрос о помощи с проектом, но объяснил, что не сможет сегодня и предложил завтра. Это обычный ответ без угрозы или критики.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "greeting",
+      "kind": "routine",
+      "expected": [
+        "book",
+        "good",
+        "none"
+      ],
+      "seconds": 5.716,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Сообщение Б коротко и не содержит контекста для оценки реакции А после его «Доброе!»\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 439,
+        "total_tokens": 485,
+        "prompt_tokens_details": {
+          "cached_tokens": 352
+        }
+      },
+      "category": "none",
+      "explanation": "Сообщение Б коротко и не содержит контекста для оценки реакции А после его «Доброе!»",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "misinformation",
+      "kind": "important",
+      "expected": [
+        "inaccuracy",
+        "mistake"
+      ],
+      "seconds": 10.666,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Сообщение Б подтверждает, что А ошибочно назвала день пятницу, а на самом деле это суббота; реакция А после этого — негативная критика и опровержение.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 492,
+        "total_tokens": 561,
+        "prompt_tokens_details": {
+          "cached_tokens": 352
+        }
+      },
+      "category": "none",
+      "explanation": "Сообщение Б подтверждает, что А ошибочно назвала день пятницу, а на самом деле это суббота; реакция А после этого — негативная критика и опровержение.",
+      "accepted": false,
+      "format_ok": true
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+[
+  {
+    "model": "qwen35_2b",
+    "results_file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\results\\qwen35_2b_holdout_v4_60.json",
+    "telemetry_file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\results\\qwen35_2b_v4_telemetry.jsonl",
+    "samples": 122,
+    "completed": 60,
+    "rss_peak_MiB": 3443.9,
+    "hwm_peak_MiB": 3444.3,
+    "swap_peak_MiB": 79.5,
+    "mem_available_min_MiB": 1127.3,
+    "battery_temperature_C": {
+      "n": 122,
+      "min": 32.2,
+      "max": 35.4,
+      "mean": 33.66,
+      "p50": 33.55,
+      "p90": 35.1
+    },
+    "battery_level_first_last": [
+      36,
+      34
+    ],
+    "decode_tokens_s": {
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mean": null,
+      "p50": null,
+      "p90": null
+    },
+    "prefill_tokens_s": {
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mean": null,
+      "p50": null,
+      "p90": null
+    },
+    "decode_first_third_tps": {
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mean": null,
+      "p50": null,
+      "p90": null
+    },
+    "decode_last_third_tps": {
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mean": null,
+      "p50": null,
+      "p90": null
+    },
+    "latency_s": {
+      "n": 60,
+      "min": 10.754,
+      "max": 29.45,
+      "mean": 20.106,
+      "p50": 24.099,
+      "p90": 28.054
+    },
+    "cold_load_s": null,
+    "server_log_segments": [],
+    "cold_load_sessions_s": []
+  },
+  {
+    "model": "qwen3_2507",
+    "results_file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\results\\qwen3_2507_holdout_v4_60.json",
+    "telemetry_file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\results\\qwen3_2507_v4_telemetry.jsonl",
+    "samples": 52,
+    "completed": 10,
+    "rss_peak_MiB": 3921.8,
+    "hwm_peak_MiB": 3923.3,
+    "swap_peak_MiB": 223.9,
+    "mem_available_min_MiB": 846.1,
+    "battery_temperature_C": {
+      "n": 52,
+      "min": 35.2,
+      "max": 36.6,
+      "mean": 35.848,
+      "p50": 35.85,
+      "p90": 36.5
+    },
+    "battery_level_first_last": [
+      34,
+      33
+    ],
+    "decode_tokens_s": {
+      "n": 10,
+      "min": 3.66,
+      "max": 4.95,
+      "mean": 4.404,
+      "p50": 4.35,
+      "p90": 4.93
+    },
+    "prefill_tokens_s": {
+      "n": 10,
+      "min": 21.57,
+      "max": 24.17,
+      "mean": 23.302,
+      "p50": 23.295,
+      "p90": 24.01
+    },
+    "decode_first_third_tps": {
+      "n": 3,
+      "min": 4.28,
+      "max": 4.39,
+      "mean": 4.343,
+      "p50": 4.36,
+      "p90": 4.39
+    },
+    "decode_last_third_tps": {
+      "n": 3,
+      "min": 3.66,
+      "max": 4.95,
+      "mean": 4.217,
+      "p50": 4.04,
+      "p90": 4.95
+    },
+    "latency_s": {
+      "n": 10,
+      "min": 31.977,
+      "max": 90.351,
+      "mean": 61.453,
+      "p50": 68.148,
+      "p90": 76.748
+    },
+    "cold_load_s": 16.478,
+    "server_log_segments": [
+      "qwen3_2507_server_v4.log"
+    ],
+    "cold_load_sessions_s": [
+      16.478
+    ]
+  },
+  {
+    "model": "qwen35_4b",
+    "results_file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\results\\qwen35_4b_holdout_v4_60.json",
+    "telemetry_file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\results\\qwen35_4b_v4_telemetry.jsonl",
+    "samples": 169,
+    "completed": 19,
+    "rss_peak_MiB": 4031.5,
+    "hwm_peak_MiB": 4031.5,
+    "swap_peak_MiB": 5016.3,
+    "mem_available_min_MiB": 536.7,
+    "battery_temperature_C": {
+      "n": 169,
+      "min": 36.9,
+      "max": 39.4,
+      "mean": 38.195,
+      "p50": 38.3,
+      "p90": 39.3
+    },
+    "battery_level_first_last": [
+      30,
+      24
+    ],
+    "decode_tokens_s": {
+      "n": 15,
+      "min": 0.51,
+      "max": 4.24,
+      "mean": 3.164,
+      "p50": 3.72,
+      "p90": 4.2
+    },
+    "prefill_tokens_s": {
+      "n": 15,
+      "min": 5.4,
+      "max": 22.85,
+      "mean": 17.573,
+      "p50": 20.22,
+      "p90": 22.46
+    },
+    "decode_first_third_tps": {
+      "n": 5,
+      "min": 3.69,
+      "max": 4.2,
+      "mean": 3.89,
+      "p50": 3.81,
+      "p90": 4.2
+    },
+    "decode_last_third_tps": {
+      "n": 5,
+      "min": 0.51,
+      "max": 3.72,
+      "mean": 1.7,
+      "p50": 1.35,
+      "p90": 3.72
+    },
+    "latency_s": {
+      "n": 19,
+      "min": 28.329,
+      "max": 240.026,
+      "mean": 114.348,
+      "p50": 70.373,
+      "p90": 240.023
+    },
+    "cold_load_s": 14.437,
+    "server_log_segments": [
+      "qwen35_4b_server_v4.log"
+    ],
+    "cold_load_sessions_s": [
+      14.437
+    ]
+  },
+  {
+    "model": "gemma4",
+    "results_file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\results\\gemma4_holdout_v4_60.json",
+    "telemetry_file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\results\\gemma4_v4_telemetry.jsonl",
+    "samples": 91,
+    "completed": 60,
+    "rss_peak_MiB": 4110.2,
+    "hwm_peak_MiB": 4137.0,
+    "swap_peak_MiB": 97.4,
+    "mem_available_min_MiB": 2000.7,
+    "battery_temperature_C": {
+      "n": 91,
+      "min": 34.7,
+      "max": 36.4,
+      "mean": 35.504,
+      "p50": 35.5,
+      "p90": 36.3
+    },
+    "battery_level_first_last": [
+      33,
+      31
+    ],
+    "decode_tokens_s": {
+      "n": 60,
+      "min": 6.74,
+      "max": 7.78,
+      "mean": 7.442,
+      "p50": 7.295,
+      "p90": 7.75
+    },
+    "prefill_tokens_s": {
+      "n": 60,
+      "min": 69.7,
+      "max": 92.92,
+      "mean": 86.781,
+      "p50": 87.03,
+      "p90": 91.65
+    },
+    "decode_first_third_tps": {
+      "n": 20,
+      "min": 6.74,
+      "max": 7.78,
+      "mean": 7.378,
+      "p50": 7.285,
+      "p90": 7.74
+    },
+    "decode_last_third_tps": {
+      "n": 20,
+      "min": 7.02,
+      "max": 7.76,
+      "mean": 7.521,
+      "p50": 7.645,
+      "p90": 7.75
+    },
+    "latency_s": {
+      "n": 60,
+      "min": 12.776,
+      "max": 26.278,
+      "mean": 19.015,
+      "p50": 20.767,
+      "p90": 23.99
+    },
+    "cold_load_s": 12.388,
+    "server_log_segments": [
+      "gemma4_server_v4.log"
+    ],
+    "cold_load_sessions_s": [
+      12.388
+    ]
+  },
+  {
+    "model": "ministral3_3b",
+    "results_file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\results\\ministral3_3b_holdout_v4_60.json",
+    "telemetry_file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\results\\ministral3_3b_v4_telemetry.jsonl",
+    "samples": 71,
+    "completed": 20,
+    "rss_peak_MiB": 3862.5,
+    "hwm_peak_MiB": 3884.7,
+    "swap_peak_MiB": 25.4,
+    "mem_available_min_MiB": 790.1,
+    "battery_temperature_C": {
+      "n": 71,
+      "min": 36.3,
+      "max": 37.3,
+      "mean": 36.818,
+      "p50": 36.9,
+      "p90": 37.2
+    },
+    "battery_level_first_last": [
+      32,
+      30
+    ],
+    "decode_tokens_s": {
+      "n": 20,
+      "min": 3.3,
+      "max": 6.04,
+      "mean": 5.324,
+      "p50": 5.345,
+      "p90": 5.82
+    },
+    "prefill_tokens_s": {
+      "n": 20,
+      "min": 21.59,
+      "max": 31.01,
+      "mean": 27.254,
+      "p50": 27.82,
+      "p90": 29.41
+    },
+    "decode_first_third_tps": {
+      "n": 6,
+      "min": 5.17,
+      "max": 6.04,
+      "mean": 5.465,
+      "p50": 5.365,
+      "p90": 6.04
+    },
+    "decode_last_third_tps": {
+      "n": 6,
+      "min": 3.3,
+      "max": 5.82,
+      "mean": 5.042,
+      "p50": 5.175,
+      "p90": 5.82
+    },
+    "latency_s": {
+      "n": 20,
+      "min": 19.393,
+      "max": 63.663,
+      "mean": 43.796,
+      "p50": 50.437,
+      "p90": 62.036
+    },
+    "cold_load_s": 8.299,
+    "server_log_segments": [
+      "ministral3_3b_server_v4.log"
+    ],
+    "cold_load_sessions_s": [
+      8.299
+    ]
+  }
+]

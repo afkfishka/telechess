@@ -59,3 +59,8 @@ telegram-integration\windows\start_brilliant.cmd --chatgpt
 ## Upstream
 
 Нативный патч основан на [metawka/exDesktop](https://github.com/metawka/exDesktop), commit `448b689412e49a9d5eeec00c35c2723956aeb5db` (v7.5.1.2). Лицензия upstream GNU GPL v3 сохранена в [LICENSES/exDesktop-GPL-3.0.txt](LICENSES/exDesktop-GPL-3.0.txt); см. [NOTICE.md](NOTICE.md). Проект не является официальным клиентом Telegram или OpenAI.
+
+
+## Восстановление проекта
+
+[Инструкция восстановления и архив исследовательских материалов](recovery/README.md).

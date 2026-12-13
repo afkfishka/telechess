@@ -1,0 +1,32 @@
+{
+  "datetime_utc": "2026-12-10T22:42:35.720231+00:00",
+  "dataset_sha256": "7bb899265ca2852416cad7c6452387cf6cff4e3fe316a94f7a7e1c537d0e0af0",
+  "backend": "gpu",
+  "hardware": "i5-11400F 6C/12T; NVIDIA RTX 2060 6GB",
+  "model": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\models\\google_gemma-4-E2B-it-Q4_K_M.gguf",
+  "gpu_before": "NVIDIA GeForce RTX 2060, 1207, 4749, 0",
+  "server_command": [
+    "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\pc-benchmark\\engine\\cuda\\llama-server.exe",
+    "-m",
+    "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\models\\google_gemma-4-E2B-it-Q4_K_M.gguf",
+    "-c",
+    "2048",
+    "-t",
+    "6",
+    "-tb",
+    "6",
+    "-ngl",
+    "99",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18081",
+    "-np",
+    "1",
+    "--reasoning",
+    "off"
+  ],
+  "startup_seconds": 2.663,
+  "gpu_after_load": "NVIDIA GeForce RTX 2060, 2858, 3098, 20",
+  "v4_rubric_sha256": "33ca8028109fee07be960123c9437c493d7b3b9f14b78354aaeafd269d40f8b7"
+}

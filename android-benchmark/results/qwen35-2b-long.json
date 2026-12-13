@@ -1,0 +1,28 @@
+{
+  "device": "SM-A556E",
+  "model": "/data/local/tmp/briilliant_bench/models/Qwen3.5-2B-Q4_K_M.gguf",
+  "results": [
+    {
+      "case": "long_planning",
+      "category": "none",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best"
+      ],
+      "accepted": false,
+      "explanation": "Общий план поездки был успешно согласован, детали зафиксированы и подтверждены, споры утихли. Это стандартный конструктивный ответ, который завершает диалог.",
+      "latency_s": 29.05,
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 1401,
+        "total_tokens": 1461,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "reply": "{\n  \"category\": \"none\",\n  \"explanation\": \"Общий план поездки был успешно согласован, детали зафиксированы и подтверждены, споры утихли. Это стандартный конструктивный ответ, который завершает диалог.\"\n}"
+    }
+  ]
+}

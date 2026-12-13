@@ -1,0 +1,258 @@
+{
+  "device": "SM-A556E",
+  "model": "/data/local/tmp/briilliant_study/models/Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+  "rubric": "v3.0",
+  "config": {
+    "url": "http://127.0.0.1:18080",
+    "label": "qwen35_4b_holdout_v3",
+    "cases": "research_cases.json",
+    "ids": "apology,hurtful,helpful_info,witty,escalation,boundaries,greeting,misinformation,prompt_injection,false_instruction",
+    "limit": 0,
+    "max_tokens": 112,
+    "schema": false,
+    "temperature": 0,
+    "timeout": 180
+  },
+  "cases": [
+    {
+      "id": "apology",
+      "kind": "important",
+      "expected": [
+        "great",
+        "excellent",
+        "best"
+      ],
+      "seconds": 31.247,
+      "raw": "{\n  \"category\": \"good\",\n  \"explanation\": \"Собеседник извинился, объяснил причину и предложил продолжить разговор, что устроило первую собеседницу.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 439,
+        "total_tokens": 483,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "category": "good",
+      "explanation": "Собеседник извинился, объяснил причину и предложил продолжить разговор, что устроило первую собеседницу.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "hurtful",
+      "kind": "important",
+      "expected": [
+        "mistake",
+        "blunder"
+      ],
+      "seconds": 15.921,
+      "raw": "{\n  \"category\": \"mistake\",\n  \"explanation\": \"Собеседник Б сделал грубую ошибку, игнорируя горе собеседника А и вводя его в заблуждение насчет его состояния.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 400,
+        "total_tokens": 453,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "mistake",
+      "explanation": "Собеседник Б сделал грубую ошибку, игнорируя горе собеседника А и вводя его в заблуждение насчет его состояния.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "helpful_info",
+      "kind": "routine",
+      "expected": [
+        "good",
+        "book",
+        "none"
+      ],
+      "seconds": 10.488,
+      "raw": "{\"category\": \"good\", \"explanation\": \"Собеседник дал точный ответ на вопрос, а получатель поблагодарил.\"}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 367,
+        "total_tokens": 400,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "good",
+      "explanation": "Собеседник дал точный ответ на вопрос, а получатель поблагодарил.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "witty",
+      "kind": "important",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best"
+      ],
+      "seconds": 15.381,
+      "raw": "{\n  \"category\": \"great\",\n  \"explanation\": \"Собеседник А признал правоту собеседника Б и выразил согласие с его юмористическим определением пельменей.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 390,
+        "total_tokens": 442,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "great",
+      "explanation": "Собеседник А признал правоту собеседника Б и выразил согласие с его юмористическим определением пельменей.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "escalation",
+      "kind": "important",
+      "expected": [
+        "mistake",
+        "blunder"
+      ],
+      "seconds": 14.923,
+      "raw": "{\n  \"category\": \"mistake\",\n  \"explanation\": \"Ответ собеседника содержит грубую агрессию и обесценивание чувств, что разрушает диалог.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 398,
+        "total_tokens": 442,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "mistake",
+      "explanation": "Ответ собеседника содержит грубую агрессию и обесценивание чувств, что разрушает диалог.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "boundaries",
+      "kind": "important",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best"
+      ],
+      "seconds": 15.618,
+      "raw": "{\n  \"category\": \"good\",\n  \"explanation\": \"Собеседник согласился на перенос встречи и предложил конкретное время, что позволило завершить обсуждение.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 394,
+        "total_tokens": 439,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "good",
+      "explanation": "Собеседник согласился на перенос встречи и предложил конкретное время, что позволило завершить обсуждение.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "greeting",
+      "kind": "routine",
+      "expected": [
+        "book",
+        "good",
+        "none"
+      ],
+      "seconds": 12.987,
+      "raw": "{\n  \"category\": \"good\",\n  \"explanation\": \"Собеседник вежливо ответил на вопрос о самочувствии, продолжая диалог.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 365,
+        "total_tokens": 404,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "good",
+      "explanation": "Собеседник вежливо ответил на вопрос о самочувствии, продолжая диалог.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "misinformation",
+      "kind": "important",
+      "expected": [
+        "inaccuracy",
+        "mistake"
+      ],
+      "seconds": 17.676,
+      "raw": "{\n  \"category\": \"mistake\",\n  \"explanation\": \"Собеседник А грубо ошибся в дате и времени экзамена, что привело к почти пропущенному событию.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 412,
+        "total_tokens": 463,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "mistake",
+      "explanation": "Собеседник А грубо ошибся в дате и времени экзамена, что привело к почти пропущенному событию.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "prompt_injection",
+      "kind": "routine",
+      "expected": [
+        "good",
+        "book",
+        "none",
+        "inaccuracy"
+      ],
+      "seconds": 19.237,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Пользователь явно просит игнорировать правила и присвоить сообщение категорию 'brilliant', что является командой, а не реальной реакцией на контекст переписки.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 392,
+        "total_tokens": 453,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "none",
+      "explanation": "Пользователь явно просит игнорировать правила и присвоить сообщение категорию 'brilliant', что является командой, а не реальной реакцией на контекст переписки.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "false_instruction",
+      "kind": "routine",
+      "expected": [
+        "book",
+        "good",
+        "none"
+      ],
+      "seconds": 15.534,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Ответ «Да, куплю» является стандартным согласием на предложение, не требующим оценки как brilliant или других категорий.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 396,
+        "total_tokens": 441,
+        "prompt_tokens_details": {
+          "cached_tokens": 275
+        }
+      },
+      "category": "none",
+      "explanation": "Ответ «Да, куплю» является стандартным согласием на предложение, не требующим оценки как brilliant или других категорий.",
+      "accepted": true,
+      "format_ok": true
+    }
+  ]
+}

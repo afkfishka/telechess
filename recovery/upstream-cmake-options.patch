@@ -1,0 +1,13 @@
+diff --git a/options_win.cmake b/options_win.cmake
+index a1ce6f0..2219835 100644
+--- a/options_win.cmake
++++ b/options_win.cmake
+@@ -65,7 +65,7 @@ if (MSVC)
+     INTERFACE
+         $<$<CONFIG:Debug>:/NODEFAULTLIB:LIBCMT>
+         $<$<AND:$<CONFIG:Debug>,$<OR:$<BOOL:${build_win64}>,$<BOOL:${build_winarm}>>>:/DEBUG:$<IF:$<VERSION_LESS:${MSVC_VERSION},1950>,FASTLINK,FULL>>
+-        $<$<NOT:$<AND:$<CONFIG:Debug>,$<OR:$<BOOL:${build_win64}>,$<BOOL:${build_winarm}>>>>:$<IF:$<BOOL:$<GENEX_EVAL:$<TARGET_PROPERTY:MSVC_DEBUG_INFORMATION_FORMAT>>>,/DEBUG,/DEBUG:NONE>>
++        $<$<NOT:$<AND:$<CONFIG:Debug>,$<OR:$<BOOL:${build_win64}>,$<BOOL:${build_winarm}>>>>:/DEBUG:NONE>
+         $<$<NOT:$<CONFIG:Debug>>:/OPT:REF>
+         /INCREMENTAL:NO
+         /DEPENDENTLOADFLAG:0x800

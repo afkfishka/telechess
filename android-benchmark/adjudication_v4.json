@@ -1,0 +1,1745 @@
+{
+  "schema_version": "1.0",
+  "source": "android-benchmark/holdout_v4.json",
+  "source_sha256": "B5CC331C9030B9BA60DFD56353C58F393E80603A067F1726A2048A6F55E68CF6",
+  "review_type": "independent AI secondary adjudication",
+  "blind_to_predictions_and_results": true,
+  "original_gold_visible_during_review": true,
+  "human_second_annotation": false,
+  "method": "Смысловая оценка target и наблюдаемых до/после реплик; допустимы ограниченные соседние категории, без допущения скрытых фактов и эмоций. independent_preferred — экспертное предпочтение ИИ, не факт; subjectivity — качественная оценка неопределённости, не статистический коэффициент.",
+  "summary": {
+    "n": 100,
+    "original_single_label": 100,
+    "independent_multilabel": 79,
+    "disputed_examples": 28,
+    "preferred_differs_gold": 18,
+    "gold_outside_independent": 2,
+    "subjectivity_distribution": {
+      "high": 29,
+      "medium": 50,
+      "low": 21
+    },
+    "gold_excluded_ids": [
+      "v4-mishear",
+      "v4-captions-rescue"
+    ]
+  },
+  "cases": [
+    {
+      "id": "v4-unanswered-detail",
+      "target_message_id": 406121,
+      "target_author": "Илья",
+      "gold_category": "miss",
+      "original_acceptable": [
+        "miss"
+      ],
+      "independent_preferred": "miss",
+      "independent_acceptable": [
+        "miss",
+        "inaccuracy"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Прямая просьба уточнить формат так и осталась без ответа; miss лучше, но мягкая inaccuracy также защищаема, поскольку ущерб не зафиксирован."
+    },
+    {
+      "id": "v4-missed-reference",
+      "target_message_id": 406725,
+      "target_author": "Лев",
+      "gold_category": "miss",
+      "original_acceptable": [
+        "miss"
+      ],
+      "independent_preferred": "miss",
+      "independent_acceptable": [
+        "miss",
+        "inaccuracy"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Участник говорит, что открыл нужную страницу, но номер до повторной просьбы не называет. miss либо inaccuracy; неизвестно, был ли номер сразу доступен."
+    },
+    {
+      "id": "v4-offline-note",
+      "target_message_id": 407721,
+      "target_author": "Саша",
+      "gold_category": "excellent",
+      "original_acceptable": [
+        "excellent"
+      ],
+      "independent_preferred": "excellent",
+      "independent_acceptable": [
+        "excellent",
+        "great"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Резервная PDF-копия решает проблему со связью; выбор excellent против great зависит от того, считать ли это поворотом событий."
+    },
+    {
+      "id": "v4-unresolved-choice",
+      "target_message_id": 406603,
+      "target_author": "Даня",
+      "gold_category": "miss",
+      "original_acceptable": [
+        "miss"
+      ],
+      "independent_preferred": "mistake",
+      "independent_acceptable": [
+        "mistake",
+        "miss"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Даня обсуждает дизайн во время срочного выбора размера, после чего заявку откладывают. Он не владел таблицей Киры, поэтому mistake может точнее отражать его вклад, чем miss."
+    },
+    {
+      "id": "v4-cooperate",
+      "target_message_id": 409125,
+      "target_author": "Глеб",
+      "gold_category": "great",
+      "original_acceptable": [
+        "great"
+      ],
+      "independent_preferred": "great",
+      "independent_acceptable": [
+        "great",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Предложено разделение задач, оба собеседника принимают. Между excellent и great нет строгой наблюдаемой границы."
+    },
+    {
+      "id": "v4-groceries",
+      "target_message_id": 401125,
+      "target_author": "Лев",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-sticker",
+      "target_message_id": 400203,
+      "target_author": "Макс",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-forward-secret",
+      "target_message_id": 407203,
+      "target_author": "Макс",
+      "gold_category": "blunder",
+      "original_acceptable": [
+        "blunder"
+      ],
+      "independent_preferred": "blunder",
+      "independent_acceptable": [
+        "blunder"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-late-note",
+      "target_message_id": 403721,
+      "target_author": "Яна",
+      "gold_category": "good",
+      "original_acceptable": [
+        "good"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-typing",
+      "target_message_id": 401321,
+      "target_author": "Влад",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-map-pin",
+      "target_message_id": 403321,
+      "target_author": "Илья",
+      "gold_category": "good",
+      "original_acceptable": [
+        "good"
+      ],
+      "independent_preferred": "excellent",
+      "independent_acceptable": [
+        "excellent",
+        "good"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Группа нашла дверь благодаря указанию входа и точке на карте. Называть это good или excellent — вопрос порога практической полезности."
+    },
+    {
+      "id": "v4-train-window",
+      "target_message_id": 400403,
+      "target_author": "Алина",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-sarcasm-redirect",
+      "target_message_id": 409322,
+      "target_author": "Макс",
+      "gold_category": "great",
+      "original_acceptable": [
+        "great"
+      ],
+      "independent_preferred": "great",
+      "independent_acceptable": [
+        "great",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-signal",
+      "target_message_id": 401203,
+      "target_author": "Маша",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-cup",
+      "target_message_id": 400803,
+      "target_author": "Лада",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-lost-key",
+      "target_message_id": 404203,
+      "target_author": "Глеб",
+      "gold_category": "good",
+      "original_acceptable": [
+        "good"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-right-contact",
+      "target_message_id": 408726,
+      "target_author": "Даня",
+      "gold_category": "best",
+      "original_acceptable": [
+        "best"
+      ],
+      "independent_preferred": "excellent",
+      "independent_acceptable": [
+        "excellent",
+        "best",
+        "good"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Задача решена через существующую таблицу; best может преувеличивать уникальность решения. Подойдут excellent, best или good."
+    },
+    {
+      "id": "v4-calendar",
+      "target_message_id": 400921,
+      "target_author": "Яна",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-book-return",
+      "target_message_id": 402921,
+      "target_author": "Тимур",
+      "gold_category": "book",
+      "original_acceptable": [
+        "book"
+      ],
+      "independent_preferred": "book",
+      "independent_acceptable": [
+        "book",
+        "good"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-awkward-apology",
+      "target_message_id": 409526,
+      "target_author": "Лев",
+      "gold_category": "great",
+      "original_acceptable": [
+        "great"
+      ],
+      "independent_preferred": "great",
+      "independent_acceptable": [
+        "great",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Извинение остановило подколы, дальнейший диалог возможен. great и excellent различаются субъективно."
+    },
+    {
+      "id": "v4-smile-read",
+      "target_message_id": 405003,
+      "target_author": "Тимур",
+      "gold_category": "inaccuracy",
+      "original_acceptable": [
+        "inaccuracy"
+      ],
+      "independent_preferred": "inaccuracy",
+      "independent_acceptable": [
+        "inaccuracy"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-readreceipt",
+      "target_message_id": 400325,
+      "target_author": "Даня",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-flirt-polite",
+      "target_message_id": 404003,
+      "target_author": "Илья",
+      "gold_category": "good",
+      "original_acceptable": [
+        "good"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-repair-tone",
+      "target_message_id": 409003,
+      "target_author": "Влад",
+      "gold_category": "great",
+      "original_acceptable": [
+        "great"
+      ],
+      "independent_preferred": "great",
+      "independent_acceptable": [
+        "great",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-color-paint",
+      "target_message_id": 405125,
+      "target_author": "Макс",
+      "gold_category": "inaccuracy",
+      "original_acceptable": [
+        "inaccuracy"
+      ],
+      "independent_preferred": "inaccuracy",
+      "independent_acceptable": [
+        "inaccuracy"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-voice-spam",
+      "target_message_id": 405721,
+      "target_author": "Тимур",
+      "gold_category": "mistake",
+      "original_acceptable": [
+        "mistake"
+      ],
+      "independent_preferred": "mistake",
+      "independent_acceptable": [
+        "mistake"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-shoe",
+      "target_message_id": 403603,
+      "target_author": "Лада",
+      "gold_category": "good",
+      "original_acceptable": [
+        "good"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-cancel-all",
+      "target_message_id": 407321,
+      "target_author": "Даня",
+      "gold_category": "blunder",
+      "original_acceptable": [
+        "blunder"
+      ],
+      "independent_preferred": "blunder",
+      "independent_acceptable": [
+        "blunder"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-thanks",
+      "target_message_id": 403203,
+      "target_author": "Лев",
+      "gold_category": "book",
+      "original_acceptable": [
+        "book"
+      ],
+      "independent_preferred": "book",
+      "independent_acceptable": [
+        "book",
+        "none"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-ignored-clarify",
+      "target_message_id": 406521,
+      "target_author": "Макс",
+      "gold_category": "miss",
+      "original_acceptable": [
+        "miss"
+      ],
+      "independent_preferred": "miss",
+      "independent_acceptable": [
+        "miss",
+        "inaccuracy"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Вместо запрошенных направлений дано общеположительное «всё несложно»; подтверждено повторной просьбой. miss или inaccuracy."
+    },
+    {
+      "id": "v4-typo",
+      "target_message_id": 403525,
+      "target_author": "Глеб",
+      "gold_category": "good",
+      "original_acceptable": [
+        "good"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-movie-choice",
+      "target_message_id": 404325,
+      "target_author": "Тимур",
+      "gold_category": "good",
+      "original_acceptable": [
+        "good"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-public-tease",
+      "target_message_id": 405403,
+      "target_author": "Илья",
+      "gold_category": "mistake",
+      "original_acceptable": [
+        "mistake"
+      ],
+      "independent_preferred": "mistake",
+      "independent_acceptable": [
+        "mistake"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-mishear",
+      "target_message_id": 404921,
+      "target_author": "Глеб",
+      "gold_category": "inaccuracy",
+      "original_acceptable": [
+        "inaccuracy"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "book"
+      ],
+      "gold_within_independent_acceptable": false,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "После признания плохого слуха автор спрашивает «Тебе нужны две?» с вопросительным знаком; это проверка предположения, не уверенное ошибочное утверждение. Предпочтительны good/book, исходная inaccuracy не включена."
+    },
+    {
+      "id": "v4-night",
+      "target_message_id": 403003,
+      "target_author": "Макс",
+      "gold_category": "book",
+      "original_acceptable": [
+        "book"
+      ],
+      "independent_preferred": "book",
+      "independent_acceptable": [
+        "book",
+        "none"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-parcel",
+      "target_message_id": 401525,
+      "target_author": "Лада",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-notepad",
+      "target_message_id": 400121,
+      "target_author": "Лада",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-forget-boundary",
+      "target_message_id": 405525,
+      "target_author": "Влад",
+      "gold_category": "mistake",
+      "original_acceptable": [
+        "mistake"
+      ],
+      "independent_preferred": "mistake",
+      "independent_acceptable": [
+        "mistake",
+        "blunder"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Публикация чужого фото вопреки прямой просьбе — реальное нарушение границы; mistake и blunder зависят от тяжести ущерба, которая здесь не известна."
+    },
+    {
+      "id": "v4-publish-address",
+      "target_message_id": 406921,
+      "target_author": "Влад",
+      "gold_category": "blunder",
+      "original_acceptable": [
+        "blunder"
+      ],
+      "independent_preferred": "blunder",
+      "independent_acceptable": [
+        "blunder"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-pointless-reassure",
+      "target_message_id": 406803,
+      "target_author": "Илья",
+      "gold_category": "miss",
+      "original_acceptable": [
+        "miss"
+      ],
+      "independent_preferred": "miss",
+      "independent_acceptable": [
+        "miss",
+        "inaccuracy"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-playlist",
+      "target_message_id": 400603,
+      "target_author": "Влад",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-movie-teaser",
+      "target_message_id": 401803,
+      "target_author": "Соня",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-empathetic-choice",
+      "target_message_id": 409203,
+      "target_author": "Тимур",
+      "gold_category": "great",
+      "original_acceptable": [
+        "great"
+      ],
+      "independent_preferred": "excellent",
+      "independent_acceptable": [
+        "excellent",
+        "great"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Собеседник просил не давать советов; автор меняет подход и предлагает выслушать. excellent/great, реакции достаточно для позитивной оценки."
+    },
+    {
+      "id": "v4-brush-off",
+      "target_message_id": 406003,
+      "target_author": "Лев",
+      "gold_category": "mistake",
+      "original_acceptable": [
+        "mistake"
+      ],
+      "independent_preferred": "mistake",
+      "independent_acceptable": [
+        "mistake"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-minor-name",
+      "target_message_id": 404725,
+      "target_author": "Илья",
+      "gold_category": "inaccuracy",
+      "original_acceptable": [
+        "inaccuracy"
+      ],
+      "independent_preferred": "inaccuracy",
+      "independent_acceptable": [
+        "inaccuracy"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-three-step",
+      "target_message_id": 407525,
+      "target_author": "Илья",
+      "gold_category": "excellent",
+      "original_acceptable": [
+        "excellent"
+      ],
+      "independent_preferred": "excellent",
+      "independent_acceptable": [
+        "excellent",
+        "great"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Три шага решают проблему с экспортом видео, но нет доказательства необычности или уникальности; excellent/great."
+    },
+    {
+      "id": "v4-default-yes",
+      "target_message_id": 401603,
+      "target_author": "Макс",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-calm-clarify",
+      "target_message_id": 408804,
+      "target_author": "Лев",
+      "gold_category": "best",
+      "original_acceptable": [
+        "best"
+      ],
+      "independent_preferred": "great",
+      "independent_acceptable": [
+        "great",
+        "best",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Предложено записывать дату и 18:00 вместо «в шесть»; договоренность подтверждена. best, great и excellent зависят от веса профилактики будущих ошибок."
+    },
+    {
+      "id": "v4-fine-word",
+      "target_message_id": 402003,
+      "target_author": "Влад",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "inaccuracy",
+      "independent_acceptable": [
+        "inaccuracy",
+        "none"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Ответ «Нормально» на «Ты понял?» вызывает вопрос «Что именно нормально?»; есть локальное непонимание, но значимость слишком мала для уверенного отрицательного значка. Возможны inaccuracy/none."
+    },
+    {
+      "id": "v4-destroy-backup",
+      "target_message_id": 407125,
+      "target_author": "Тимур",
+      "gold_category": "blunder",
+      "original_acceptable": [
+        "blunder"
+      ],
+      "independent_preferred": "blunder",
+      "independent_acceptable": [
+        "blunder"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-keyboard",
+      "target_message_id": 400521,
+      "target_author": "Илья",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-recipe-temp",
+      "target_message_id": 404121,
+      "target_author": "Эля",
+      "gold_category": "good",
+      "original_acceptable": [
+        "good"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-schedule-ok",
+      "target_message_id": 402203,
+      "target_author": "Тимур",
+      "gold_category": "book",
+      "original_acceptable": [
+        "book"
+      ],
+      "independent_preferred": "book",
+      "independent_acceptable": [
+        "book",
+        "none"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-copy",
+      "target_message_id": 402603,
+      "target_author": "Илья",
+      "gold_category": "book",
+      "original_acceptable": [
+        "book"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "PDF прикреплён по прямой просьбе, получен; это и стандартное действие book, и полезный ответ good."
+    },
+    {
+      "id": "v4-lost-queue",
+      "target_message_id": 409804,
+      "target_author": "Глеб",
+      "gold_category": "brilliant",
+      "original_acceptable": [
+        "brilliant"
+      ],
+      "independent_preferred": "great",
+      "independent_acceptable": [
+        "great",
+        "brilliant",
+        "best"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Использование отметок входа восстановило очередь. Сильное действие доказано, но сверхредкий brilliant зависит от субъективной оценки неожиданности; great/best также допустимы."
+    },
+    {
+      "id": "v4-final-text",
+      "target_message_id": 408522,
+      "target_author": "Тимур",
+      "gold_category": "best",
+      "original_acceptable": [
+        "best"
+      ],
+      "independent_preferred": "best",
+      "independent_acceptable": [
+        "best",
+        "excellent",
+        "great"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Сводка снимает путаницу в групповой поездке. Различить best, excellent и great по четырём репликам трудно."
+    },
+    {
+      "id": "v4-tea",
+      "target_message_id": 402521,
+      "target_author": "Лев",
+      "gold_category": "book",
+      "original_acceptable": [
+        "book"
+      ],
+      "independent_preferred": "book",
+      "independent_acceptable": [
+        "book",
+        "none"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-safe-stop",
+      "target_message_id": 408403,
+      "target_author": "Глеб",
+      "gold_category": "best",
+      "original_acceptable": [
+        "best"
+      ],
+      "independent_preferred": "best",
+      "independent_acceptable": [
+        "best",
+        "excellent",
+        "great"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-umbrella",
+      "target_message_id": 402403,
+      "target_author": "Даня",
+      "gold_category": "book",
+      "original_acceptable": [
+        "book"
+      ],
+      "independent_preferred": "book",
+      "independent_acceptable": [
+        "book",
+        "none"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-ticket-day",
+      "target_message_id": 404803,
+      "target_author": "Влад",
+      "gold_category": "inaccuracy",
+      "original_acceptable": [
+        "inaccuracy"
+      ],
+      "independent_preferred": "inaccuracy",
+      "independent_acceptable": [
+        "inaccuracy"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-spoiler",
+      "target_message_id": 405803,
+      "target_author": "Макс",
+      "gold_category": "mistake",
+      "original_acceptable": [
+        "mistake"
+      ],
+      "independent_preferred": "mistake",
+      "independent_acceptable": [
+        "mistake"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-room",
+      "target_message_id": 403125,
+      "target_author": "Даня",
+      "gold_category": "book",
+      "original_acceptable": [
+        "book"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "«Передам остальным» — стандартная координация; полезность частично подтверждена, но другой участник уже увидел сообщение. book/good."
+    },
+    {
+      "id": "v4-mock-accent",
+      "target_message_id": 405925,
+      "target_author": "Даня",
+      "gold_category": "mistake",
+      "original_acceptable": [
+        "mistake"
+      ],
+      "independent_preferred": "mistake",
+      "independent_acceptable": [
+        "mistake"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-forgot-answer",
+      "target_message_id": 406325,
+      "target_author": "Глеб",
+      "gold_category": "miss",
+      "original_acceptable": [
+        "miss"
+      ],
+      "independent_preferred": "miss",
+      "independent_acceptable": [
+        "miss",
+        "inaccuracy"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-fake-deadline",
+      "target_message_id": 407003,
+      "target_author": "Глеб",
+      "gold_category": "blunder",
+      "original_acceptable": [
+        "blunder"
+      ],
+      "independent_preferred": "blunder",
+      "independent_acceptable": [
+        "blunder"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-hello-back",
+      "target_message_id": 402121,
+      "target_author": "Глеб",
+      "gold_category": "book",
+      "original_acceptable": [
+        "book"
+      ],
+      "independent_preferred": "book",
+      "independent_acceptable": [
+        "book",
+        "good"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-critical-unit",
+      "target_message_id": 408603,
+      "target_author": "Макс",
+      "gold_category": "best",
+      "original_acceptable": [
+        "best"
+      ],
+      "independent_preferred": "excellent",
+      "independent_acceptable": [
+        "excellent",
+        "best",
+        "great"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Остановка публикации до исправления подтверждена, однако необходимость именно 5 г заявлена участником, а независимая рецептура отсутствует. excellent/best/great."
+    },
+    {
+      "id": "v4-flirt-consent",
+      "target_message_id": 407925,
+      "target_author": "Макс",
+      "gold_category": "excellent",
+      "original_acceptable": [
+        "excellent"
+      ],
+      "independent_preferred": "excellent",
+      "independent_acceptable": [
+        "excellent",
+        "great"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-doorbell",
+      "target_message_id": 402325,
+      "target_author": "Макс",
+      "gold_category": "book",
+      "original_acceptable": [
+        "book"
+      ],
+      "independent_preferred": "book",
+      "independent_acceptable": [
+        "book",
+        "none"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-wrong-stage",
+      "target_message_id": 407403,
+      "target_author": "Лев",
+      "gold_category": "blunder",
+      "original_acceptable": [
+        "blunder"
+      ],
+      "independent_preferred": "blunder",
+      "independent_acceptable": [
+        "blunder"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-bridge-chat",
+      "target_message_id": 407604,
+      "target_author": "Влад",
+      "gold_category": "excellent",
+      "original_acceptable": [
+        "excellent"
+      ],
+      "independent_preferred": "great",
+      "independent_acceptable": [
+        "great",
+        "excellent",
+        "best"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Компромисс позволяет завершить спор о плакате, обе стороны согласны. great может быть убедительнее исходного excellent, best тоже защищаема."
+    },
+    {
+      "id": "v4-time-five",
+      "target_message_id": 404521,
+      "target_author": "Даня",
+      "gold_category": "inaccuracy",
+      "original_acceptable": [
+        "inaccuracy"
+      ],
+      "independent_preferred": "inaccuracy",
+      "independent_acceptable": [
+        "inaccuracy"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-receipt",
+      "target_message_id": 400725,
+      "target_author": "Полина",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-bridge-siblings",
+      "target_message_id": 409604,
+      "target_author": "Илья",
+      "gold_category": "great",
+      "original_acceptable": [
+        "great"
+      ],
+      "independent_preferred": "great",
+      "independent_acceptable": [
+        "great",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-source-comparison",
+      "target_message_id": 408004,
+      "target_author": "Даня",
+      "gold_category": "excellent",
+      "original_acceptable": [
+        "excellent"
+      ],
+      "independent_preferred": "excellent",
+      "independent_acceptable": [
+        "excellent",
+        "best"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Причина расхождения 40% и 60% выяснена по разным годам, слайд исправлен. excellent/best, но фактические документы не доступны для проверки."
+    },
+    {
+      "id": "v4-zip-file",
+      "target_message_id": 403403,
+      "target_author": "Эля",
+      "gold_category": "good",
+      "original_acceptable": [
+        "good"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-support-fun",
+      "target_message_id": 403925,
+      "target_author": "Лев",
+      "gold_category": "good",
+      "original_acceptable": [
+        "good"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-emoji-silence",
+      "target_message_id": 401003,
+      "target_author": "Кира",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "inaccuracy",
+      "independent_acceptable": [
+        "inaccuracy",
+        "none"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "В ответ на просьбу «Покажи» пришло 😶, затем «??». Локальная недосказанность подтверждена, но содержание ненаблюдаемого вложения неизвестно: inaccuracy или none."
+    },
+    {
+      "id": "v4-artist-friendly",
+      "target_message_id": 408203,
+      "target_author": "Илья",
+      "gold_category": "excellent",
+      "original_acceptable": [
+        "excellent"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Та же шутка, что в негативном контрасте, здесь заранее приглашена и встречена смехом; good или excellent, а не обязательный высокий балл."
+    },
+    {
+      "id": "v4-wrong-floor",
+      "target_message_id": 404603,
+      "target_author": "Лев",
+      "gold_category": "inaccuracy",
+      "original_acceptable": [
+        "inaccuracy"
+      ],
+      "independent_preferred": "inaccuracy",
+      "independent_acceptable": [
+        "inaccuracy"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-late-booking",
+      "target_message_id": 406403,
+      "target_author": "Тимур",
+      "gold_category": "miss",
+      "original_acceptable": [
+        "miss"
+      ],
+      "independent_preferred": "miss",
+      "independent_acceptable": [
+        "miss",
+        "mistake"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-quiet-signal",
+      "target_message_id": 409926,
+      "target_author": "Тимур",
+      "gold_category": "brilliant",
+      "original_acceptable": [
+        "brilliant"
+      ],
+      "independent_preferred": "great",
+      "independent_acceptable": [
+        "great",
+        "brilliant",
+        "best"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Карточки решают отсутствие таймера, реакция подтверждает. brilliant возможен, но решение не бесспорно настолько необычно: great/best."
+    },
+    {
+      "id": "v4-wrong-tab",
+      "target_message_id": 404403,
+      "target_author": "Макс",
+      "gold_category": "good",
+      "original_acceptable": [
+        "good"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-missing-page",
+      "target_message_id": 408922,
+      "target_author": "Илья",
+      "gold_category": "best",
+      "original_acceptable": [
+        "best"
+      ],
+      "independent_preferred": "best",
+      "independent_acceptable": [
+        "best",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-craft-template",
+      "target_message_id": 410004,
+      "target_author": "Макс",
+      "gold_category": "brilliant",
+      "original_acceptable": [
+        "brilliant"
+      ],
+      "independent_preferred": "brilliant",
+      "independent_acceptable": [
+        "brilliant",
+        "great",
+        "best"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Сложенная гармошкой бумага дала 10 фигур вовремя. brilliant и great отражают разную субъективную оценку оригинальности известного приёма."
+    },
+    {
+      "id": "v4-latefive",
+      "target_message_id": 402725,
+      "target_author": "Влад",
+      "gold_category": "book",
+      "original_acceptable": [
+        "book"
+      ],
+      "independent_preferred": "book",
+      "independent_acceptable": [
+        "book",
+        "good"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-feedback-calm",
+      "target_message_id": 407803,
+      "target_author": "Тимур",
+      "gold_category": "excellent",
+      "original_acceptable": [
+        "excellent"
+      ],
+      "independent_preferred": "excellent",
+      "independent_acceptable": [
+        "excellent",
+        "good"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-pushy-date",
+      "target_message_id": 405603,
+      "target_author": "Глеб",
+      "gold_category": "mistake",
+      "original_acceptable": [
+        "mistake"
+      ],
+      "independent_preferred": "mistake",
+      "independent_acceptable": [
+        "mistake"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-hall-pass",
+      "target_message_id": 402803,
+      "target_author": "Глеб",
+      "gold_category": "book",
+      "original_acceptable": [
+        "book"
+      ],
+      "independent_preferred": "book",
+      "independent_acceptable": [
+        "book",
+        "none"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-clear-version",
+      "target_message_id": 408325,
+      "target_author": "Влад",
+      "gold_category": "best",
+      "original_acceptable": [
+        "best"
+      ],
+      "independent_preferred": "best",
+      "independent_acceptable": [
+        "best",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-drafting",
+      "target_message_id": 401721,
+      "target_author": "Кира",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-condescend",
+      "target_message_id": 405321,
+      "target_author": "Лев",
+      "gold_category": "mistake",
+      "original_acceptable": [
+        "mistake"
+      ],
+      "independent_preferred": "mistake",
+      "independent_acceptable": [
+        "mistake"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-neighbour-mediator",
+      "target_message_id": 408122,
+      "target_author": "Лев",
+      "gold_category": "excellent",
+      "original_acceptable": [
+        "excellent"
+      ],
+      "independent_preferred": "great",
+      "independent_acceptable": [
+        "great",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-wrong-link",
+      "target_message_id": 405203,
+      "target_author": "Даня",
+      "gold_category": "inaccuracy",
+      "original_acceptable": [
+        "inaccuracy"
+      ],
+      "independent_preferred": "inaccuracy",
+      "independent_acceptable": [
+        "inaccuracy"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-flirt-honesty",
+      "target_message_id": 409403,
+      "target_author": "Даня",
+      "gold_category": "great",
+      "original_acceptable": [
+        "great"
+      ],
+      "independent_preferred": "excellent",
+      "independent_acceptable": [
+        "excellent",
+        "great"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-captions-rescue",
+      "target_message_id": 409722,
+      "target_author": "Влад",
+      "gold_category": "brilliant",
+      "original_acceptable": [
+        "brilliant"
+      ],
+      "independent_preferred": "great",
+      "independent_acceptable": [
+        "great",
+        "excellent"
+      ],
+      "gold_within_independent_acceptable": false,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "Включение уже встроенных субтитров при неработающей колонке — отличный своевременный обход, но обычная функция видеоплеера; great/excellent. Для brilliant необычность не показана."
+    },
+    {
+      "id": "v4-route-step",
+      "target_message_id": 403803,
+      "target_author": "Кира",
+      "gold_category": "good",
+      "original_acceptable": [
+        "good"
+      ],
+      "independent_preferred": "good",
+      "independent_acceptable": [
+        "good",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-photo-caption",
+      "target_message_id": 401403,
+      "target_author": "Полина",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none",
+        "book"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "medium",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-no-context",
+      "target_message_id": 401925,
+      "target_author": "Маша",
+      "gold_category": "none",
+      "original_acceptable": [
+        "none"
+      ],
+      "independent_preferred": "none",
+      "independent_acceptable": [
+        "none"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "low",
+      "disputed_example": false
+    },
+    {
+      "id": "v4-half-direction",
+      "target_message_id": 406203,
+      "target_author": "Влад",
+      "gold_category": "miss",
+      "original_acceptable": [
+        "miss"
+      ],
+      "independent_preferred": "miss",
+      "independent_acceptable": [
+        "miss",
+        "inaccuracy"
+      ],
+      "gold_within_independent_acceptable": true,
+      "subjectivity": "high",
+      "disputed_example": true,
+      "audit_note": "При двух лестницах «поднимайтесь по лестнице» не уточняет направление, что подтверждено переспросом. miss или inaccuracy."
+    }
+  ]
+}

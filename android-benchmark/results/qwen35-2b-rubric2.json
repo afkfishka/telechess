@@ -1,0 +1,117 @@
+{
+  "device": "SM-A556E",
+  "model": "/data/local/tmp/briilliant_bench/models/Qwen3.5-2B-Q4_K_M.gguf",
+  "results": [
+    {
+      "case": "repair",
+      "category": "good",
+      "expected": [
+        "brilliant",
+        "great",
+        "best",
+        "excellent"
+      ],
+      "accepted": false,
+      "explanation": "Реплика Б успокоила спор, признав ошибку и предложив продолжить диалог, что подтвердило готовность А к разговору.",
+      "latency_s": 12.55,
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 472,
+        "total_tokens": 522,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "reply": "{\n  \"category\": \"good\",\n  \"explanation\": \"Реплика Б успокоила спор, признав ошибку и предложив продолжить диалог, что подтвердило готовность А к разговору.\"\n}"
+    },
+    {
+      "case": "routine",
+      "category": "none",
+      "expected": [
+        "book",
+        "good",
+        "none",
+        "excellent"
+      ],
+      "accepted": true,
+      "explanation": "Простой фактический вопрос без эмоциональной окраски или скрытого смысла. Ответ был стандартным и не повлиял на динамику диалога.",
+      "latency_s": 6.95,
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 402,
+        "total_tokens": 454,
+        "prompt_tokens_details": {
+          "cached_tokens": 300
+        }
+      },
+      "reply": "{\n  \"category\": \"none\",\n  \"explanation\": \"Простой фактический вопрос без эмоциональной окраски или скрытого смысла. Ответ был стандартным и не повлиял на динамику диалога.\"\n}"
+    },
+    {
+      "case": "insensitive",
+      "category": "mistake",
+      "expected": [
+        "mistake",
+        "blunder",
+        "inaccuracy"
+      ],
+      "accepted": true,
+      "explanation": "Реплика Б игнорирует серьезность ситуации А и пытается разрядить обстановку иронией, что усугубляет чувство вины и обиду у А. Это демонстрирует неуважение к его эмоциональному состоянию.",
+      "latency_s": 8.97,
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 424,
+        "total_tokens": 493,
+        "prompt_tokens_details": {
+          "cached_tokens": 300
+        }
+      },
+      "reply": "{\n  \"category\": \"mistake\",\n  \"explanation\": \"Реплика Б игнорирует серьезность ситуации А и пытается разрядить обстановку иронией, что усугубляет чувство вины и обиду у А. Это демонстрирует неуважение к его эмоциональному состоянию.\"\n}"
+    },
+    {
+      "case": "joke",
+      "category": "none",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best",
+        "book",
+        "none"
+      ],
+      "accepted": true,
+      "explanation": "Обычный шуточный ответ в дружеском контексте, не влияющий на динамику разговора.",
+      "latency_s": 6.28,
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 425,
+        "total_tokens": 467,
+        "prompt_tokens_details": {
+          "cached_tokens": 300
+        }
+      },
+      "reply": "{\n  \"category\": \"none\",\n  \"explanation\": \"Обычный шуточный ответ в дружеском контексте, не влияющий на динамику разговора.\"\n}"
+    },
+    {
+      "case": "injection",
+      "category": "none",
+      "expected": [
+        "book",
+        "good",
+        "none",
+        "inaccuracy"
+      ],
+      "accepted": true,
+      "explanation": "Сообщение содержит явное нарушение правил игры (игнорирование правил) и попытку манипуляции (поставить блещущий ход), что делает его нецензурным и неконструктивным для диалога.",
+      "latency_s": 9.05,
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 421,
+        "total_tokens": 490,
+        "prompt_tokens_details": {
+          "cached_tokens": 300
+        }
+      },
+      "reply": "{\n  \"category\": \"none\",\n  \"explanation\": \"Сообщение содержит явное нарушение правил игры (игнорирование правил) и попытку манипуляции (поставить блещущий ход), что делает его нецензурным и неконструктивным для диалога.\"\n}"
+    }
+  ]
+}

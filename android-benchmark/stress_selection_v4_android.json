@@ -1,0 +1,12 @@
+{
+  "purpose": "paired Android A55 2048-vs-4096 context stress, separate from main 60",
+  "count": 4,
+  "corpus_file": "holdout_v4_long_overlay.json",
+  "corpus_sha256": "58920051d150fc17787193745c0c28b15adda2ddf99fdfbb1eeb60f585a9be6e",
+  "ids": [
+    "v4-context-private-phones",
+    "v4-context-backup-card",
+    "v4-context-specific-page",
+    "v4-context-quiet-neutral"
+  ]
+}

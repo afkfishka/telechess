@@ -1,0 +1,26 @@
+{
+  "model": "gemma4",
+  "file": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\models\\google_gemma-4-E2B-it-Q4_K_M.gguf",
+  "bytes": 3462680032,
+  "transfer_seconds": 126.2,
+  "run": "LD_LIBRARY_PATH=/data/local/tmp/briilliant_v4/runtime /data/local/tmp/briilliant_v4/runtime/llama-server -m /data/local/tmp/briilliant_v4/models/google_gemma-4-E2B-it-Q4_K_M.gguf -c 2048 -t 4 -tb 4 -np 1 --reasoning off --host 127.0.0.1 --port 9931 --no-webui",
+  "started_at_utc": "2026-12-10T22:46:12.936958+00:00",
+  "before": {
+    "battery_c": 34.9,
+    "battery_level": 33,
+    "available_kb": 4561956
+  },
+  "cold_load_seconds": 12.388,
+  "after_load": {
+    "battery_c": 34.8,
+    "battery_level": 33,
+    "available_kb": 3375960
+  },
+  "run_seconds": 1141.951,
+  "exit_code": 0,
+  "after": {
+    "battery_c": 36.4,
+    "battery_level": 31,
+    "available_kb": 1982260
+  }
+}

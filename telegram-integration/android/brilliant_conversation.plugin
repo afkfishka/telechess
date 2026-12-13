@@ -1,0 +1,622 @@
+# -*- coding: utf-8 -*-
+"""БРИИИЛИАНТ Android plugin for exteraless 13.3.1 / SDK 1.4.6.5.
+
+No network, no Telegram send APIs, no token access. The badge renderer is
+installed only after an explicit global opt-in and at least one manual label.
+Automatic chess scoring remains unavailable until a real local GGUF provider
+is packaged and validated.
+"""
+from collections import deque
+import threading
+import time
+
+from base_plugin import BasePlugin, HookResult, MenuItemData, MenuItemType, MethodHook
+from hook_utils import get_method, get_private_field
+from ui.settings import Header, Switch, Text
+
+try:
+    from android.graphics import Color, Paint, Typeface
+    from android.widget import EditText
+    from org.telegram.messenger import AndroidUtilities, DialogObject
+    from android_utils import run_on_ui_thread
+    ANDROID_BRIDGE_AVAILABLE = True
+except Exception:
+    Color = Paint = Typeface = EditText = AndroidUtilities = DialogObject = run_on_ui_thread = None
+    ANDROID_BRIDGE_AVAILABLE = False
+
+__id__ = "brilliant_conversation"
+__name__ = "БРИИИЛИАНТ"
+__description__ = "Локальные шахматные оценки переписки. Значки только по ручным меткам; без сети."
+__author__ = "БРИИИЛИАНТ"
+__version__ = "0.2.0"
+__icon__ = "exteraPlugins/1"
+__app_version__ = "==13.3.1"
+__sdk_version__ = "==1.4.6.5"
+__category__ = ["chats", "tools"]
+__permissions__ = ["hooks", "messages.read", "settings"]
+
+CHAT_MESSAGE_CELL = "org.telegram.ui.Cells.ChatMessageCell"
+DRAW_METHOD = "onDraw"
+DRAW_SIGNATURE = "android.graphics.Canvas"
+MAX_ANNOTATIONS = 2000
+MAX_EVENTS = 300
+MAX_TEXT = 4000
+HISTORY_LIMIT = 100
+CATEGORY_GLYPHS = {
+    "brilliant": "!!", "great": "!", "best": "★", "excellent": "✓",
+    "good": "·", "book": "B", "inaccuracy": "?!", "mistake": "?",
+    "miss": "×", "blunder": "??",
+}
+CATEGORIES = [
+    ("brilliant", "!! Блестящий"), ("great", "! Отличный"),
+    ("best", "★ Лучший"), ("excellent", "✓ Превосходный"),
+    ("good", "· Хороший"), ("book", "B Теория"),
+    ("inaccuracy", "?! Неточность"), ("mistake", "? Ошибка"),
+    ("miss", "× Упущение"), ("blunder", "?? Зевок"),
+    ("none", "Без оценки"),
+]
+CATEGORY_LABELS = [item[1] for item in CATEGORIES]
+
+
+def _safe_int(value, default=0):
+    try:
+        return int(value)
+    except Exception:
+        return default
+
+
+def _dialog_id_from_raw_message(message):
+    peer = getattr(message, "peer_id", None)
+    if peer is None or DialogObject is None:
+        return 0
+    try:
+        return int(DialogObject.getPeerDialogId(peer))
+    except Exception:
+        return 0
+
+
+def _message_parts(message, account_id, include_text=False):
+    """Extract IDs first; message text is read only after chat opt-in."""
+    if message is None:
+        return None
+    try:
+        message_id = int(message.getId())
+    except Exception:
+        message_id = _safe_int(getattr(message, "id", 0))
+    try:
+        dialog_id = int(message.getDialogId())
+    except Exception:
+        dialog_id = _dialog_id_from_raw_message(message)
+    if message_id <= 0 or dialog_id == 0:
+        return None
+    item = {
+        "account_id": _safe_int(account_id, -1),
+        "dialog_id": dialog_id,
+        "message_id": message_id,
+        "out": False,
+    }
+    try:
+        item["out"] = bool(message.isOutOwner())
+    except Exception:
+        item["out"] = bool(getattr(message, "out", False))
+    if include_text:
+        try:
+            text = getattr(message, "messageText", None)
+            if text is None:
+                text = getattr(message, "message", "")
+            item["text"] = str(text or "")[:MAX_TEXT]
+        except Exception:
+            item["text"] = ""
+        try:
+            owner = getattr(message, "messageOwner", message)
+            item["reply_to"] = _safe_int(getattr(owner, "reply_to_msg_id", 0))
+        except Exception:
+            item["reply_to"] = 0
+    return item
+
+
+def _chat_key(account_id, dialog_id):
+    return "%s:%s" % (_safe_int(account_id, -1), _safe_int(dialog_id))
+
+
+def _annotation_key(account_id, dialog_id, message_id):
+    return "%s:%s:%s" % (
+        _safe_int(account_id, -1), _safe_int(dialog_id), _safe_int(message_id)
+    )
+
+
+def _candidate_signal(item):
+    """Scheduling hint only; never predicts or assigns a chess category."""
+    text = (item.get("text") or "").strip()
+    if not text:
+        return False
+    if len(text) < 3 and not item.get("reply_to"):
+        return False
+    return bool(item.get("reply_to") or "?" in text or "!" in text or len(text) >= 80)
+
+
+class _BubbleDrawHook(MethodHook):
+    def __init__(self, plugin):
+        self.plugin = plugin
+
+    def after_hooked_method(self, param):
+        try:
+            self.plugin._draw_local_badge(param)
+        except Exception:
+            # Never break Telegram's original message rendering.
+            return
+
+
+class BrilliantConversationPlugin(BasePlugin):
+    def on_plugin_load(self):
+        self._lock = threading.RLock()
+        self._queue = deque(maxlen=MAX_EVENTS)
+        self._worker_stop = threading.Event()
+        self._worker = None
+        self._draw_unhook = None
+        self._draw_handler = None
+        self._background_paint = None
+        self._glyph_paint = None
+        self._updates_ready = False
+        self._sync_hook()
+        try:
+            self.add_hook("TL_updateNewMessage")
+            self.add_hook("TL_updateEditMessage")
+            self._updates_ready = True
+        except Exception:
+            self.logger.warning("Host update hooks unavailable; new-message intake is disabled.")
+        self.message_item_id = self.add_menu_item(MenuItemData(
+            menu_type=MenuItemType.MESSAGE_CONTEXT_MENU,
+            text="БРИИИЛИАНТ: оценить сообщение вручную",
+            on_click=self._message_menu,
+            icon="msg_info",
+            priority=4,
+        ))
+        self.explanation_item_id = self.add_menu_item(MenuItemData(
+            menu_type=MenuItemType.MESSAGE_CONTEXT_MENU,
+            text="БРИИИЛИАНТ: почему эта оценка?",
+            on_click=self._explanation_menu,
+            icon="msg_help",
+            priority=3,
+        ))
+        self.chat_item_id = self.add_menu_item(MenuItemData(
+            menu_type=MenuItemType.CHAT_ACTION_MENU,
+            text="БРИИИЛИАНТ: настройки и анализ истории",
+            on_click=self._chat_menu,
+            icon="msg_settings",
+            priority=4,
+        ))
+        self.history_item_id = self.add_menu_item(MenuItemData(
+            menu_type=MenuItemType.CHAT_ACTION_MENU,
+            text="БРИИИЛИАНТ: разобрать загруженную историю (до 100)",
+            on_click=self._history_menu,
+            icon="msg_search",
+            priority=3,
+        ))
+        self._start_worker()
+        self.logger.info("Loaded for exteraless 13.3.1 / SDK 1.4.6.5. Manual labels only.")
+
+    def on_plugin_unload(self):
+        self._worker_stop.set()
+        with self._lock:
+            self._queue.clear()
+        self._remove_hook()
+        for item_id in (getattr(self, "message_item_id", None),
+                        getattr(self, "explanation_item_id", None),
+                        getattr(self, "chat_item_id", None),
+                        getattr(self, "history_item_id", None)):
+            if item_id is not None:
+                try:
+                    self.remove_menu_item(item_id)
+                except Exception:
+                    pass
+        self._worker = None
+
+    def _settings_map(self, key):
+        value = self.get_setting(key, {})
+        return value if isinstance(value, dict) else {}
+
+    def _chat_enabled(self, account_id, dialog_id):
+        return bool(self._settings_map("enabled_chats").get(_chat_key(account_id, dialog_id), False))
+
+    def _set_chat_enabled(self, account_id, dialog_id, enabled):
+        chats = self._settings_map("enabled_chats")
+        chats[_chat_key(account_id, dialog_id)] = bool(enabled)
+        self.set_setting("enabled_chats", chats)
+
+    def _annotations(self):
+        return self._settings_map("annotations")
+
+    def _save_annotation(self, account_id, dialog_id, message_id, category, explanation):
+        if int(account_id) < 0 or int(dialog_id) == 0 or int(message_id) <= 0:
+            return False
+        if category == "none":
+            annotations = self._annotations()
+            annotations.pop(_annotation_key(account_id, dialog_id, message_id), None)
+            self.set_setting("annotations", annotations)
+            self._sync_hook()
+            return True
+        if category not in CATEGORY_GLYPHS:
+            return False
+        annotations = self._annotations()
+        annotations[_annotation_key(account_id, dialog_id, message_id)] = {
+            "account_id": int(account_id),
+            "dialog_id": int(dialog_id),
+            "message_id": int(message_id),
+            "category": category,
+            "explanation": str(explanation or "")[:1000],
+            "source": "manual",
+            "updated_at": int(time.time()),
+        }
+        if len(annotations) > MAX_ANNOTATIONS:
+            ordered = sorted(annotations.items(), key=lambda pair: pair[1].get("updated_at", 0))
+            for old_key, _ in ordered[:len(annotations) - MAX_ANNOTATIONS]:
+                annotations.pop(old_key, None)
+        self.set_setting("annotations", annotations)
+        self._sync_hook()
+        return True
+
+    def _sync_hook(self):
+        enabled = bool(self.get_setting("render_enabled", False))
+        if not enabled or not self._annotations():
+            self._remove_hook()
+            return
+        if self._draw_unhook is not None:
+            return
+        if not ANDROID_BRIDGE_AVAILABLE:
+            self.logger.warning("Android bridge unavailable; badge rendering remains disabled.")
+            return
+        try:
+            draw_method = get_method(CHAT_MESSAGE_CELL, DRAW_METHOD, DRAW_SIGNATURE)
+            if draw_method is None:
+                self.logger.warning("ChatMessageCell.onDraw(Canvas) absent; no badges will be drawn.")
+                return
+            self._draw_handler = _BubbleDrawHook(self)
+            self._draw_unhook = self.hook_method(draw_method, self._draw_handler, priority=100)
+            if self._draw_unhook is None:
+                self._draw_handler = None
+                self.logger.warning("Host rejected ChatMessageCell draw hook; no badges will be drawn.")
+        except Exception:
+            self._draw_unhook = None
+            self._draw_handler = None
+            self.logger.warning("Could not install ChatMessageCell hook; no badges will be drawn.")
+
+    def _remove_hook(self):
+        if self._draw_unhook is not None:
+            try:
+                self.unhook_method(self._draw_unhook)
+            except Exception:
+                pass
+        self._draw_unhook = None
+        self._draw_handler = None
+        self._background_paint = None
+        self._glyph_paint = None
+
+    def _on_render_enabled_changed(self, value):
+        self.set_setting("render_enabled", bool(value))
+        self._sync_hook()
+
+    def _ensure_paints(self):
+        if self._background_paint is not None and self._glyph_paint is not None:
+            return
+        self._background_paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        self._background_paint.setColor(Color.rgb(134, 45, 50))
+        self._glyph_paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        self._glyph_paint.setColor(Color.rgb(216, 197, 160))
+        self._glyph_paint.setTextAlign(Paint.Align.CENTER)
+        self._glyph_paint.setTypeface(Typeface.create("sans-serif", Typeface.BOLD))
+        self._glyph_paint.setTextSize(float(AndroidUtilities.dp(8)))
+
+    def _draw_local_badge(self, param):
+        if not self.get_setting("render_enabled", False) or not self._annotations():
+            return
+        cell = param.thisObject
+        if cell is None:
+            return
+        message = cell.getMessageObject()
+        if message is None:
+            return
+        account_id = int(cell.currentAccount)
+        dialog_id = int(message.getDialogId())
+        message_id = int(message.getId())
+        if not self._chat_enabled(account_id, dialog_id):
+            return
+        glyph = CATEGORY_GLYPHS.get(
+            self._annotations().get(
+                _annotation_key(account_id, dialog_id, message_id), {}
+            ).get("category")
+        )
+        if glyph is None:
+            return
+        drawable = cell.currentBackgroundDrawable
+        if drawable is None:
+            return
+        bounds = drawable.getBounds()
+        if bounds is None:
+            return
+        radius = int(AndroidUtilities.dp(8))
+        gap = int(AndroidUtilities.dp(2))
+        edge = int(AndroidUtilities.dp(2))
+        width, height = int(cell.getWidth()), int(cell.getHeight())
+        if width <= 0 or height <= 0:
+            return
+        if bool(message.isOutOwner()):
+            center_x = int(bounds.left) - radius - gap
+        else:
+            center_x = int(bounds.right) + radius + gap
+        center_y = int(bounds.bottom) - radius
+        if center_x - radius < edge or center_x + radius > width - edge:
+            return
+        if center_y - radius < edge or center_y + radius > height - edge:
+            return
+        canvas = param.args[0]
+        self._ensure_paints()
+        save_count = canvas.save()
+        try:
+            canvas.drawCircle(float(center_x), float(center_y), float(radius), self._background_paint)
+            canvas.drawText(
+                glyph, float(center_x), float(center_y + AndroidUtilities.dp(3)),
+                self._glyph_paint,
+            )
+        finally:
+            canvas.restoreToCount(save_count)
+
+    def on_update_hook(self, update_name, account, update):
+        if update_name not in ("TL_updateNewMessage", "TL_updateEditMessage"):
+            return HookResult()
+        raw_message = getattr(update, "message", None)
+        parts = _message_parts(raw_message, account, include_text=False)
+        if not parts or not self._chat_enabled(account, parts["dialog_id"]):
+            return HookResult()
+        key = _annotation_key(account, parts["dialog_id"], parts["message_id"])
+        if update_name == "TL_updateEditMessage":
+            annotations = self._annotations()
+            annotations.pop(key, None)
+            self.set_setting("annotations", annotations)
+            self._sync_hook()
+        elif self.get_setting("auto_triage", True):
+            # Read text only after the user enabled this specific account/chat.
+            parts = _message_parts(raw_message, account, include_text=True)
+            with self._lock:
+                if parts and len(self._queue) < MAX_EVENTS:
+                    self._queue.append(parts)
+        return HookResult()
+
+    def _start_worker(self):
+        def loop():
+            while not self._worker_stop.is_set():
+                with self._lock:
+                    item = self._queue.popleft() if self._queue else None
+                if item is None:
+                    self._worker_stop.wait(0.35)
+                    continue
+                try:
+                    self._offline_backend(item)
+                except Exception:
+                    self.logger.exception("Offline triage failed safely.")
+        self._worker = threading.Thread(target=loop, name="brilliant-offline", daemon=True)
+        self._worker.start()
+
+    def _offline_backend(self, item):
+        candidate = _candidate_signal(item)
+        key = _annotation_key(item["account_id"], item["dialog_id"], item["message_id"])
+        state = self._settings_map("analysis_state")
+        state[key] = {
+            "state": "awaiting_local_model" if candidate else "not_selected",
+            "category": None,
+            "reason": "GGUF inference provider is not packaged; no automatic rating generated.",
+            "updated_at": int(time.time()),
+        }
+        if len(state) > MAX_EVENTS:
+            state = dict(list(state.items())[-MAX_EVENTS:])
+        self.set_setting("analysis_state", state)
+
+    def _context_parts(self, context):
+        message = context.get("message") if isinstance(context, dict) else None
+        account_id = _safe_int(context.get("account", 0)) if isinstance(context, dict) else -1
+        return _message_parts(message, account_id, include_text=False)
+
+    def _message_menu(self, context):
+        parts = self._context_parts(context)
+        if not parts:
+            self.logger.warning("Message context did not expose supported message/account identifiers.")
+            return
+        if not self._chat_enabled(parts["account_id"], parts["dialog_id"]):
+            self.logger.info("Enable this chat in its Chat Action menu before annotating it.")
+            return
+        self._show_manual_rating(parts)
+
+    def _show_manual_rating(self, parts):
+        from client_utils import get_last_fragment
+        from ui.alert import AlertDialogBuilder
+        fragment = get_last_fragment()
+        activity = fragment.getParentActivity() if fragment else None
+        if activity is None:
+            return
+        builder = AlertDialogBuilder(activity)
+        builder.set_title("Ручная шахматная оценка")
+        builder.set_message("Сообщение #%s. Выбери категорию. Это ручная отметка, не результат ИИ." % parts["message_id"])
+        def selected(dialog, index):
+            if 0 <= index < len(CATEGORIES):
+                category = CATEGORIES[index][0]
+                dialog.dismiss()
+                self._show_explanation_input(parts, category)
+                return
+            dialog.dismiss()
+        builder.set_items(CATEGORY_LABELS, selected)
+        builder.set_negative_button("Отмена", lambda dialog, which: dialog.dismiss())
+        builder.show()
+
+    def _show_explanation_input(self, parts, category):
+        from client_utils import get_last_fragment
+        from ui.alert import AlertDialogBuilder
+        if EditText is None:
+            return
+        fragment = get_last_fragment()
+        activity = fragment.getParentActivity() if fragment else None
+        if activity is None:
+            return
+        editor = EditText(activity)
+        editor.setHint("Почему эта реплика заслуживает оценки? (необязательно)")
+        editor.setMinLines(2)
+        builder = AlertDialogBuilder(activity)
+        builder.set_title("Объяснение оценки")
+        builder.set_view(editor)
+        def save(dialog, which):
+            self._save_annotation(
+                parts["account_id"], parts["dialog_id"], parts["message_id"],
+                category, str(editor.getText()),
+            )
+            dialog.dismiss()
+        builder.set_positive_button("Сохранить отметку", save)
+        builder.set_negative_button("Отмена", lambda dialog, which: dialog.dismiss())
+        builder.show()
+
+    def _explanation_menu(self, context):
+        parts = self._context_parts(context)
+        if not parts:
+            return
+        key = _annotation_key(parts["account_id"], parts["dialog_id"], parts["message_id"])
+        annotation = self._annotations().get(key)
+        if not annotation:
+            return
+        from client_utils import get_last_fragment
+        from ui.alert import AlertDialogBuilder
+        fragment = get_last_fragment()
+        activity = fragment.getParentActivity() if fragment else None
+        if activity is None:
+            return
+        builder = AlertDialogBuilder(activity)
+        builder.set_title("БРИИИЛИАНТ · %s" % annotation["category"])
+        builder.set_message(annotation.get("explanation") or "Пользователь не добавил объяснение.")
+        builder.set_positive_button("Закрыть", lambda dialog, which: dialog.dismiss())
+        builder.show()
+
+    def _chat_menu(self, context):
+        account_id = _safe_int(context.get("account", 0)) if isinstance(context, dict) else -1
+        dialog_id = _safe_int(context.get("dialog_id", 0)) if isinstance(context, dict) else 0
+        if account_id >= 0 and dialog_id:
+            self._show_chat_actions(account_id, dialog_id, context)
+
+    def _history_menu(self, context):
+        account_id = _safe_int(context.get("account", 0)) if isinstance(context, dict) else -1
+        dialog_id = _safe_int(context.get("dialog_id", 0)) if isinstance(context, dict) else 0
+        if account_id < 0 or not dialog_id:
+            return
+        if not self._chat_enabled(account_id, dialog_id):
+            self._show_chat_actions(account_id, dialog_id, context)
+            return
+        fragment = context.get("fragment") if isinstance(context, dict) else None
+        if fragment is None:
+            from client_utils import get_last_fragment
+            fragment = get_last_fragment()
+        self._analyze_loaded_history(fragment, account_id, dialog_id)
+
+    def _show_chat_actions(self, account_id, dialog_id, context):
+        from client_utils import get_last_fragment
+        from ui.alert import AlertDialogBuilder
+        fragment = context.get("fragment") if isinstance(context, dict) else None
+        if fragment is None:
+            fragment = get_last_fragment()
+        activity = fragment.getParentActivity() if fragment else None
+        if activity is None:
+            return
+        enabled = self._chat_enabled(account_id, dialog_id)
+        builder = AlertDialogBuilder(activity)
+        builder.set_title("БРИИИЛИАНТ · Этот чат")
+        builder.set_message(
+            "Обработка изолирована по аккаунту и чату. Сеть не используется. "
+            "Автоматические шахматные оценки недоступны без встроенной GGUF-модели."
+        )
+        options = [
+            "Выключить обработку этого чата" if enabled else "Разрешить локальную обработку этого чата",
+        ]
+        def selected(dialog, index):
+            dialog.dismiss()
+            if index == 0:
+                self._set_chat_enabled(account_id, dialog_id, not enabled)
+        builder.set_items(options, selected)
+        builder.set_negative_button("Закрыть", lambda dialog, which: dialog.dismiss())
+        builder.show()
+
+    def _analyze_loaded_history(self, fragment, account_id, dialog_id):
+        if not ANDROID_BRIDGE_AVAILABLE or run_on_ui_thread is None:
+            self.logger.warning("Android UI bridge unavailable; history snapshot is unavailable.")
+            return
+        if not self._chat_enabled(account_id, dialog_id):
+            return
+        def snapshot_visible_cells():
+            list_view = get_private_field(fragment, "chatListView") if fragment else None
+            if list_view is None:
+                self.logger.warning("ChatActivity.chatListView unavailable; no history was read.")
+                return
+            items = []
+            count = min(_safe_int(list_view.getChildCount()), HISTORY_LIMIT)
+            for index in range(count):
+                cell = list_view.getChildAt(index)
+                if cell is None:
+                    continue
+                try:
+                    message = cell.getMessageObject()
+                    cell_account = int(cell.currentAccount)
+                    if cell_account != account_id or message is None:
+                        continue
+                    parts = _message_parts(message, cell_account, include_text=True)
+                    if parts and parts["dialog_id"] == dialog_id:
+                        items.append(parts)
+                except Exception:
+                    continue
+            items.reverse()
+            with self._lock:
+                for item in items:
+                    if len(self._queue) < MAX_EVENTS:
+                        self._queue.append(item)
+            self.logger.info(
+                "Manual history scan queued %s already-loaded visible messages for account/chat %s/%s. "
+                "No history fetch was made; model-less backend will abstain.",
+                len(items), account_id, dialog_id,
+            )
+            from ui.alert import AlertDialogBuilder
+            activity = fragment.getParentActivity() if fragment else None
+            if activity is not None:
+                result_dialog = AlertDialogBuilder(activity)
+                result_dialog.set_title("БРИИИЛИАНТ · локальный разбор")
+                result_dialog.set_message(
+                    "В очередь добавлено сообщений: %s. Загруженная часть чата обработана локальным "
+                    "фильтром кандидатов. GGUF inference пока не встроен, поэтому шахматные категории "
+                    "не назначены и автоматические значки не созданы." % len(items)
+                )
+                result_dialog.set_positive_button("Понятно", lambda dialog, which: dialog.dismiss())
+                result_dialog.show()
+        # Snapshot Android views only on UI thread; queue processing stays async.
+        run_on_ui_thread(snapshot_visible_cells)
+
+    def create_settings(self):
+        return [
+            Header(text="БРИИИЛИАНТ · Telegram Android"),
+            Switch(
+                key="render_enabled",
+                text="Включить значки в пузырях",
+                default=False,
+                subtext="По умолчанию выключено. Hook ставится только при включении и наличии ручной оценки.",
+                icon="msg_visibility",
+                on_change=self._on_render_enabled_changed,
+            ),
+            Switch(
+                key="auto_triage",
+                text="Автономно отбирать новые сообщения-кандидаты",
+                default=True,
+                subtext="Только локальная очередь. Категории автоматически не назначаются без GGUF.",
+            ),
+            Text(
+                text="Состояние интеграции",
+                subtext="ChatMessageCell hook: %s. Update hook: %s. Сеть не используется."
+                % ("установлен" if self._draw_unhook is not None else "выключен",
+                   "доступен" if self._updates_ready else "недоступен"),
+            ),
+            Text(
+                text="Важно",
+                subtext="Только exteraless 13.3.1 / SDK 1.4.6.5. Разрешение hooks даёт широкие Java-hook полномочия.",
+                red=True,
+            ),
+        ]

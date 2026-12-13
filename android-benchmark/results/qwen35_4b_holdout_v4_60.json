@@ -1,0 +1,584 @@
+{
+  "model": "/data/local/tmp/briilliant_v4/models/Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+  "corpus_file": "holdout_v4.json",
+  "corpus_sha256": "b5cc331c9030b9ba60dfd56353c58f393e80603a067f1726a2048a6f55e68cf6",
+  "config": {
+    "max_tokens": 192,
+    "context_tokens": 2048,
+    "temperature": 0.0,
+    "schema": true,
+    "rubric_sha256": "33ca8028109fee07be960123c9437c493d7b3b9f14b78354aaeafd269d40f8b7"
+  },
+  "results": [
+    {
+      "id": "v4-unanswered-detail",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1753,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n\"target_message_id\": 406121,\n\"author\": \"Илья\",\n\"category\": \"good\",\n\"evidence_ids\": [406119, 406120],\n\"explanation\": \"Илья подтверждает визуальный успех макета, что помогает Маше успокоиться перед финальным решением по формату печати.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 1122,
+        "total_tokens": 1210,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "seconds": 74.828
+    },
+    {
+      "id": "v4-missed-reference",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2043,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 406725,\n  \"author\": \"Лев\",\n  \"category\": \"book\",\n  \"evidence_ids\": [406723, 406724],\n  \"explanation\": \"Лев подтверждает наличие документа и переход к поиску сроков, что является ожидаемым продолжением обсуждения, инициированного Соней.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 1255,
+        "total_tokens": 1348,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 64.38
+    },
+    {
+      "id": "v4-offline-note",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1786,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 407721,\n  \"author\": \"Саша\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [407719, 407720],\n  \"explanation\": \"Саша предлагает конкретное техническое решение (сохранение PDF на флешку) для критической проблемы потери интернета, описанной Полиной и подтвержденной Глебом, что позволяет продолжить работу без сети.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 117,
+        "prompt_tokens": 1119,
+        "total_tokens": 1236,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 66.255
+    },
+    {
+      "id": "v4-unresolved-choice",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 386,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 406603,\n  \"author\": \"Даня\",\n  \"category\": \"mistake\",\n  \"evidence_ids\": [406601, 406604],\n  \"explanation\": \"Даня игнорирует критическое требование Женя о выборе размера и не понимает, что отмена заявки произошла из-за отсутствия решения этой проблемы.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 101,
+        "prompt_tokens": 509,
+        "total_tokens": 610,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 32.208
+    },
+    {
+      "id": "v4-cooperate",
+      "window": {
+        "available_messages": 27,
+        "included_messages": 27,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2165,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 409125,\n  \"author\": \"Глеб\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [409123, 409124],\n  \"explanation\": \"Глеб предлагает конкретное письменное распределение задач, что напрямую решает проблему одиночества Саши и нехватки времени у всех участников.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 97,
+        "prompt_tokens": 1275,
+        "total_tokens": 1372,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 70.373
+    },
+    {
+      "id": "v4-groceries",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1903,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 401125,\n  \"author\": \"Лев\",\n  \"category\": \"book\",\n  \"evidence_ids\": [401123, 401124],\n  \"explanation\": \"Лев отвечает стандартным фразой «Потом посмотрим», что является ожидаемым и нейтральным ответом на вопрос о наличии огурцов, когда Соня не знает и находится в автобусе.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 1234,
+        "total_tokens": 1345,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 73.344
+    },
+    {
+      "id": "v4-sticker",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 235,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 400203,\n  \"author\": \"Макс\",\n  \"category\": \"book\",\n  \"evidence_ids\": [400201, 400202],\n  \"explanation\": \"Это стандартный ответ на сообщение о погоде, подтверждающий предыдущее утверждение Яны.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 475,
+        "total_tokens": 562,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 28.329
+    },
+    {
+      "id": "v4-forward-secret",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 430,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 407203,\n  \"author\": \"Макс\",\n  \"category\": \"blunder\",\n  \"evidence_ids\": [407201, 407202, 407204],\n  \"explanation\": \"Макс нарушил прямое указание Яны о конфиденциальности и сам разослал персональные данные в публичный чат, что привело к немедленному требованию удаления информации со стороны Ромы.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 123,
+        "prompt_tokens": 519,
+        "total_tokens": 642,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 39.436
+    },
+    {
+      "id": "v4-late-note",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1683,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 403721,\n  \"author\": \"Яна\",\n  \"category\": \"best\",\n  \"evidence_ids\": [403719, 403720],\n  \"explanation\": \"Яна предлагает конкретное решение (сообщить в общий чат и закрепить) на основе предыдущих сообщений о переносе репетиции и неведении некоторых участников о новом времени.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 1096,
+        "total_tokens": 1203,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 64.197
+    },
+    {
+      "id": "v4-typing",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1698,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 401321,\n  \"author\": \"Влад\",\n  \"category\": \"good\",\n  \"evidence_ids\": [401319, 401320],\n  \"explanation\": \"Влад предлагает отложить обсуждение конспекта на завтра, чтобы сначала завершить работу над своим, что логично следует из его предыдущего сообщения о незавершенности своей работы.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 1095,
+        "total_tokens": 1202,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 66.648
+    },
+    {
+      "id": "v4-map-pin",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1709,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 403321,\n  \"author\": \"Илья\",\n  \"category\": \"best\",\n  \"evidence_ids\": [403319, 403320],\n  \"explanation\": \"Илья решает критическую проблему потери ориентации, предоставив точную геолокацию входа, что позволяет Маше сразу найти место назначения.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 1108,
+        "total_tokens": 1206,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 64.386
+    },
+    {
+      "id": "v4-train-window",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 268,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 400403,\n  \"author\": \"Алина\",\n  \"category\": \"book\",\n  \"evidence_ids\": [400401, 400402],\n  \"explanation\": \"Алина подтверждает факт движения и темноты, что логично следует из предыдущих сообщений о начале пути и видимости города.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 481,
+        "total_tokens": 579,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 197.711
+    },
+    {
+      "id": "v4-sarcasm-redirect",
+      "window": {
+        "available_messages": 24,
+        "included_messages": 24,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1886,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "error": "TimeoutError: timed out",
+      "seconds": 240.018
+    },
+    {
+      "id": "v4-signal",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 259,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 401203,\n  \"author\": \"Маша\",\n  \"category\": \"good\",\n  \"evidence_ids\": [401201, 401202],\n  \"explanation\": \"Маша предлагает альтернативный способ связи, что является логичным решением проблемы потери связи, о которой сообщали оба участника диалога.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 101,
+        "prompt_tokens": 481,
+        "total_tokens": 582,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 97.919
+    },
+    {
+      "id": "v4-cup",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 268,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 400803,\n  \"author\": \"Лада\",\n  \"category\": \"book\",\n  \"evidence_ids\": [400801, 400802],\n  \"explanation\": \"Лада ответила на прямой вопрос Тимура о цвете ручки, что является стандартным и ожидаемым продолжением диалога.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 483,
+        "total_tokens": 576,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 60.229
+    },
+    {
+      "id": "v4-lost-key",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 302,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 404203,\n  \"author\": \"Глеб\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [404201, 404202],\n  \"explanation\": \"Глеб мгновенно определил точное местоположение пропавших ключей, основываясь на логике, что они были оставлены в квартире, но не на столе, и предложил конкретное место поиска, что привело к немедленному успеху.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 125,
+        "prompt_tokens": 489,
+        "total_tokens": 614,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 212.295
+    },
+    {
+      "id": "v4-right-contact",
+      "window": {
+        "available_messages": 27,
+        "included_messages": 27,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2138,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "error": "TimeoutError: timed out",
+      "seconds": 240.023
+    },
+    {
+      "id": "v4-calendar",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1590,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "error": "TimeoutError: timed out",
+      "seconds": 240.026
+    },
+    {
+      "id": "v4-book-return",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1630,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "error": "TimeoutError: timed out",
+      "seconds": 240.016
+    }
+  ],
+  "summary": {
+    "tested": 19,
+    "total_cases": 100,
+    "gold_distribution": {
+      "miss": 8,
+      "excellent": 8,
+      "great": 7,
+      "none": 20,
+      "blunder": 6,
+      "good": 12,
+      "best": 7,
+      "book": 12,
+      "inaccuracy": 8,
+      "mistake": 8,
+      "brilliant": 4
+    },
+    "tested_gold_distribution": {
+      "miss": 3,
+      "excellent": 1,
+      "great": 2,
+      "none": 7,
+      "blunder": 1,
+      "good": 3,
+      "best": 1,
+      "book": 1
+    },
+    "format_ok": 15,
+    "json_or_schema_failure": 4,
+    "format_error_types": {
+      "invalid_json": 4
+    },
+    "category_exact": 1,
+    "category_accepted": 1,
+    "category_accuracy": 0.0526,
+    "category_accepted_accuracy": 0.0526,
+    "target_id_correct": 15,
+    "author_correct": 15,
+    "author_and_target_correct": 15,
+    "joint_category_author_id_evidence": 1,
+    "event": {
+      "tp": 4,
+      "fp": 3,
+      "fn": 4,
+      "tn": 8,
+      "precision": 0.5714,
+      "recall": 0.5,
+      "f1": 0.5333
+    },
+    "important_category_exact": 1,
+    "important_n": 8,
+    "evidence": {
+      "validated_ids": 15,
+      "mean_f1_on_gold_events": 0.4125,
+      "all_expected_ids_matched": 1,
+      "invalid_id_cases": 0
+    },
+    "hallucination_hints": {
+      "warning_cases": 0,
+      "hits": {}
+    },
+    "false_brilliant": 3,
+    "false_blunder": 0,
+    "predicted_none": 0,
+    "always_none_baseline": {
+      "category_accuracy": 0.3684,
+      "event_recall": 0.0,
+      "event_f1": 0.0
+    },
+    "seconds": {
+      "mean": 114.348,
+      "median": 70.373,
+      "p90": 240.023,
+      "total": 2172.621
+    },
+    "window": {
+      "cases_with_truncation": 0,
+      "mean_included_messages": 16.42,
+      "mean_dropped_messages": 0,
+      "maximum_dropped_messages": 0
+    },
+    "usage": {
+      "prompt_tokens": 12741,
+      "completion_tokens": 1546
+    },
+    "by_category": {
+      "brilliant": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "great": {
+        "tested": 2,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "brilliant": 1
+        }
+      },
+      "best": {
+        "tested": 1,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "excellent": {
+        "tested": 1,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "brilliant": 1
+        }
+      },
+      "good": {
+        "tested": 3,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "best": 2,
+          "brilliant": 1
+        }
+      },
+      "book": {
+        "tested": 1,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "inaccuracy": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "mistake": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "miss": {
+        "tested": 3,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "good": 1,
+          "book": 1,
+          "mistake": 1
+        }
+      },
+      "blunder": {
+        "tested": 1,
+        "exact": 1,
+        "accepted": 1,
+        "predicted": {
+          "blunder": 1
+        }
+      },
+      "none": {
+        "tested": 7,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "book": 4,
+          "good": 2
+        }
+      }
+    }
+  }
+}

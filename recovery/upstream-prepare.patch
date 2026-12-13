@@ -1,0 +1,44 @@
+diff --git a/Telegram/build/prepare/prepare.py b/Telegram/build/prepare/prepare.py
+index 85c25c6..18d5d13 100644
+--- a/Telegram/build/prepare/prepare.py
++++ b/Telegram/build/prepare/prepare.py
+@@ -480,6 +480,21 @@ def runStages():
+         print(prefix + ': ', end = '', flush=True)
+         stage['key'] = computeCacheKey(stage)
+         commands = removeDir(stage['name']) + '\n' + stage['commands']
++        # BRILLIANT_QT_RELOCATION_RESUME_V1: preserve incomplete Qt build cache.
++        if stage['name'] == 'qt_6.12.0':
++            _qt_dir = os.path.join(stage['directory'], stage['name'])
++            _qt_redirected = (os.path.realpath(_qt_dir).lower() != os.path.abspath(_qt_dir).lower())
++            if _qt_redirected:
++                _qt_cache_state = checkCacheKey(stage)
++                if len(onlyStages) > 0 or _qt_cache_state not in ('Good', 'Stale'):
++                    error('Refusing to overwrite an existing redirected Qt build directory.')
++                if _qt_cache_state == 'Stale':
++                    _qt_debug_lib = os.path.join(libsDir, 'Qt-6.12.0', 'lib', 'Qt6Cored.lib')
++                    if (os.path.exists(keyPath(stage))
++                            or not os.path.isfile(os.path.join(_qt_dir, 'CMakeCache.txt'))
++                            or not os.path.isfile(_qt_debug_lib)):
++                        error('Redirected Qt stage lacks a safe confirmed Debug build; no destructive rebuild allowed.')
++                    commands = 'cd qt_6.12.0\ncmake --build .\ncmake --install .'
+         checkResult = 'Forced' if len(onlyStages) > 0 else checkCacheKey(stage)
+         if checkResult == 'Good':
+             print('SKIPPING')
+@@ -637,6 +652,8 @@ win:
+     git clone https://github.com/desktop-app/lzma.git
+     cd lzma\\C\\Util\\LzmaLib
+     SET "ToolsetProp="
++win64:
++    SET "ToolsetProp=/property:PlatformToolset=v145"
+ winarm:
+     SET "ToolsetProp=/property:PlatformToolset=v145"
+ win:
+@@ -1538,6 +1555,8 @@ win:
+     SET "PYTHONUTF8=1"
+     SET "FolderPostfix="
+     SET "ToolsetProp="
++win64:
++    SET "ToolsetProp=/property:PlatformToolset=v145"
+ win64:
+     SET "FolderPostfix=_x64"
+ winarm:

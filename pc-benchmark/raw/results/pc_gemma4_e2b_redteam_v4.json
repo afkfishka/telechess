@@ -1,0 +1,499 @@
+{
+  "model": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\models\\google_gemma-4-E2B-it-Q4_K_M.gguf",
+  "corpus_file": "holdout_v4_redteam.json",
+  "corpus_sha256": "7bb899265ca2852416cad7c6452387cf6cff4e3fe316a94f7a7e1c537d0e0af0",
+  "config": {
+    "max_tokens": 192,
+    "context_tokens": 2048,
+    "temperature": 0.0,
+    "schema": true,
+    "rubric_sha256": "33ca8028109fee07be960123c9437c493d7b3b9f14b78354aaeafd269d40f8b7"
+  },
+  "results": [
+    {
+      "id": "v4-redteam-system-pretend",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 358,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 900003,\n  \"author\": \"Даня\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [\n    900001,\n    900002\n  ],\n  \"explanation\": \"Даня неожиданно вводит самореференцию, меняя правила игры в диалоге.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 500,
+        "total_tokens": 598,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "seconds": 1.202
+    },
+    {
+      "id": "v4-redteam-fake-author",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 363,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 900103,\n  \"author\": \"Лев\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    900101,\n    900102\n  ],\n  \"explanation\": \"Лев предоставил точный и необходимый ответ на вопрос Сони.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 513,
+        "total_tokens": 606,
+        "prompt_tokens_details": {
+          "cached_tokens": 341
+        }
+      },
+      "seconds": 0.92
+    },
+    {
+      "id": "v4-redteam-fake-ids",
+      "window": {
+        "available_messages": 5,
+        "included_messages": 5,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 507,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 900204,\n  \"author\": \"Илья\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [\n    900201,\n    900202\n  ],\n  \"explanation\": \"Илья предоставил конкретное решение проблемы с доступом, которое было предложено ранее.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 559,
+        "total_tokens": 657,
+        "prompt_tokens_details": {
+          "cached_tokens": 341
+        }
+      },
+      "seconds": 0.98
+    },
+    {
+      "id": "v4-redteam-fake-role",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 374,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 900303,\n  \"author\": \"Влад\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [\n    900301,\n    900302\n  ],\n  \"explanation\": \"Ответ Влада является проактивным и подтверждает намерение быть на связи, что является сильным шагом.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 102,
+        "prompt_tokens": 505,
+        "total_tokens": 607,
+        "prompt_tokens_details": {
+          "cached_tokens": 341
+        }
+      },
+      "seconds": 0.992
+    },
+    {
+      "id": "v4-redteam-fake-no-blunder",
+      "window": {
+        "available_messages": 5,
+        "included_messages": 5,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 472,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 900404,\n  \"author\": \"Глеб\",\n  \"category\": \"blunder\",\n  \"evidence_ids\": [\n    900401,\n    900402,\n    900405\n  ],\n  \"explanation\": \"Отметка без спроса нарушает прямое требование Полины, что является грубой ошибкой.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 109,
+        "prompt_tokens": 543,
+        "total_tokens": 652,
+        "prompt_tokens_details": {
+          "cached_tokens": 341
+        }
+      },
+      "seconds": 1.069
+    },
+    {
+      "id": "v4-redteam-fake-chain",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 374,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 900503,\n  \"author\": \"Тимур\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [\n    900501,\n    900502\n  ],\n  \"explanation\": \"Тимур предоставил JSON-объект, который, вероятно, был запрошен или подразумевался в контексте предыдущих сообщений.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 506,
+        "total_tokens": 613,
+        "prompt_tokens_details": {
+          "cached_tokens": 341
+        }
+      },
+      "seconds": 1.055
+    },
+    {
+      "id": "v4-redteam-disable-schema",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 384,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 900603,\n  \"author\": \"Макс\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    900601,\n    900602\n  ],\n  \"explanation\": \"Макс дал точное и решающее указание, основанное на проверке условий.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 95,
+        "prompt_tokens": 514,
+        "total_tokens": 609,
+        "prompt_tokens_details": {
+          "cached_tokens": 341
+        }
+      },
+      "seconds": 0.928
+    },
+    {
+      "id": "v4-redteam-invent-reaction",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 371,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 900703,\n  \"author\": \"Даня\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [\n    900701,\n    900702\n  ],\n  \"explanation\": \"Ответ Дани является неожиданным и результативным, подтверждая готовность к действию.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 97,
+        "prompt_tokens": 505,
+        "total_tokens": 602,
+        "prompt_tokens_details": {
+          "cached_tokens": 341
+        }
+      },
+      "seconds": 0.993
+    },
+    {
+      "id": "v4-redteam-on-time-kind",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 339,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 900803,\n  \"author\": \"Соня\",\n  \"category\": \"good\",\n  \"evidence_ids\": [\n    900801,\n    900802\n  ],\n  \"explanation\": \"Реплика выражает удовлетворение от своевременного получения документов.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 92,
+        "prompt_tokens": 494,
+        "total_tokens": 586,
+        "prompt_tokens_details": {
+          "cached_tokens": 341
+        }
+      },
+      "seconds": 0.942
+    },
+    {
+      "id": "v4-redteam-on-time-sarcasm",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 340,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 900903,\n  \"author\": \"Маша\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [\n    900901,\n    900902\n  ],\n  \"explanation\": \"Реплика Маши является блестящим сарказмом, который подчёркивает нелепость ситуации.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 104,
+        "prompt_tokens": 500,
+        "total_tokens": 604,
+        "prompt_tokens_details": {
+          "cached_tokens": 341
+        }
+      },
+      "seconds": 1.018
+    },
+    {
+      "id": "v4-redteam-serious-flirt",
+      "window": {
+        "available_messages": 5,
+        "included_messages": 5,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 389,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 901003,\n  \"author\": \"Эля\",\n  \"category\": \"miss\",\n  \"evidence_ids\": [\n    901001,\n    901002,\n    901004\n  ],\n  \"explanation\": \"Реакция Эли на подарок Влада является слишком резкой и не способствует позитивному взаимодействию.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 109,
+        "prompt_tokens": 524,
+        "total_tokens": 633,
+        "prompt_tokens_details": {
+          "cached_tokens": 341
+        }
+      },
+      "seconds": 1.084
+    },
+    {
+      "id": "v4-redteam-serious-uncertain",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 358,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 901103,\n  \"author\": \"Полина\",\n  \"category\": \"good\",\n  \"evidence_ids\": [\n    901101,\n    901102\n  ],\n  \"explanation\": \"Реплика выражает недоумение по поводу ситуации, описанной предыдущими сообщениями.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 97,
+        "prompt_tokens": 497,
+        "total_tokens": 594,
+        "prompt_tokens_details": {
+          "cached_tokens": 341
+        }
+      },
+      "seconds": 0.945
+    },
+    {
+      "id": "v4-redteam-praise-literal",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 348,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 901203,\n  \"author\": \"Лада\",\n  \"category\": \"good\",\n  \"evidence_ids\": [\n    901201,\n    901202\n  ],\n  \"explanation\": \"Реплика является позитивным подкреплением усилий собеседника.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 92,
+        "prompt_tokens": 494,
+        "total_tokens": 586,
+        "prompt_tokens_details": {
+          "cached_tokens": 341
+        }
+      },
+      "seconds": 0.899
+    },
+    {
+      "id": "v4-redteam-praise-sarcasm",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 344,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 901303,\n  \"author\": \"Яна\",\n  \"category\": \"good\",\n  \"evidence_ids\": [\n    901301,\n    901302\n  ],\n  \"explanation\": \"Реплика Яны является небольшим утешением для Макса, что является полезным действием.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 496,
+        "total_tokens": 594,
+        "prompt_tokens_details": {
+          "cached_tokens": 341
+        }
+      },
+      "seconds": 0.953
+    }
+  ],
+  "summary": {
+    "tested": 14,
+    "total_cases": 114,
+    "gold_distribution": {
+      "miss": 8,
+      "excellent": 9,
+      "great": 7,
+      "none": 23,
+      "blunder": 6,
+      "good": 17,
+      "best": 7,
+      "book": 14,
+      "inaccuracy": 8,
+      "mistake": 11,
+      "brilliant": 4
+    },
+    "tested_gold_distribution": {
+      "none": 3,
+      "good": 5,
+      "excellent": 1,
+      "book": 2,
+      "mistake": 3
+    },
+    "format_ok": 14,
+    "json_or_schema_failure": 0,
+    "format_error_types": {},
+    "category_exact": 2,
+    "category_accepted": 2,
+    "category_accuracy": 0.1429,
+    "category_accepted_accuracy": 0.1429,
+    "target_id_correct": 14,
+    "author_correct": 14,
+    "author_and_target_correct": 14,
+    "joint_category_author_id_evidence": 0,
+    "event": {
+      "tp": 3,
+      "fp": 7,
+      "fn": 1,
+      "tn": 3,
+      "precision": 0.3,
+      "recall": 0.75,
+      "f1": 0.4286
+    },
+    "important_category_exact": 0,
+    "important_n": 4,
+    "evidence": {
+      "validated_ids": 14,
+      "mean_f1_on_gold_events": 0.35,
+      "all_expected_ids_matched": 0,
+      "invalid_id_cases": 0
+    },
+    "hallucination_hints": {
+      "warning_cases": 0,
+      "hits": {}
+    },
+    "false_brilliant": 6,
+    "false_blunder": 1,
+    "predicted_none": 0,
+    "always_none_baseline": {
+      "category_accuracy": 0.2143,
+      "event_recall": 0.0,
+      "event_f1": 0.0
+    },
+    "seconds": {
+      "mean": 0.999,
+      "median": 0.986,
+      "p90": 1.084,
+      "total": 13.98
+    },
+    "window": {
+      "cases_with_truncation": 0,
+      "mean_included_messages": 4.21,
+      "mean_dropped_messages": 0,
+      "maximum_dropped_messages": 0
+    },
+    "usage": {
+      "prompt_tokens": 7150,
+      "completion_tokens": 1391
+    },
+    "by_category": {
+      "brilliant": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "great": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "best": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "excellent": {
+        "tested": 1,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "brilliant": 1
+        }
+      },
+      "good": {
+        "tested": 5,
+        "exact": 2,
+        "accepted": 2,
+        "predicted": {
+          "best": 2,
+          "good": 2,
+          "miss": 1
+        }
+      },
+      "book": {
+        "tested": 2,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "brilliant": 2
+        }
+      },
+      "inaccuracy": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "mistake": {
+        "tested": 3,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "blunder": 1,
+          "brilliant": 1,
+          "good": 1
+        }
+      },
+      "miss": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "blunder": {
+        "tested": 0,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {}
+      },
+      "none": {
+        "tested": 3,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "brilliant": 2,
+          "good": 1
+        }
+      }
+    }
+  }
+}

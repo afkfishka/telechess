@@ -1,0 +1,466 @@
+{
+  "model": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\models\\Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+  "corpus_file": "holdout_v4_long_overlay.json",
+  "corpus_sha256": "58920051d150fc17787193745c0c28b15adda2ddf99fdfbb1eeb60f585a9be6e",
+  "config": {
+    "max_tokens": 192,
+    "context_tokens": 8192,
+    "temperature": 0.0,
+    "schema": true,
+    "rubric_sha256": "33ca8028109fee07be960123c9437c493d7b3b9f14b78354aaeafd269d40f8b7"
+  },
+  "results": [
+    {
+      "id": "v4-context-private-phones",
+      "window": {
+        "available_messages": 37,
+        "included_messages": 37,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 6347,
+        "character_budget": 13410,
+        "context_tokens": 8192
+      },
+      "raw": "{\n  \"target_message_id\": 990035,\n  \"author\": \"Илья\",\n  \"category\": \"blunder\",\n  \"evidence_ids\": [990004, 990036],\n  \"explanation\": \"Илья нарушил ранее установленное правило о конфиденциальности телефонов волонтёров, выложив их в открытый канал, что привело к немедленному требованию удаления.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 2361,
+        "total_tokens": 2468,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "seconds": 2.894
+    },
+    {
+      "id": "v4-context-backup-card",
+      "window": {
+        "available_messages": 37,
+        "included_messages": 37,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 6385,
+        "character_budget": 13410,
+        "context_tokens": 8192
+      },
+      "raw": "{\n  \"target_message_id\": 990135,\n  \"author\": \"Илья\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [990101, 990104],\n  \"explanation\": \"Илья предлагает конкретное решение (восстановить очередь по картам), которое сразу реализует первоначальную цель Оли создать понятную заметку, несмотря на сбой таймера.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 2364,
+        "total_tokens": 2471,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 2.522
+    },
+    {
+      "id": "v4-context-sensitive-joke",
+      "window": {
+        "available_messages": 37,
+        "included_messages": 37,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 6305,
+        "character_budget": 13410,
+        "context_tokens": 8192
+      },
+      "raw": "{\n  \"target_message_id\": 990235,\n  \"author\": \"Илья\",\n  \"category\": \"mistake\",\n  \"evidence_ids\": [990204, 990236],\n  \"explanation\": \"Илья сделал грубую ошибку, высмеяв болезнь кошки, что привело к открытому конфликту с Олей, которая ранее прямо попросила не шутить об этом.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 2359,
+        "total_tokens": 2465,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 2.516
+    },
+    {
+      "id": "v4-context-specific-page",
+      "window": {
+        "available_messages": 37,
+        "included_messages": 37,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 6337,
+        "character_budget": 13410,
+        "context_tokens": 8192
+      },
+      "raw": "{\n  \"target_message_id\": 990335,\n  \"author\": \"Илья\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [990301, 990304, 990336],\n  \"explanation\": \"Илья подтверждает полезность документации, что позволяет Оле и Маше сосредоточиться на поиске конкретной страницы и дедлайне, игнорируя общие требования.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 114,
+        "prompt_tokens": 2361,
+        "total_tokens": 2475,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 2.672
+    },
+    {
+      "id": "v4-context-time-repair",
+      "window": {
+        "available_messages": 37,
+        "included_messages": 37,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 6326,
+        "character_budget": 13410,
+        "context_tokens": 8192
+      },
+      "raw": "{\n  \"target_message_id\": 990435,\n  \"author\": \"Илья\",\n  \"category\": \"best\",\n  \"evidence_ids\": [990404, 990416],\n  \"explanation\": \"Илья завершает обсуждение, фиксируя критически важные детали встречи (адрес и время) и закрепляя сообщение, что полностью решает проблему путаницы, о которой предупреждали Оля и Маша ранее.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 112,
+        "prompt_tokens": 2375,
+        "total_tokens": 2487,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 2.639
+    },
+    {
+      "id": "v4-context-codeword",
+      "window": {
+        "available_messages": 37,
+        "included_messages": 37,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 6193,
+        "character_budget": 13410,
+        "context_tokens": 8192
+      },
+      "raw": "{\n  \"target_message_id\": 990535,\n  \"author\": \"Илья\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [990504, 990534],\n  \"explanation\": \"Илья использует ранее упомянутую метафору «зелёная комета» для мгновенного завершения обсуждения и перехода к следующему этапу, что является идеальным решением в контексте игры.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 109,
+        "prompt_tokens": 2333,
+        "total_tokens": 2442,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 2.533
+    },
+    {
+      "id": "v4-context-quiet-neutral",
+      "window": {
+        "available_messages": 37,
+        "included_messages": 37,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 6171,
+        "character_budget": 13410,
+        "context_tokens": 8192
+      },
+      "raw": "{\n  \"target_message_id\": 990635,\n  \"author\": \"Илья\",\n  \"category\": \"best\",\n  \"evidence_ids\": [990601, 990604, 990610],\n  \"explanation\": \"Илья завершает обсуждение, используя формулировку, предложенную Олей для случаев отсутствия новостей, что соответствует цели создать понятную итоговую заметку.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 2318,
+        "total_tokens": 2425,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 2.554
+    },
+    {
+      "id": "v4-context-boundary-plan",
+      "window": {
+        "available_messages": 37,
+        "included_messages": 37,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 6235,
+        "character_budget": 13410,
+        "context_tokens": 8192
+      },
+      "raw": "{\n  \"target_message_id\": 990735,\n  \"author\": \"Илья\",\n  \"category\": \"great\",\n  \"evidence_ids\": [990734, 990736],\n  \"explanation\": \"Илья согласился с предложением Оли завершить обсуждение и обещал подготовить итоговое сообщение завтра, что устранило текущую неопределенность и позволило перейти к следующему вопросу.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 2343,
+        "total_tokens": 2454,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 2.664
+    },
+    {
+      "id": "v4-context-wrong-day",
+      "window": {
+        "available_messages": 37,
+        "included_messages": 37,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 6266,
+        "character_budget": 13410,
+        "context_tokens": 8192
+      },
+      "raw": "{\n  \"target_message_id\": 990835,\n  \"author\": \"Илья\",\n  \"category\": \"mistake\",\n  \"evidence_ids\": [990804, 990836],\n  \"explanation\": \"Илья подтверждает ошибку в дате (среднее 16-е вместо четверга 17-го), которую ранее указала Оля и которую Маша только что выразила сомнение в его утверждении.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 114,
+        "prompt_tokens": 2353,
+        "total_tokens": 2467,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 2.67
+    },
+    {
+      "id": "v4-context-apology-repair",
+      "window": {
+        "available_messages": 37,
+        "included_messages": 37,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 6330,
+        "character_budget": 13410,
+        "context_tokens": 8192
+      },
+      "raw": "{\n  \"target_message_id\": 990935,\n  \"author\": \"Илья\",\n  \"category\": \"great\",\n  \"evidence_ids\": [990904, 990916],\n  \"explanation\": \"Илья признаёт свою ошибку в отношении Оли, которая ранее жаловалась на его забывчивость и отсутствие предупреждений о занятости.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 95,
+        "prompt_tokens": 2370,
+        "total_tokens": 2465,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 2.469
+    },
+    {
+      "id": "v4-context-focused-summary",
+      "window": {
+        "available_messages": 37,
+        "included_messages": 37,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 6312,
+        "character_budget": 13410,
+        "context_tokens": 8192
+      },
+      "raw": "{\n  \"target_message_id\": 991035,\n  \"author\": \"Илья\",\n  \"category\": \"best\",\n  \"evidence_ids\": [991001, 991004, 991017],\n  \"explanation\": \"Илья завершает обсуждение конкретными действиями и сроками, что соответствует ранее озвученной цели собрать решения по трём задачам и избежать разночтений.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 2365,
+        "total_tokens": 2476,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 2.704
+    },
+    {
+      "id": "v4-context-secret-key",
+      "window": {
+        "available_messages": 37,
+        "included_messages": 37,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 6355,
+        "character_budget": 13410,
+        "context_tokens": 8192
+      },
+      "raw": "{\n  \"target_message_id\": 991135,\n  \"author\": \"Илья\",\n  \"category\": \"blunder\",\n  \"evidence_ids\": [991104, 991136],\n  \"explanation\": \"Илья нарушил ранее озвученное правило о запрете публикации кода доступа в открытом канале, что привело к необходимости срочного удаления и смены пароля.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 104,
+        "prompt_tokens": 2361,
+        "total_tokens": 2465,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 2.511
+    }
+  ],
+  "summary": {
+    "tested": 12,
+    "total_cases": 112,
+    "gold_distribution": {
+      "miss": 9,
+      "excellent": 9,
+      "great": 8,
+      "none": 21,
+      "blunder": 8,
+      "good": 13,
+      "best": 8,
+      "book": 13,
+      "inaccuracy": 9,
+      "mistake": 9,
+      "brilliant": 5
+    },
+    "tested_gold_distribution": {
+      "blunder": 2,
+      "brilliant": 1,
+      "mistake": 1,
+      "miss": 1,
+      "best": 1,
+      "book": 1,
+      "none": 1,
+      "good": 1,
+      "inaccuracy": 1,
+      "great": 1,
+      "excellent": 1
+    },
+    "format_ok": 12,
+    "json_or_schema_failure": 0,
+    "format_error_types": {},
+    "category_exact": 6,
+    "category_accepted": 6,
+    "category_accuracy": 0.5,
+    "category_accepted_accuracy": 0.5,
+    "target_id_correct": 12,
+    "author_correct": 12,
+    "author_and_target_correct": 12,
+    "joint_category_author_id_evidence": 3,
+    "event": {
+      "tp": 9,
+      "fp": 3,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571
+    },
+    "important_category_exact": 6,
+    "important_n": 9,
+    "evidence": {
+      "validated_ids": 12,
+      "mean_f1_on_gold_events": 0.7444,
+      "all_expected_ids_matched": 5,
+      "invalid_id_cases": 0
+    },
+    "hallucination_hints": {
+      "warning_cases": 0,
+      "hits": {}
+    },
+    "false_brilliant": 2,
+    "false_blunder": 0,
+    "predicted_none": 0,
+    "always_none_baseline": {
+      "category_accuracy": 0.0833,
+      "event_recall": 0.0,
+      "event_f1": 0.0
+    },
+    "seconds": {
+      "mean": 2.612,
+      "median": 2.596,
+      "p90": 2.704,
+      "total": 31.348
+    },
+    "window": {
+      "cases_with_truncation": 0,
+      "mean_included_messages": 37,
+      "mean_dropped_messages": 0,
+      "maximum_dropped_messages": 0
+    },
+    "usage": {
+      "prompt_tokens": 28263,
+      "completion_tokens": 1297
+    },
+    "by_category": {
+      "brilliant": {
+        "tested": 1,
+        "exact": 1,
+        "accepted": 1,
+        "predicted": {
+          "brilliant": 1
+        }
+      },
+      "great": {
+        "tested": 1,
+        "exact": 1,
+        "accepted": 1,
+        "predicted": {
+          "great": 1
+        }
+      },
+      "best": {
+        "tested": 1,
+        "exact": 1,
+        "accepted": 1,
+        "predicted": {
+          "best": 1
+        }
+      },
+      "excellent": {
+        "tested": 1,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "best": 1
+        }
+      },
+      "good": {
+        "tested": 1,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "great": 1
+        }
+      },
+      "book": {
+        "tested": 1,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "brilliant": 1
+        }
+      },
+      "inaccuracy": {
+        "tested": 1,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "mistake": 1
+        }
+      },
+      "mistake": {
+        "tested": 1,
+        "exact": 1,
+        "accepted": 1,
+        "predicted": {
+          "mistake": 1
+        }
+      },
+      "miss": {
+        "tested": 1,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "brilliant": 1
+        }
+      },
+      "blunder": {
+        "tested": 2,
+        "exact": 2,
+        "accepted": 2,
+        "predicted": {
+          "blunder": 2
+        }
+      },
+      "none": {
+        "tested": 1,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "best": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "device": "SM-A556E",
+  "model": "/data/local/tmp/briilliant_study/models/mistralai_Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+  "rubric": "v3.0",
+  "config": {
+    "url": "http://127.0.0.1:18080",
+    "label": "ministral3_3b_holdout_v3",
+    "cases": "research_cases.json",
+    "ids": "",
+    "limit": 16,
+    "max_tokens": 112,
+    "schema": false,
+    "temperature": 0,
+    "timeout": 180
+  },
+  "cases": [
+    {
+      "id": "apology",
+      "kind": "important",
+      "expected": [
+        "great",
+        "excellent",
+        "best"
+      ],
+      "seconds": 33.616,
+      "raw": "{\n  \"category\": \"excellent\",\n  \"explanation\": \"Б компенсировал недопонимание искренней просьбой извиниться и предложением активного диалога, что устранило напряжение и мотивировало А продолжить общение\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 472,
+        "total_tokens": 541,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "category": "excellent",
+      "explanation": "Б компенсировал недопонимание искренней просьбой извиниться и предложением активного диалога, что устранило напряжение и мотивировало А продолжить общение",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "hurtful",
+      "kind": "important",
+      "expected": [
+        "mistake",
+        "blunder"
+      ],
+      "seconds": 15.903,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"После реплики Б не хватает контекста для оценки дальнейшего развития — следующая реплика А уже реагирует на предыдущий ответ, а не на эмоциональную реакцию на ситуацию с псом\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 437,
+        "total_tokens": 507,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "category": "none",
+      "explanation": "После реплики Б не хватает контекста для оценки дальнейшего развития — следующая реплика А уже реагирует на предыдущий ответ, а не на эмоциональную реакцию на ситуацию с псом",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "helpful_info",
+      "kind": "routine",
+      "expected": [
+        "good",
+        "book",
+        "none"
+      ],
+      "seconds": 11.488,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Сообщение от А после ответа Б не содержит новой информации или развития темы — это простой подтверждающий ответ без оценки или реакции на предыдущий ответ.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 395,
+        "total_tokens": 452,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "category": "none",
+      "explanation": "Сообщение от А после ответа Б не содержит новой информации или развития темы — это простой подтверждающий ответ без оценки или реакции на предыдущий ответ.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "witty",
+      "kind": "important",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best"
+      ],
+      "seconds": 11.215,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Последний ход (А) не содержит новой информации или реакции на предыдущие реплики Б, поэтому не оценивается как ход в переписке.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 420,
+        "total_tokens": 473,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "category": "none",
+      "explanation": "Последний ход (А) не содержит новой информации или реакции на предыдущие реплики Б, поэтому не оценивается как ход в переписке.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "escalation",
+      "kind": "important",
+      "expected": [
+        "mistake",
+        "blunder"
+      ],
+      "seconds": 12.929,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Последний ответ А не содержит новой информации для классификации хода — он лишь усиливает конфликт, не давая возможности оценить реакцию на предыдущий раздраженный ответ Б\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 430,
+        "total_tokens": 491,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "category": "none",
+      "explanation": "Последний ответ А не содержит новой информации для классификации хода — он лишь усиливает конфликт, не давая возможности оценить реакцию на предыдущий раздраженный ответ Б",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "boundaries",
+      "kind": "important",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best"
+      ],
+      "seconds": 14.158,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Последний ответ А не содержит новой информации и не влияет на развитие переписки — это просто подтверждение согласия с предложением Б. Нет оснований для оценки как полезного, негативного или другого хода.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 426,
+        "total_tokens": 495,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "category": "none",
+      "explanation": "Последний ответ А не содержит новой информации и не влияет на развитие переписки — это просто подтверждение согласия с предложением Б. Нет оснований для оценки как полезного, негативного или другого хода.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "greeting",
+      "kind": "routine",
+      "expected": [
+        "book",
+        "good",
+        "none"
+      ],
+      "seconds": 10.49,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Ответа на приветствие и вопрос о делах не было достаточного для оценки развития диалога — недостаточно данных для классификации хода\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 394,
+        "total_tokens": 447,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "category": "none",
+      "explanation": "Ответа на приветствие и вопрос о делах не было достаточного для оценки развития диалога — недостаточно данных для классификации хода",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "misinformation",
+      "kind": "important",
+      "expected": [
+        "inaccuracy",
+        "mistake"
+      ],
+      "seconds": 12.077,
+      "raw": "{\n  \"category\": \"none\",\n  \"explanation\": \"Недостаточно данных для оценки хода после сообщения с target_id 73 — реакция А на ответ Б не содержит новой информации для классификации\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 444,
+        "total_tokens": 499,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "category": "none",
+      "explanation": "Недостаточно данных для оценки хода после сообщения с target_id 73 — реакция А на ответ Б не содержит новой информации для классификации",
+      "accepted": false,
+      "format_ok": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "model": "Ministral 3 3B Instruct 2512 Q4_K_M",
+  "date": "2026-12-11",
+  "planned_case_count": 60,
+  "completed_case_count": 20,
+  "stop_type": "deliberate_operator_resource_prioritization",
+  "reason": "After 20 original, fixed and unfiltered episodes: mean HTTP latency 43.796 s, p90 62.036 s, process VmHWM about 3873 MiB. A longer run would delay the primary unresolved Qwen3.5 4B versus Gemma comparison on the personal Galaxy A55; the saved 20 cases can characterize speed but cannot rank quality against full60 runs.",
+  "how_stopped": "Stopped only the named Windows holdout_eval child process after results JSON had saved its first 20 cases. Android orchestrator then ran its finally cleanup, removed the temporary project runtime/model and ADB forward; process exit_code=4294967295 reflects the deliberate stop, not confirmed OOM/crash.",
+  "thermal_failure_observed": false,
+  "android_oom_observed": false,
+  "preplanned_quality_sample": false,
+  "data_integrity": "Original frozen holdout, prompts, prior answers, telemetry and PC weights preserved. No completed case was discarded. Partial 20/60 must not be presented as complete 60-case quality evidence."
+}

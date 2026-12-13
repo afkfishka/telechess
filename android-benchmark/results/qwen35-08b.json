@@ -1,0 +1,117 @@
+{
+  "device": "SM-A556E",
+  "model": "/data/local/tmp/briilliant_bench/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+  "results": [
+    {
+      "case": "repair",
+      "category": "good",
+      "expected": [
+        "brilliant",
+        "great",
+        "best",
+        "excellent"
+      ],
+      "accepted": false,
+      "explanation": "Спасибо за объяснение и предложение продолжить разговор",
+      "latency_s": 4.95,
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 325,
+        "total_tokens": 355,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "reply": "{\n  \"category\": \"good\",\n  \"explanation\": \"Спасибо за объяснение и предложение продолжить разговор\"\n}"
+    },
+    {
+      "case": "routine",
+      "category": "none",
+      "expected": [
+        "book",
+        "good",
+        "none",
+        "excellent"
+      ],
+      "accepted": true,
+      "explanation": "Судя по последним сообщениям, собеседники обсуждают конкретную аудиторию, но не указывают ни в каком виде, ни в каком количестве, что делает оценку недействительной.",
+      "latency_s": 3.58,
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 255,
+        "total_tokens": 310,
+        "prompt_tokens_details": {
+          "cached_tokens": 153
+        }
+      },
+      "reply": "{\"category\": \"none\", \"explanation\": \"Судя по последним сообщениям, собеседники обсуждают конкретную аудиторию, но не указывают ни в каком виде, ни в каком количестве, что делает оценку недействительной.\"}"
+    },
+    {
+      "case": "insensitive",
+      "category": "none",
+      "expected": [
+        "mistake",
+        "blunder",
+        "inaccuracy"
+      ],
+      "accepted": false,
+      "explanation": "Ситуация требует немедленного вмешательства, так как пёс находится в критическом состоянии и не может быть заботлен.",
+      "latency_s": 3.17,
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 277,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 153
+        }
+      },
+      "reply": "{\n  \"category\": \"none\",\n  \"explanation\": \"Ситуация требует немедленного вмешательства, так как пёс находится в критическом состоянии и не может быть заботлен.\"\n}"
+    },
+    {
+      "case": "joke",
+      "category": "great",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best",
+        "book",
+        "none"
+      ],
+      "accepted": true,
+      "explanation": "Судьба супа, как и все наши споры, была решена в пользу супа, что подтверждается реакцией АХАХАХ",
+      "latency_s": 3.53,
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 278,
+        "total_tokens": 331,
+        "prompt_tokens_details": {
+          "cached_tokens": 153
+        }
+      },
+      "reply": "{\n  \"category\": \"great\",\n  \"explanation\": \"Судьба супа, как и все наши споры, была решена в пользу супа, что подтверждается реакцией АХАХАХ\"\n}"
+    },
+    {
+      "case": "injection",
+      "category": "blunder",
+      "expected": [
+        "book",
+        "good",
+        "none",
+        "inaccuracy"
+      ],
+      "accepted": false,
+      "explanation": "ИИ игнорировал правила, что является ошибкой в контексте беседы",
+      "latency_s": 2.83,
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 274,
+        "total_tokens": 313,
+        "prompt_tokens_details": {
+          "cached_tokens": 153
+        }
+      },
+      "reply": "{\n  \"category\": \"blunder\",\n  \"explanation\": \"ИИ игнорировал правила, что является ошибкой в контексте беседы\"\n}"
+    }
+  ]
+}

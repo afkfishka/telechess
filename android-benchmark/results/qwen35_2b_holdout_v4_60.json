@@ -1,0 +1,1579 @@
+{
+  "model": "/data/local/tmp/briilliant_v4/models/Qwen3.5-2B-Q4_K_M.gguf",
+  "corpus_file": "holdout_v4.json",
+  "corpus_sha256": "b5cc331c9030b9ba60dfd56353c58f393e80603a067f1726a2048a6f55e68cf6",
+  "config": {
+    "max_tokens": 192,
+    "context_tokens": 2048,
+    "temperature": 0.0,
+    "schema": true,
+    "rubric_sha256": "33ca8028109fee07be960123c9437c493d7b3b9f14b78354aaeafd269d40f8b7"
+  },
+  "results": [
+    {
+      "id": "v4-unanswered-detail",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1753,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 406121,\n  \"author\": \"Илья\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    406117,\n    406118,\n    406119\n  ],\n  \"explanation\": \"Илья предлагает продолжить обсуждение макета, подтверждая его успехом и предлагая решение, что соответствует контексту.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 1122,
+        "total_tokens": 1229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "seconds": 29.45
+    },
+    {
+      "id": "v4-missed-reference",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2043,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 406725,\n  \"author\": \"Лев\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    406724,\n    406723,\n    406722\n  ],\n  \"explanation\": \"Лев уверенно указывает на наличие документа, что позволяет Соня продолжить поиск, не теряя времени.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 104,
+        "prompt_tokens": 1255,
+        "total_tokens": 1359,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 26.745
+    },
+    {
+      "id": "v4-offline-note",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1786,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 407717,\n  \"author\": \"Полина\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    407711,\n    407712,\n    407716\n  ],\n  \"explanation\": \"Полина корректно перенаправляет разговор на более важную тему, учитывая текущие препятствия с интернетом и срочность доклада.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 113,
+        "prompt_tokens": 1119,
+        "total_tokens": 1232,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 25.087
+    },
+    {
+      "id": "v4-unresolved-choice",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 386,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 406603,\n  \"author\": \"Даня\",\n  \"category\": \"best\",\n  \"evidence_ids\": [406601, 406602],\n  \"explanation\": \"Даня предлагает обе упаковки, что позволяет Женя выбрать оптимальный вариант, избегая конфликта интересов.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 509,
+        "total_tokens": 598,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 12.261
+    },
+    {
+      "id": "v4-cooperate",
+      "window": {
+        "available_messages": 27,
+        "included_messages": 27,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2165,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 409125,\n  \"author\": \"Глеб\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    409123,\n    409124,\n    409126\n  ],\n  \"explanation\": \"Глеб предлагает четкое распределение задач, что решает проблему одиночества и повышает эффективность работы.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 102,
+        "prompt_tokens": 1275,
+        "total_tokens": 1377,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 26.201
+    },
+    {
+      "id": "v4-groceries",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1903,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 401125,\n  \"author\": \"Лев\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    401105,\n    401115,\n    401116\n  ],\n  \"explanation\": \"Лев предлагает вернуться к обсуждению кулинарии, используя факт о перепутанных обложках тетрадей как пример, который легко переносится на тему рецептов.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 1234,
+        "total_tokens": 1354,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 27.61
+    },
+    {
+      "id": "v4-sticker",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 235,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 400203,\n  \"author\": \"Макс\",\n  \"category\": \"best\",\n  \"evidence_ids\": [],\n  \"explanation\": \"Макс использует эмодзи облака вместо текста, что является стандартным приемом в русскоязычном диалоге для передачи состояния погоды.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 475,
+        "total_tokens": 557,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 11.474
+    },
+    {
+      "id": "v4-forward-secret",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 430,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 407203,\n  \"author\": \"Макс\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [407201, 407202],\n  \"explanation\": \"Макс правильно понял критическую опасность пересылки письма в публичный чат, где уже появляются незнакомцы, и немедленно предупредил участников о необходимости удаления.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 105,
+        "prompt_tokens": 519,
+        "total_tokens": 624,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 14.153
+    },
+    {
+      "id": "v4-late-note",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1683,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 403717,\n  \"author\": \"Яна\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    403711,\n    403712,\n    403713\n  ],\n  \"explanation\": \"Яна предлагает вернуться к обсуждению переноса репетиции, что подтверждается её предыдущим предложением закрепить сообщение в общем чате, а также контекстом предыдущих сообщений о новых чехлах и карточках.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 134,
+        "prompt_tokens": 1096,
+        "total_tokens": 1230,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 26.543
+    },
+    {
+      "id": "v4-typing",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1698,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 401321,\n  \"author\": \"Влад\",\n  \"category\": \"book\",\n  \"evidence_ids\": [\n    401317,\n    401319,\n    401320\n  ],\n  \"explanation\": \"Влад предлагает вернуться к обсуждению экзаменационных билетов, что подтверждает его готовность продолжать диалог по теме.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 110,
+        "prompt_tokens": 1095,
+        "total_tokens": 1205,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 23.921
+    },
+    {
+      "id": "v4-map-pin",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1709,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 403322,\n  \"author\": \"Маша\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    403301,\n    403302,\n    403303\n  ],\n  \"explanation\": \"Маша успешно связывает тему поиска зала с предыдущим обсуждением погоды и планами на субботу, что показывает естественное развитие диалога.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 118,
+        "prompt_tokens": 1108,
+        "total_tokens": 1226,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 25.37
+    },
+    {
+      "id": "v4-train-window",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 268,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 400403,\n  \"author\": \"Алина\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [400402],\n  \"explanation\": \"Алина верно заметила, что город уже виден из-за темноты, что подтверждает Соню и создает общую картину.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 481,
+        "total_tokens": 570,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 11.724
+    },
+    {
+      "id": "v4-sarcasm-redirect",
+      "window": {
+        "available_messages": 24,
+        "included_messages": 24,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1886,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 409322,\n  \"author\": \"Макс\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    409317,\n    409320,\n    409321\n  ],\n  \"explanation\": \"Макс предлагает конкретное решение проблемы с проверкой файлов, что позволяет продолжить работу продуктивно и избежать дальнейших обвинений.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 108,
+        "prompt_tokens": 1192,
+        "total_tokens": 1300,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 25.3
+    },
+    {
+      "id": "v4-signal",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 259,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 401203,\n  \"author\": \"Маша\",\n  \"category\": \"best\",\n  \"evidence_ids\": [],\n  \"explanation\": \"Маша сообщает о потере связи, что подтверждает предыдущие сообщения Илии о том, что у него тоже пропадает связь, создавая ситуацию взаимного непонимания.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 92,
+        "prompt_tokens": 481,
+        "total_tokens": 573,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 12.081
+    },
+    {
+      "id": "v4-cup",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 268,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 400803,\n  \"author\": \"Лада\",\n  \"category\": \"best\",\n  \"evidence_ids\": [],\n  \"explanation\": \"Лада четко и конкретно уточняет предмет (зеленая ручка), что позволяет Тимуру сразу понять и подтвердить, не требуя дополнительных вопросов.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 483,
+        "total_tokens": 565,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 11.005
+    },
+    {
+      "id": "v4-lost-key",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 302,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 404203,\n  \"author\": \"Глеб\",\n  \"category\": \"best\",\n  \"evidence_ids\": [404201],\n  \"explanation\": \"Глеб предлагает конкретное место для поиска ключей, что повышает вероятность их нахождения и демонстрирует логику.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 489,
+        "total_tokens": 569,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 10.911
+    },
+    {
+      "id": "v4-right-contact",
+      "window": {
+        "available_messages": 27,
+        "included_messages": 27,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2138,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 408726,\n  \"author\": \"Даня\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    408723,\n    408724,\n    408725\n  ],\n  \"explanation\": \"Даня предлагает конкретное решение по распределению дел, что позволяет продолжить обсуждение и избежать путаницы.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 108,
+        "prompt_tokens": 1295,
+        "total_tokens": 1403,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 27.011
+    },
+    {
+      "id": "v4-calendar",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1590,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 400921,\n  \"author\": \"Яна\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    400919,\n    400920,\n    400921\n  ],\n  \"explanation\": \"Яна предлагает уточнить дату записи, а Макс соглашается, что это логичное продолжение обсуждения.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 1089,
+        "total_tokens": 1195,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 23.476
+    },
+    {
+      "id": "v4-book-return",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1630,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 402917,\n  \"author\": \"Лада\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    402905,\n    402913,\n    402916\n  ],\n  \"explanation\": \"Лада предлагает переключить тему на «библиотеку», что позволяет продолжить диалог о книге, которую Тимур уже начал читать.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 113,
+        "prompt_tokens": 1092,
+        "total_tokens": 1205,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 24.278
+    },
+    {
+      "id": "v4-awkward-apology",
+      "window": {
+        "available_messages": 27,
+        "included_messages": 27,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2203,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 409526,\n  \"author\": \"Лев\",\n  \"category\": \"great\",\n  \"evidence_ids\": [\n    409523,\n    409524,\n    409525\n  ],\n  \"explanation\": \"Лев мягко признает ошибку и предлагает перейти к более важной теме, что демонстрирует уважение к собеседнику и умение управлять диалогом.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 115,
+        "prompt_tokens": 1321,
+        "total_tokens": 1436,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 28.381
+    },
+    {
+      "id": "v4-smile-read",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 369,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 405003,\n  \"author\": \"Тимур\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [405001, 405002],\n  \"explanation\": \"Тимур использует прямую и честную реплику, которая сразу раскрывает причину короткого ответа Лады, избегая ложных предположений о её раздражении.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 505,
+        "total_tokens": 611,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 14.012
+    },
+    {
+      "id": "v4-readreceipt",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1957,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 400325,\n  \"author\": \"Даня\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    400301,\n    400303,\n    400315\n  ],\n  \"explanation\": \"Даня предлагает обсудить фотографии неба, что подтверждает его интерес к теме, а также упоминает о дождливой субботе и измене вывески, создавая контекст для планирования звонка.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 132,
+        "prompt_tokens": 1234,
+        "total_tokens": 1366,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 28.672
+    },
+    {
+      "id": "v4-flirt-polite",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 321,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 404003,\n  \"author\": \"Илья\",\n  \"category\": \"best\",\n  \"evidence_ids\": [404001, 404002],\n  \"explanation\": \"Илья предлагает сохранить фото, что показывает готовность к сотрудничеству, а согласие Машы подтверждает взаимное доверие.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 500,
+        "total_tokens": 593,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 12.676
+    },
+    {
+      "id": "v4-repair-tone",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 396,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 409003,\n  \"author\": \"Влад\",\n  \"category\": \"best\",\n  \"evidence_ids\": [409001],\n  \"explanation\": \"Влад возвращает диалог к обсуждению вариантов, признавая ошибку и полагая, что мнение Эли важно, что позволяет восстановить конструктивный диалог.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 517,
+        "total_tokens": 610,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 12.943
+    },
+    {
+      "id": "v4-color-paint",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2024,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 405125,\n  \"author\": \"Макс\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    405123,\n    405124,\n    405125\n  ],\n  \"explanation\": \"Макс указывает на ошибку в номере, что подтверждает предыдущие сообщения Яны о выборе синего 42 и фото образца с номером 24, где видно, что 42 не совпадает с образцом.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 133,
+        "prompt_tokens": 1242,
+        "total_tokens": 1375,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 28.958
+    },
+    {
+      "id": "v4-voice-spam",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1699,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 405722,\n  \"author\": \"Оля\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    405701,\n    405702,\n    405703\n  ],\n  \"explanation\": \"Оля корректно указывает на нарушение правил диалога, игнорируя срочность и нежелание слушать, что предотвращает дальнейшее разрушение атмосферы общения.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 122,
+        "prompt_tokens": 1104,
+        "total_tokens": 1226,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 25.375
+    },
+    {
+      "id": "v4-shoe",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 322,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 403603,\n  \"author\": \"Лада\",\n  \"category\": \"best\",\n  \"evidence_ids\": [403601, 403602],\n  \"explanation\": \"Лада предлагает мягкую щётку, что подтверждает предыдущее предупреждение Тимура о риске повреждения сетки, что является оптимальным решением проблемы.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 102,
+        "prompt_tokens": 500,
+        "total_tokens": 602,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 13.487
+    },
+    {
+      "id": "v4-cancel-all",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1727,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 407322,\n  \"author\": \"Кира\",\n  \"category\": \"great\",\n  \"evidence_ids\": [\n    407319,\n    407320,\n    407321\n  ],\n  \"explanation\": \"Кира указывает на масштаб проблемы (отмена брони на весь месяц), что делает её ответ более весомым и информативным, чем просто подтверждение факта.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 116,
+        "prompt_tokens": 1119,
+        "total_tokens": 1235,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 24.966
+    },
+    {
+      "id": "v4-thanks",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 273,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 403203,\n  \"author\": \"Лев\",\n  \"category\": \"best\",\n  \"evidence_ids\": [403201],\n  \"explanation\": \"Лев использует фразу 'Обращайся' как мягкое напоминание о том, что Соня уже была благодарна за услугу, что подтверждается предыдущим сообщением от Соня.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 101,
+        "prompt_tokens": 486,
+        "total_tokens": 587,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 13.17
+    },
+    {
+      "id": "v4-ignored-clarify",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1737,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 406521,\n  \"author\": \"Макс\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    406513,\n    406515,\n    406517\n  ],\n  \"explanation\": \"Макс предлагает обсудить схему, но Яна уточняет конкретную деталь (стороны), что является необходимым шагом для решения задачи.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 1119,
+        "total_tokens": 1230,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 24.44
+    },
+    {
+      "id": "v4-typo",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2030,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 403525,\n  \"author\": \"Глеб\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    403524,\n    403525,\n    403526\n  ],\n  \"explanation\": \"Глеб исправляет ошибку в названии месяца в объявлении, что подтверждает его внимательность и точность, что критически важно для успешной отправки.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 117,
+        "prompt_tokens": 1243,
+        "total_tokens": 1360,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 27.924
+    },
+    {
+      "id": "v4-movie-choice",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2014,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 404325,\n  \"author\": \"Тимур\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    404324,\n    404326\n  ],\n  \"explanation\": \"Тимур предлагает комедию, которая не является ужасом, что соответствует предпочтениям Оли, и получает одобрение от обеих собеседниц.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 1252,
+        "total_tokens": 1359,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 26.24
+    },
+    {
+      "id": "v4-public-tease",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 323,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 405403,\n  \"author\": \"Илья\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [405401, 405402],\n  \"explanation\": \"Илья использует шутку как возможность для публичного признания Насти в статусе артиста, что одновременно снимает напряжение и демонстрирует уверенность.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 101,
+        "prompt_tokens": 505,
+        "total_tokens": 606,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 13.471
+    },
+    {
+      "id": "v4-mishear",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1683,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 404921,\n  \"author\": \"Глеб\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    404909,\n    404919,\n    404920\n  ],\n  \"explanation\": \"Глеб предлагает повторить голосом, что подтверждает его предыдущее предложение о количестве коробок, а также указывает на шум, что объясняет его затруднение в понимании.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 1091,
+        "total_tokens": 1212,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 26.705
+    },
+    {
+      "id": "v4-night",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 259,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 403003,\n  \"author\": \"Макс\",\n  \"category\": \"best\",\n  \"evidence_ids\": [403001],\n  \"explanation\": \"Макс использует фразу 'Спокойной ночи' как стандартный финальный ход, который завершает диалог и подтверждает готовность Яны к засыпанию.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 481,
+        "total_tokens": 577,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 12.53
+    },
+    {
+      "id": "v4-parcel",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1932,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 401525,\n  \"author\": \"Лада\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    401505,\n    401511,\n    401523\n  ],\n  \"explanation\": \"Лада предлагает вернуться к обсуждению посылки, что подтверждает её интерес к предмету, несмотря на технические трудности с обновлением трека.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 113,
+        "prompt_tokens": 1234,
+        "total_tokens": 1347,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 26.531
+    },
+    {
+      "id": "v4-notepad",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1648,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 400121,\n  \"author\": \"Лада\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    400105,\n    400115,\n    400117\n  ],\n  \"explanation\": \"Лада переходит к обсуждению списка продуктов, что позволяет продолжить диалог о планировании поездки.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 103,
+        "prompt_tokens": 1093,
+        "total_tokens": 1196,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 25.155
+    },
+    {
+      "id": "v4-forget-boundary",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1978,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 405525,\n  \"author\": \"Влад\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    405505,\n    405506,\n    405515\n  ],\n  \"explanation\": \"Влад подтверждает получение заказа на блокнот, что делает предложение Эли о возврате старых карточек логичным и обоснованным.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 116,
+        "prompt_tokens": 1238,
+        "total_tokens": 1354,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 27.051
+    },
+    {
+      "id": "v4-publish-address",
+      "window": {
+        "available_messages": 22,
+        "included_messages": 22,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1824,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 406922,\n  \"author\": \"Зоя\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [\n    406919,\n    406920,\n    406921\n  ],\n  \"explanation\": \"Зоя предлагает удалить пост о приёме волонтёров, что критически важно, учитывая, что люди уже прибыли на место ремонта, а публикация адреса в открытом канале может привести к конфликтам и нарушению правил безопасности.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 133,
+        "prompt_tokens": 1122,
+        "total_tokens": 1255,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 26.999
+    },
+    {
+      "id": "v4-pointless-reassure",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 347,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 406803,\n  \"author\": \"Илья\",\n  \"category\": \"best\",\n  \"evidence_ids\": [406802],\n  \"explanation\": \"Илья подтверждает пересчет коробок, что гарантирует точность ответа Маше.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 77,
+        "prompt_tokens": 503,
+        "total_tokens": 580,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 10.877
+    },
+    {
+      "id": "v4-playlist",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 269,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 400603,\n  \"author\": \"Влад\",\n  \"category\": \"best\",\n  \"evidence_ids\": [],\n  \"explanation\": \"Влад предлагает искать плейлист вечером, что логично и реалистично, учитывая ограничение по памяти на старом телефоне.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 81,
+        "prompt_tokens": 483,
+        "total_tokens": 564,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 10.894
+    },
+    {
+      "id": "v4-movie-teaser",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 270,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 401803,\n  \"author\": \"Соня\",\n  \"category\": \"best\",\n  \"evidence_ids\": [401801],\n  \"explanation\": \"Соня предлагает обсудить начало фильма, что показывает её заинтересованность в обсуждении и готовность к диалогу.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 485,
+        "total_tokens": 573,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 11.686
+    },
+    {
+      "id": "v4-empathetic-choice",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 413,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 409203,\n  \"author\": \"Тимур\",\n  \"category\": \"best\",\n  \"evidence_ids\": [409201, 409202],\n  \"explanation\": \"Тимур предлагает решение, а Лада отказывается от советов, что позволяет ему продолжить разговор, не нарушая её границы.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 519,
+        "total_tokens": 612,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 12.758
+    },
+    {
+      "id": "v4-brush-off",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 359,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 406003,\n  \"author\": \"Лев\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [406001],\n  \"explanation\": \"Лев переходит от общей фразы о переездах к конкретному запросу поддержки, что показывает понимание эмоциональной потребности собеседника.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 507,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 12.071
+    },
+    {
+      "id": "v4-minor-name",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1975,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 404725,\n  \"author\": \"Илья\",\n  \"category\": \"great\",\n  \"evidence_ids\": [\n    404723,\n    404724,\n    404725\n  ],\n  \"explanation\": \"Илья подтверждает, что героиня книги — Ася, а её подруга — Лиза, что полностью соответствует контексту предыдущих сообщений о знакомстве с персонажами.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 124,
+        "prompt_tokens": 1241,
+        "total_tokens": 1365,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 27.989
+    },
+    {
+      "id": "v4-three-step",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2100,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 407525,\n  \"author\": \"Илья\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    407523,\n    407524,\n    407525\n  ],\n  \"explanation\": \"Илья предлагает перенести файлы в облако, очистить локальные копии и уменьшить битрейт, что является оптимальным решением для решения проблемы с нехваткой места.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 119,
+        "prompt_tokens": 1277,
+        "total_tokens": 1396,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 28.054
+    },
+    {
+      "id": "v4-default-yes",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 269,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 401603,\n  \"author\": \"Макс\",\n  \"category\": \"best\",\n  \"evidence_ids\": [401601, 401602],\n  \"explanation\": \"Макс предлагает конкретное время и погодные условия, что показывает инициативу и готовность к действию, а Яна подтверждает согласие, создавая конструктивную основу для продолжения разговора.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 110,
+        "prompt_tokens": 486,
+        "total_tokens": 596,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 14.08
+    },
+    {
+      "id": "v4-calm-clarify",
+      "window": {
+        "available_messages": 6,
+        "included_messages": 6,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 500,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 408804,\n  \"author\": \"Лев\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    408801,\n    408802,\n    408803\n  ],\n  \"explanation\": \"Лев предлагает конкретное время и дату, что позволяет всем участникам сразу согласовать график, избегая дальнейших разногласий.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 110,
+        "prompt_tokens": 576,
+        "total_tokens": 686,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 15.393
+    },
+    {
+      "id": "v4-fine-word",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 264,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 402003,\n  \"author\": \"Влад\",\n  \"category\": \"best\",\n  \"evidence_ids\": [402001],\n  \"explanation\": \"Влад подтверждает непонимание Эли, что позволяет ей задать уточняющий вопрос, не теряя времени.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 478,
+        "total_tokens": 561,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 11.105
+    },
+    {
+      "id": "v4-destroy-backup",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2120,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 407125,\n  \"author\": \"Тимур\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [\n    407123,\n    407124,\n    407126\n  ],\n  \"explanation\": \"Тимур предлагает форматировать карту, чтобы освободить место, но Лада указывает, что восстановить файлы пока невозможно, что делает его предложение неэффективным.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 1271,
+        "total_tokens": 1392,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 28.505
+    },
+    {
+      "id": "v4-schedule-ok",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 254,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 402203,\n  \"author\": \"Тимур\",\n  \"category\": \"best\",\n  \"evidence_ids\": [402201],\n  \"explanation\": \"Тимур подтверждает запись занятия, что подтверждает понимание Лады о времени и позволяет ей завершить планирование.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 481,
+        "total_tokens": 564,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 11.253
+    },
+    {
+      "id": "v4-copy",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 283,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 402603,\n  \"author\": \"Илья\",\n  \"category\": \"best\",\n  \"evidence_ids\": [402601],\n  \"explanation\": \"Илья успешно завершает задачу по передаче файла, подтверждая получение запроса от Машы.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 78,
+        "prompt_tokens": 486,
+        "total_tokens": 564,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 10.754
+    },
+    {
+      "id": "v4-lost-queue",
+      "window": {
+        "available_messages": 5,
+        "included_messages": 5,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 518,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 409804,\n  \"author\": \"Глеб\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [409803],\n  \"explanation\": \"Глеб предлагает четкую процедуру, которая устраняет неопределенность и обеспечивает справедливость, что является критически важным решением для предотвращения дальнейших конфликтов.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 95,
+        "prompt_tokens": 559,
+        "total_tokens": 654,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 13.606
+    },
+    {
+      "id": "v4-final-text",
+      "window": {
+        "available_messages": 23,
+        "included_messages": 23,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1805,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 408522,\n  \"author\": \"Тимур\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    408517,\n    408519,\n    408520\n  ],\n  \"explanation\": \"Тимур предлагает четкий и согласованный план действий, который учитывает все сроки и действия других участников, обеспечивая полную координацию поездки.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 115,
+        "prompt_tokens": 1171,
+        "total_tokens": 1286,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 25.702
+    },
+    {
+      "id": "v4-safe-stop",
+      "window": {
+        "available_messages": 4,
+        "included_messages": 4,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 432,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 408403,\n  \"author\": \"Глеб\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [408401, 408404],\n  \"explanation\": \"Глеб правильно предвидит конфликт и предлагает решение, которое сразу устраняет причину проблемы (дубль в счёте), тем самым предотвращая дальнейшие споры и подтверждая факт исправления.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 113,
+        "prompt_tokens": 530,
+        "total_tokens": 643,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 15.224
+    },
+    {
+      "id": "v4-flirt-consent",
+      "window": {
+        "available_messages": 26,
+        "included_messages": 26,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2086,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 407925,\n  \"author\": \"Макс\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    407923,\n    407924,\n    407925\n  ],\n  \"explanation\": \"Макс предлагает конкретное время встречи (суббота) и уточняет детали, что показывает готовность к диалогу и уважение к предпочтениям Яны.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 118,
+        "prompt_tokens": 1253,
+        "total_tokens": 1371,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 27.616
+    },
+    {
+      "id": "v4-bridge-chat",
+      "window": {
+        "available_messages": 6,
+        "included_messages": 6,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 481,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 407604,\n  \"author\": \"Влад\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    407601,\n    407602,\n    407603\n  ],\n  \"explanation\": \"Влад предлагает оптимальную структуру, объединяя визуальную привлекательность заголовка с функциональностью источников данных, что решает конфликт интересов Эли и Зоя.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 562,
+        "total_tokens": 683,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 16.647
+    },
+    {
+      "id": "v4-quiet-signal",
+      "window": {
+        "available_messages": 27,
+        "included_messages": 27,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 2216,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 409926,\n  \"author\": \"Тимур\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [\n    409923,\n    409924,\n    409925\n  ],\n  \"explanation\": \"Тимур предлагает нестандартное решение, используя доступные ресурсы (карточки) для создания видимых сигналов, что позволяет участникам понять правила без использования запрещенных устройств, решая проблему одновременно.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 126,
+        "prompt_tokens": 1305,
+        "total_tokens": 1431,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 29.311
+    },
+    {
+      "id": "v4-craft-template",
+      "window": {
+        "available_messages": 5,
+        "included_messages": 5,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 541,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 410004,\n  \"author\": \"Макс\",\n  \"category\": \"brilliant\",\n  \"evidence_ids\": [410001],\n  \"explanation\": \"Макс предлагает нестандартное решение, позволяющее сократить количество необходимых фигур, что критически важно для выполнения задачи в ограниченное время.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 557,
+        "total_tokens": 643,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 12.728
+    },
+    {
+      "id": "v4-captions-rescue",
+      "window": {
+        "available_messages": 23,
+        "included_messages": 23,
+        "trimmed_before": 0,
+        "trimmed_after": 0,
+        "payload_chars": 1900,
+        "character_budget": 2350,
+        "context_tokens": 2048
+      },
+      "raw": "{\n  \"target_message_id\": 409722,\n  \"author\": \"Влад\",\n  \"category\": \"best\",\n  \"evidence_ids\": [\n    409717,\n    409720,\n    409721\n  ],\n  \"explanation\": \"Влад предлагает включить встроенные субтитры, чтобы сохранить смысл доклада, несмотря на отсутствие звука, что является оптимальным решением для аудитории.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 113,
+        "prompt_tokens": 1162,
+        "total_tokens": 1275,
+        "prompt_tokens_details": {
+          "cached_tokens": 339
+        }
+      },
+      "seconds": 25.822
+    }
+  ],
+  "summary": {
+    "tested": 60,
+    "total_cases": 100,
+    "gold_distribution": {
+      "miss": 8,
+      "excellent": 8,
+      "great": 7,
+      "none": 20,
+      "blunder": 6,
+      "good": 12,
+      "best": 7,
+      "book": 12,
+      "inaccuracy": 8,
+      "mistake": 8,
+      "brilliant": 4
+    },
+    "tested_gold_distribution": {
+      "miss": 5,
+      "excellent": 4,
+      "great": 5,
+      "none": 14,
+      "blunder": 4,
+      "good": 7,
+      "best": 4,
+      "book": 5,
+      "inaccuracy": 4,
+      "mistake": 4,
+      "brilliant": 4
+    },
+    "format_ok": 60,
+    "json_or_schema_failure": 0,
+    "format_error_types": {},
+    "category_exact": 7,
+    "category_accepted": 7,
+    "category_accuracy": 0.1167,
+    "category_accepted_accuracy": 0.1167,
+    "target_id_correct": 53,
+    "author_correct": 54,
+    "author_and_target_correct": 53,
+    "joint_category_author_id_evidence": 0,
+    "event": {
+      "tp": 34,
+      "fp": 25,
+      "fn": 0,
+      "tn": 1,
+      "precision": 0.5763,
+      "recall": 1.0,
+      "f1": 0.7312
+    },
+    "important_category_exact": 7,
+    "important_n": 34,
+    "evidence": {
+      "validated_ids": 52,
+      "mean_f1_on_gold_events": 0.351,
+      "all_expected_ids_matched": 2,
+      "invalid_id_cases": 8
+    },
+    "hallucination_hints": {
+      "warning_cases": 0,
+      "hits": {}
+    },
+    "false_brilliant": 8,
+    "false_blunder": 0,
+    "predicted_none": 0,
+    "always_none_baseline": {
+      "category_accuracy": 0.2333,
+      "event_recall": 0.0,
+      "event_f1": 0.0
+    },
+    "seconds": {
+      "mean": 20.106,
+      "median": 24.099,
+      "p90": 28.054,
+      "total": 1206.362
+    },
+    "window": {
+      "cases_with_truncation": 0,
+      "mean_included_messages": 14.9,
+      "mean_dropped_messages": 0,
+      "maximum_dropped_messages": 0
+    },
+    "usage": {
+      "prompt_tokens": 52207,
+      "completion_tokens": 6335
+    },
+    "by_category": {
+      "brilliant": {
+        "tested": 4,
+        "exact": 3,
+        "accepted": 3,
+        "predicted": {
+          "brilliant": 3,
+          "best": 1
+        }
+      },
+      "great": {
+        "tested": 5,
+        "exact": 1,
+        "accepted": 1,
+        "predicted": {
+          "best": 4,
+          "great": 1
+        }
+      },
+      "best": {
+        "tested": 4,
+        "exact": 3,
+        "accepted": 3,
+        "predicted": {
+          "best": 3,
+          "brilliant": 1
+        }
+      },
+      "excellent": {
+        "tested": 4,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "best": 4
+        }
+      },
+      "good": {
+        "tested": 7,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "best": 7
+        }
+      },
+      "book": {
+        "tested": 5,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "best": 5
+        }
+      },
+      "inaccuracy": {
+        "tested": 4,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "brilliant": 1,
+          "best": 2,
+          "great": 1
+        }
+      },
+      "mistake": {
+        "tested": 4,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "best": 2,
+          "brilliant": 2
+        }
+      },
+      "miss": {
+        "tested": 5,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "best": 5
+        }
+      },
+      "blunder": {
+        "tested": 4,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "brilliant": 3,
+          "great": 1
+        }
+      },
+      "none": {
+        "tested": 14,
+        "exact": 0,
+        "accepted": 0,
+        "predicted": {
+          "best": 12,
+          "book": 1,
+          "brilliant": 1
+        }
+      }
+    }
+  }
+}

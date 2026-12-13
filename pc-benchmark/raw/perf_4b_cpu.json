@@ -1,0 +1,162 @@
+{
+  "datetime_utc": "2026-12-10T22:04:27.147374+00:00",
+  "model": "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\models\\Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+  "backend": "cpu",
+  "command": [
+    "pc-benchmark\\engine\\cpu\\llama-bench.exe",
+    "-m",
+    "C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\android-benchmark\\models\\Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+    "-p",
+    "128",
+    "-n",
+    "32",
+    "-r",
+    "2",
+    "-t",
+    "6",
+    "-ngl",
+    "0",
+    "-o",
+    "json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 23.11,
+  "stopped_reason": null,
+  "gpu_before": {
+    "used_mib": 1264,
+    "free_mib": 4692,
+    "utilization_percent": 29
+  },
+  "gpu_peak_used_mib": 1265,
+  "gpu_min_free_mib": 4691,
+  "gpu_samples": [
+    {
+      "used_mib": 1264,
+      "free_mib": 4692,
+      "utilization_percent": 29,
+      "elapsed_seconds": 0.05
+    },
+    {
+      "used_mib": 1264,
+      "free_mib": 4692,
+      "utilization_percent": 28,
+      "elapsed_seconds": 1.16
+    },
+    {
+      "used_mib": 1265,
+      "free_mib": 4691,
+      "utilization_percent": 28,
+      "elapsed_seconds": 2.67
+    },
+    {
+      "used_mib": 1156,
+      "free_mib": 4800,
+      "utilization_percent": 23,
+      "elapsed_seconds": 3.74
+    },
+    {
+      "used_mib": 1174,
+      "free_mib": 4782,
+      "utilization_percent": 22,
+      "elapsed_seconds": 4.82
+    },
+    {
+      "used_mib": 1154,
+      "free_mib": 4802,
+      "utilization_percent": 22,
+      "elapsed_seconds": 6.03
+    },
+    {
+      "used_mib": 1155,
+      "free_mib": 4801,
+      "utilization_percent": 22,
+      "elapsed_seconds": 7.1
+    },
+    {
+      "used_mib": 1160,
+      "free_mib": 4796,
+      "utilization_percent": 22,
+      "elapsed_seconds": 8.16
+    },
+    {
+      "used_mib": 1158,
+      "free_mib": 4798,
+      "utilization_percent": 27,
+      "elapsed_seconds": 9.22
+    },
+    {
+      "used_mib": 1158,
+      "free_mib": 4798,
+      "utilization_percent": 28,
+      "elapsed_seconds": 10.29
+    },
+    {
+      "used_mib": 1084,
+      "free_mib": 4872,
+      "utilization_percent": 29,
+      "elapsed_seconds": 11.35
+    },
+    {
+      "used_mib": 1084,
+      "free_mib": 4872,
+      "utilization_percent": 28,
+      "elapsed_seconds": 12.43
+    },
+    {
+      "used_mib": 1027,
+      "free_mib": 4929,
+      "utilization_percent": 24,
+      "elapsed_seconds": 13.5
+    },
+    {
+      "used_mib": 1032,
+      "free_mib": 4924,
+      "utilization_percent": 23,
+      "elapsed_seconds": 14.58
+    },
+    {
+      "used_mib": 1042,
+      "free_mib": 4914,
+      "utilization_percent": 23,
+      "elapsed_seconds": 15.67
+    },
+    {
+      "used_mib": 1044,
+      "free_mib": 4912,
+      "utilization_percent": 23,
+      "elapsed_seconds": 16.73
+    },
+    {
+      "used_mib": 1053,
+      "free_mib": 4903,
+      "utilization_percent": 22,
+      "elapsed_seconds": 17.83
+    },
+    {
+      "used_mib": 1053,
+      "free_mib": 4903,
+      "utilization_percent": 27,
+      "elapsed_seconds": 18.92
+    },
+    {
+      "used_mib": 1053,
+      "free_mib": 4903,
+      "utilization_percent": 29,
+      "elapsed_seconds": 20.0
+    },
+    {
+      "used_mib": 1050,
+      "free_mib": 4906,
+      "utilization_percent": 28,
+      "elapsed_seconds": 21.07
+    },
+    {
+      "used_mib": 1052,
+      "free_mib": 4904,
+      "utilization_percent": 30,
+      "elapsed_seconds": 22.11
+    }
+  ],
+  "stdout": "[\n  {\n    \"build_commit\": \"ade310008\",\n    \"build_number\": 13146,\n    \"cpu_info\": \"11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz\",\n    \"gpu_info\": \"\",\n    \"backends\": \"CPU\",\n    \"model_filename\": \"C:\\\\Users\\\\\\USER\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\\\Documents\\\\Chat to Codex\\\\\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\\\android-benchmark\\\\models\\\\Qwen_Qwen3.5-4B-Q4_K_M.gguf\",\n    \"model_type\": \"qwen35 4B Q4_K - Medium\",\n    \"model_size\": 3002058752,\n    \"model_n_params\": 4326350848,\n    \"n_batch\": 2048,\n    \"n_ubatch\": 512,\n    \"n_threads\": 6,\n    \"cpu_mask\": \"0x0\",\n    \"cpu_strict\": false,\n    \"poll\": 50,\n    \"type_k\": \"f16\",\n    \"type_v\": \"f16\",\n    \"n_gpu_layers\": 0,\n    \"n_cpu_moe\": 0,\n    \"split_mode\": \"layer\",\n    \"main_gpu\": 0,\n    \"no_kv_offload\": false,\n    \"flash_attn\": -1,\n    \"devices\": \"auto\",\n    \"tensor_split\": \"0.00\",\n    \"tensor_buft_overrides\": \"none\",\n    \"load_mode\": \"auto\",\n    \"lazy_mode\": \"auto\",\n    \"embeddings\": false,\n    \"no_op_offload\": 0,\n    \"no_host\": false,\n    \"repack\": true,\n    \"fit_target\": 0,\n    \"fit_min_ctx\": 0,\n    \"n_prompt\": 128,\n    \"n_gen\": 0,\n    \"n_depth\": 0,\n    \"test_time\": \"2026-12-10T22:04:08Z\",\n    \"avg_ns\": 1614549250,\n    \"stddev_ns\": 163535060,\n    \"avg_ts\": 79.687865,\n    \"stddev_ts\": 8.071454,\n    \"samples_ns\": [ 1498912500, 1730186000 ],\n    \"samples_ts\": [ 85.3952, 73.9805 ]\n  },\n  {\n    \"build_commit\": \"ade310008\",\n    \"build_number\": 13146,\n    \"cpu_info\": \"11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz\",\n    \"gpu_info\": \"\",\n    \"backends\": \"CPU\",\n    \"model_filename\": \"C:\\\\Users\\\\\\USER\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\\\Documents\\\\Chat to Codex\\\\\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\ufffff\\\\android-benchmark\\\\models\\\\Qwen_Qwen3.5-4B-Q4_K_M.gguf\",\n    \"model_type\": \"qwen35 4B Q4_K - Medium\",\n    \"model_size\": 3002058752,\n    \"model_n_params\": 4326350848,\n    \"n_batch\": 2048,\n    \"n_ubatch\": 512,\n    \"n_threads\": 6,\n    \"cpu_mask\": \"0x0\",\n    \"cpu_strict\": false,\n    \"poll\": 50,\n    \"type_k\": \"f16\",\n    \"type_v\": \"f16\",\n    \"n_gpu_layers\": 0,\n    \"n_cpu_moe\": 0,\n    \"split_mode\": \"layer\",\n    \"main_gpu\": 0,\n    \"no_kv_offload\": false,\n    \"flash_attn\": -1,\n    \"devices\": \"auto\",\n    \"tensor_split\": \"0.00\",\n    \"tensor_buft_overrides\": \"none\",\n    \"load_mode\": \"auto\",\n    \"lazy_mode\": \"auto\",\n    \"embeddings\": false,\n    \"no_op_offload\": 0,\n    \"no_host\": false,\n    \"repack\": true,\n    \"fit_target\": 0,\n    \"fit_min_ctx\": 0,\n    \"n_prompt\": 0,\n    \"n_gen\": 32,\n    \"n_depth\": 0,\n    \"test_time\": \"2026-12-10T22:04:17Z\",\n    \"avg_ns\": 3769021050,\n    \"stddev_ns\": 309581319,\n    \"avg_ts\": 8.519006,\n    \"stddev_ts\": 0.699737,\n    \"samples_ns\": [ 3550114000, 3987928100 ],\n    \"samples_ts\": [ 9.0138, 8.02422 ]\n  }\n]\n",
+  "stderr": "load_backend: loaded RPC backend from C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\pc-benchmark\\engine\\cpu\\ggml-rpc.dll\nload_backend: loaded CPU backend from C:\\Users\\USER\\Documents\\Chat to Codex\\БРИИИЛИАНТ\\pc-benchmark\\engine\\cpu\\ggml-cpu-icelake.dll\n"
+}

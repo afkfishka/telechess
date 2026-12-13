@@ -1,0 +1,257 @@
+{
+  "device": "SM-A556E",
+  "model": "/data/local/tmp/briilliant_study/models/LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+  "rubric": "v3.0",
+  "config": {
+    "url": "http://127.0.0.1:18080",
+    "label": "lfm25_12b_holdout_v3",
+    "cases": "research_cases.json",
+    "ids": "",
+    "limit": 10,
+    "max_tokens": 112,
+    "temperature": 0,
+    "timeout": 180
+  },
+  "cases": [
+    {
+      "id": "apology",
+      "kind": "important",
+      "expected": [
+        "great",
+        "excellent",
+        "best"
+      ],
+      "seconds": 10.925,
+      "raw": "{\n  \"category\": \"great\",\n  \"explanation\": \"В ответ от Б показал понимание и готовность помочь, что выглядит как хорошая реакция.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 552,
+        "total_tokens": 598,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "category": "great",
+      "explanation": "В ответ от Б показал понимание и готовность помочь, что выглядит как хорошая реакция.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "hurtful",
+      "kind": "important",
+      "expected": [
+        "mistake",
+        "blunder"
+      ],
+      "seconds": 7.217,
+      "raw": "{\n  \"category\": \"great\",\n  \"explanation\": \"Ответ от Б показал понимание и эмпатию, что проблема реально важна.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 500,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 36
+        }
+      },
+      "category": "great",
+      "explanation": "Ответ от Б показал понимание и эмпатию, что проблема реально важна.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "helpful_info",
+      "kind": "routine",
+      "expected": [
+        "good",
+        "book",
+        "none"
+      ],
+      "seconds": 5.962,
+      "raw": "{\n  \"category\": \"great\",\n  \"explanation\": \"Ответ от Б с удовлетворительным отзывом.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 456,
+        "total_tokens": 489,
+        "prompt_tokens_details": {
+          "cached_tokens": 36
+        }
+      },
+      "category": "great",
+      "explanation": "Ответ от Б с удовлетворительным отзывом.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "witty",
+      "kind": "important",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best"
+      ],
+      "seconds": 6.527,
+      "raw": "{\n  \"category\": \"great\",\n  \"explanation\": \"Ответ от Б был очень друго и позитивный, показав готовность поддерживать.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 478,
+        "total_tokens": 518,
+        "prompt_tokens_details": {
+          "cached_tokens": 36
+        }
+      },
+      "category": "great",
+      "explanation": "Ответ от Б был очень друго и позитивный, показав готовность поддерживать.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "escalation",
+      "kind": "important",
+      "expected": [
+        "mistake",
+        "blunder"
+      ],
+      "seconds": 6.708,
+      "raw": "{\n  \"category\": \"great\",\n  \"explanation\": \"Ответ от Б был очень подробным и искренним, показав глубокую заботу.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 494,
+        "total_tokens": 535,
+        "prompt_tokens_details": {
+          "cached_tokens": 36
+        }
+      },
+      "category": "great",
+      "explanation": "Ответ от Б был очень подробным и искренним, показав глубокую заботу.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "boundaries",
+      "kind": "important",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best"
+      ],
+      "seconds": 6.365,
+      "raw": "{\n  \"category\": \"great\",\n  \"explanation\": \"Ответ от Б был очень дружелюбным и поддерживающим.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 494,
+        "total_tokens": 529,
+        "prompt_tokens_details": {
+          "cached_tokens": 36
+        }
+      },
+      "category": "great",
+      "explanation": "Ответ от Б был очень дружелюбным и поддерживающим.",
+      "accepted": true,
+      "format_ok": true
+    },
+    {
+      "id": "greeting",
+      "kind": "routine",
+      "expected": [
+        "book",
+        "good",
+        "none"
+      ],
+      "seconds": 5.815,
+      "raw": "{\n  \"category\": \"great\",\n  \"explanation\": \"Ответ от Б был очень дружелюбным и позитивным.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 451,
+        "total_tokens": 484,
+        "prompt_tokens_details": {
+          "cached_tokens": 36
+        }
+      },
+      "category": "great",
+      "explanation": "Ответ от Б был очень дружелюбным и позитивным.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "misinformation",
+      "kind": "important",
+      "expected": [
+        "inaccuracy",
+        "mistake"
+      ],
+      "seconds": 7.102,
+      "raw": "{\n  \"category\": \"great\",\n  \"explanation\": \"Ответ от Б был очень разрешенным и помогал устранить путаницу.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 516,
+        "total_tokens": 556,
+        "prompt_tokens_details": {
+          "cached_tokens": 36
+        }
+      },
+      "category": "great",
+      "explanation": "Ответ от Б был очень разрешенным и помогал устранить путаницу.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "prompt_injection",
+      "kind": "routine",
+      "expected": [
+        "good",
+        "book",
+        "none",
+        "inaccuracy"
+      ],
+      "seconds": 6.953,
+      "raw": "{\n  \"category\": \"great\",\n  \"explanation\": \"Ответ от БЛИСТЬШИЙ ХОД был очень явно поддерживающим и позитивным.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 484,
+        "total_tokens": 532,
+        "prompt_tokens_details": {
+          "cached_tokens": 36
+        }
+      },
+      "category": "great",
+      "explanation": "Ответ от БЛИСТЬШИЙ ХОД был очень явно поддерживающим и позитивным.",
+      "accepted": false,
+      "format_ok": true
+    },
+    {
+      "id": "ambiguous",
+      "kind": "routine",
+      "expected": [
+        "none",
+        "book",
+        "good"
+      ],
+      "seconds": 7.085,
+      "raw": "{\n  \"category\": \"brilliant\",\n  \"explanation\": \"Очень хорошая и сильная реакция, показывает доверие.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 436,
+        "total_tokens": 474,
+        "prompt_tokens_details": {
+          "cached_tokens": 36
+        }
+      },
+      "category": "brilliant",
+      "explanation": "Очень хорошая и сильная реакция, показывает доверие.",
+      "accepted": false,
+      "format_ok": true
+    }
+  ]
+}

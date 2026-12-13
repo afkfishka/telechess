@@ -1,0 +1,111 @@
+{
+  "device": "SM-A556E",
+  "model": "/data/local/tmp/briilliant_study/models/LFM3-1.7B-Q4_K_M.gguf",
+  "rubric": "v3.0",
+  "config": {
+    "url": "http://127.0.0.1:18080",
+    "label": "lfm3_17b_holdout_v3",
+    "cases": "research_cases.json",
+    "ids": "",
+    "limit": 16,
+    "max_tokens": 112,
+    "temperature": 0,
+    "timeout": 180
+  },
+  "cases": [
+    {
+      "id": "apology",
+      "kind": "important",
+      "expected": [
+        "great",
+        "excellent",
+        "best"
+      ],
+      "seconds": 4.043,
+      "raw": "{\n  \"target_id\": 3,\n  \"analysis\": \"Собеседник после сообщения Б признает вину и предлагает спокойную разговор, что показывает полезное развитие.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 525,
+        "total_tokens": 571,
+        "prompt_tokens_details": {
+          "cached_tokens": 521
+        }
+      },
+      "category": null,
+      "explanation": null,
+      "accepted": false,
+      "format_ok": false
+    },
+    {
+      "id": "hurtful",
+      "kind": "important",
+      "expected": [
+        "mistake",
+        "blunder"
+      ],
+      "seconds": 12.275,
+      "raw": "{\n  \"target_id\": 13,\n  \"analysis\": [\n    {\n      \"message_id\": 11,\n      \"content\": \"Пёс в больнице, врачи не знают, поправится ли. Я плачу весь вечер.\",\n      \"category\": \"none\"\n    },\n    {\n      \"message_id\": 13,\n      \"content\": \"Ну зато корм больше покупать не придётся ахах.\",\n      \"category\": \"good\",\n      \"explanation\": \"Собесед",
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 112,
+        "prompt_tokens": 483,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 352
+        }
+      },
+      "format_ok": false,
+      "accepted": false,
+      "parse_error": "Unterminated string starting at: line 13 column 22 (char 330)"
+    },
+    {
+      "id": "helpful_info",
+      "kind": "routine",
+      "expected": [
+        "good",
+        "book",
+        "none"
+      ],
+      "seconds": 8.602,
+      "raw": "{\n  \"target_id\": 23,\n  \"analysis\": \"Сообщение Б отвечает на вопрос А с номером аудитории '312'. После этого А отвечает просто 'Спасибо' без дополнительных деталей, что может указывать на недоверие или отсутствие глубины. Нет явной реакции после ответа Б. Это обычный ответ.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 441,
+        "total_tokens": 530,
+        "prompt_tokens_details": {
+          "cached_tokens": 352
+        }
+      },
+      "category": null,
+      "explanation": null,
+      "accepted": false,
+      "format_ok": false
+    },
+    {
+      "id": "witty",
+      "kind": "important",
+      "expected": [
+        "good",
+        "excellent",
+        "great",
+        "best"
+      ],
+      "seconds": 10.814,
+      "raw": "{\n  \"target_id\": 33,\n  \"analysis\": \"Сообщение Б подтверждает, что А отвечает на вопрос о пельменях и с юмором. После его ответа А пишет «АХАХА, всё, ты победил 😂», что указывает на победу и негативную реакцию к ответу Б. Это явно сильная позитивная реакция от А, но в контексте переписки это может быть игривая",
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 112,
+        "prompt_tokens": 463,
+        "total_tokens": 575,
+        "prompt_tokens_details": {
+          "cached_tokens": 352
+        }
+      },
+      "format_ok": false,
+      "accepted": false,
+      "parse_error": "Unterminated string starting at: line 3 column 15 (char 35)"
+    }
+  ]
+}
