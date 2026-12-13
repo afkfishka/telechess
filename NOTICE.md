@@ -1,0 +1,3 @@
+# Upstream and third-party components
+
+Native C++ changes target metawka/exDesktop (https://github.com/metawka/exDesktop), tag v7.5.1.2, commit 448b689412e49a9d5eeec00c35c2723956aeb5db. The upstream GPLv3 license is included verbatim in LICENSES/exDesktop-GPL-3.0.txt and applies to the derivative native patch and header. Upstream project and dependency notices remain applicable. No third-party compiled executables, model weights or dependency archives are redistributed here. No separate license grant for unrelated original materials is asserted by this notice. Telegram, exDesktop and OpenAI are independent third-party projects/services.

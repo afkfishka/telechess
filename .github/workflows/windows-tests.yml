@@ -1,0 +1,16 @@
+name: Windows source checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -B telegram-integration/windows/build_plugin.py
+      - run: python -B telegram-integration/windows/build/launch_integrated_windows.py --synthetic

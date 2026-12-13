@@ -1,0 +1,825 @@
+diff --git a/Telegram/SourceFiles/data/data_session.cpp b/Telegram/SourceFiles/data/data_session.cpp
+index 43f6480..6784a44 100644
+--- a/Telegram/SourceFiles/data/data_session.cpp
++++ b/Telegram/SourceFiles/data/data_session.cpp
+@@ -2237,6 +2237,10 @@ void Session::notifyItemIdChange(IdChange event) {
+ 	_itemIdChanges.fire_copy(event);
+ 
+ 	if (item) {
++		// ID promotion must not repeat generic updateNewMessage hooks.
++		if (IsClientMsgId(event.oldId) && IsServerMsgId(event.newId.msg)) {
++			Exd::Plugins::NotifyBrilliantNewMessage(item);
++		}
+ 		const auto refreshViewDataId = [](not_null<ViewElement*> view) {
+ 			view->refreshDataId();
+ 		};
+@@ -2422,8 +2426,13 @@ const std::map<MsgId, QByteArray> &Session::exdDeletedFor(PeerId peerId) {
+ }
+ 
+ void Session::exdMarkDeleted(FullMsgId id) {
++	const auto alreadyDeleted = exdIsDeleted(id);
+ 	_exdDeleted.emplace(id);
+ 	if (const auto item = message(id)) {
++		if (!alreadyDeleted) {
++			// A retained deleted message does not pass unregisterMessage.
++			Exd::Plugins::NotifyBrilliantMessageRemoved(item);
++		}
+ 		const auto history = item->history();
+ 		const auto topic = item->topic();
+ 		if (item->isUnreadMention()) {
+@@ -3486,6 +3495,7 @@ void Session::updateEditedMessage(const MTPMessage &data) {
+ 	}, [&](const auto &data) {
+ 		existing->applyEdition(HistoryMessageEdition(_session, data));
+ 	});
++	Exd::Plugins::NotifyMessageEdited(not_null<HistoryItem*>(existing));
+ }
+ 
+ void Session::processMessages(
+diff --git a/Telegram/SourceFiles/exd/exd_plugins.cpp b/Telegram/SourceFiles/exd/exd_plugins.cpp
+index 7782b81..6a2e8e9 100644
+--- a/Telegram/SourceFiles/exd/exd_plugins.cpp
++++ b/Telegram/SourceFiles/exd/exd_plugins.cpp
+@@ -1,4 +1,5 @@
+ #include "exd/exd_plugins.h"
++#include "exd/brilliant_shared_controller.h"
+ #include "exd/exd_crash_log.h"
+ #include "exd/exd_menu.h"
+ #include "exd/exd_plugins_ui.h"
+@@ -28,6 +29,7 @@
+ #include "exd/exd_plugin_webview.h"
+ #include "history/history.h"
+ #include "history/history_item.h"
++#include "history/view/history_view_element.h"
+ #include "lang/lang_keys.h"
+ #include "lang/lang_instance.h"
+ #include "main/main_session.h"
+@@ -98,6 +100,8 @@
+ #include <QtCore/QJsonArray>
+ #include <QtCore/QJsonDocument>
+ #include <QtCore/QTimer>
++#include <QtCore/QThread>
++#include <QtCore/QCoreApplication>
+ #include <QtCore/QMutex>
+ #include <QtCore/QSysInfo>
+ #include <QtNetwork/QNetworkInterface>
+@@ -107,6 +111,7 @@
+ 
+ namespace Exd::Plugins {
+ [[nodiscard]] QJsonObject MessageToJson(not_null<HistoryItem*> item);
++void QueueEvent(QJsonObject event);
+ 
+ struct ComposeField {
+ 	QPointer<QObject> guard;
+@@ -2718,6 +2723,147 @@ PyObject *NativeThemeColor(PyObject *self, PyObject *args) {
+ 	return PyLong_FromLongLong(Exd::Views::ThemeColor(QString::fromUtf8(name)));
+ }
+ 
++
++[[nodiscard]] PeerData *BrilliantResolvePeer(
++		not_null<Main::Session*> session,
++		int64 dialog) {
++	const auto peerId = Exd::Brilliant::PeerFromDialogKey(dialog);
++	return peerId ? session->data().peerLoaded(peerId) : nullptr;
++}
++
++[[nodiscard]] QJsonObject BrilliantMessageToJson(not_null<HistoryItem*> item) {
++	auto result = MessageToJson(item);
++	result.insert(u"id"_q, QString::number(item->id.bare));
++	result.insert(u"dialog_id"_q, QString::number(Exd::Brilliant::DialogKey(item->history()->peer)));
++	result.insert(u"author"_q, item->author()->name());
++	return result;
++}
++
++// SDK menu/install callbacks already run on the GUI thread. CRL's sync
++// always enqueues and waits on a semaphore, including on the calling thread.
++// Execute inline on GUI; worker repaint calls release the GIL before waiting.
++template <typename Callback>
++void BrilliantOnMain(Callback &&callback) {
++	if (QThread::currentThread() == QCoreApplication::instance()->thread()) {
++		callback();
++	} else {
++		crl::on_main_sync(std::forward<Callback>(callback));
++	}
++}
++
++PyObject *NativeSetBrilliantBadge(PyObject *self, PyObject *args) {
++	long long account = -1, dialog = 0, message = 0;
++	const char *category = nullptr, *explanation = nullptr;
++	if (!PyArg_ParseTuple(args, "LLLss", &account, &dialog, &message, &category, &explanation)) return nullptr;
++	if (account <= 0 || !Exd::Brilliant::PeerFromDialogKey(dialog) || !IsServerMsgId(MsgId(message))) return PyBool_FromLong(0);
++	const auto categoryValue = QString::fromUtf8(category);
++	const auto explanationValue = QString::fromUtf8(explanation);
++	Py_BEGIN_ALLOW_THREADS
++	BrilliantOnMain([=] {
++		const auto session = Exd::Brilliant::SessionForAccount(uint64(account));
++		if (!session) return;
++		const auto peer = BrilliantResolvePeer(session, dialog);
++		if (!peer) return;
++		const auto item = session->data().message(peer->id, MsgId(message));
++		// A retained deleted item can still have an in-flight local result.
++		if (item && session->data().exdIsDeleted(item->fullId()) && !categoryValue.isEmpty()) return;
++		Exd::Brilliant::SharedController::Instance().setBadge(
++			uint64(account), dialog, message, categoryValue, explanationValue);
++		if (item) {
++			session->data().requestItemResize(item);
++			session->data().requestItemRepaint(item);
++		}
++	});
++	Py_END_ALLOW_THREADS
++	return PyBool_FromLong(1);
++}
++
++PyObject *NativeSetBrilliantChatEnabled(PyObject *self, PyObject *args) {
++	long long account = -1, dialog = 0;
++	int enabled = 0;
++	if (!PyArg_ParseTuple(args, "LLp", &account, &dialog, &enabled)) return nullptr;
++	if (account <= 0 || !Exd::Brilliant::PeerFromDialogKey(dialog)) return PyBool_FromLong(0);
++	Py_BEGIN_ALLOW_THREADS
++	BrilliantOnMain([=] {
++		const auto session = Exd::Brilliant::SessionForAccount(uint64(account));
++		if (!session) return;
++		const auto removed = Exd::Brilliant::SharedController::Instance()
++			.setChatEnabled(uint64(account), dialog, enabled != 0);
++		const auto generation = Exd::Brilliant::SharedController::Instance()
++			.chatGeneration(uint64(account), dialog);
++		for (const auto &[badgeAccount, badgePeer, message] : removed) {
++			const auto badgeSession = Exd::Brilliant::SessionForAccount(badgeAccount);
++			if (!badgeSession) continue;
++			const auto badgePeerData = BrilliantResolvePeer(badgeSession, badgePeer);
++			const auto item = badgePeerData
++				? badgeSession->data().message(badgePeerData->id, MsgId(message))
++				: nullptr;
++			if (item) {
++				badgeSession->data().requestItemResize(item);
++				badgeSession->data().requestItemRepaint(item);
++			}
++		}
++		if (enabled) {
++			const auto peer = BrilliantResolvePeer(session, dialog);
++			const auto history = peer ? session->data().historyLoaded(peer->id) : nullptr;
++			if (history) {
++				if (const auto last = history->lastMessage()) {
++					if (const auto view = last->mainView()) {
++						auto messages = QJsonArray();
++						auto previous = std::vector<not_null<HistoryItem*>>();
++						for (auto cursor = view->previousDisplayedInBlocks();
++								cursor && previous.size() < 29;
++								cursor = cursor->previousDisplayedInBlocks()) {
++							previous.push_back(cursor->data());
++						}
++						const auto eligible = [](not_null<HistoryItem*> item) {
++							return IsServerMsgId(item->id) && item->isRegular() && !item->isService()
++								&& !item->history()->owner().exdIsDeleted(item->fullId());
++						};
++						for (auto i = previous.crbegin(); i != previous.crend(); ++i) {
++							if (eligible(*i)) messages.push_back(BrilliantMessageToJson(*i));
++						}
++						if (eligible(last)) messages.push_back(BrilliantMessageToJson(not_null<HistoryItem*>(last)));
++						QueueEvent(QJsonObject{
++							{ u"type"_q, u"update"_q },
++							{ u"name"_q, u"brilliantSeedContext"_q },
++							{ u"account"_q, Exd::Brilliant::AccountIndexFor(peer) },
++							{ u"brilliant_account"_q, QString::number(account) },
++							{ u"update"_q, QJsonObject{
++								{ u"dialog_id"_q, QString::number(dialog) },
++								{ u"messages"_q, messages },
++								{ u"optin_generation"_q, double(generation) },
++							} },
++						});
++					}
++				}
++			}
++		}
++	});
++	Py_END_ALLOW_THREADS
++	return PyBool_FromLong(1);
++}
++
++PyObject *NativeClearBrilliantBadges(PyObject *self, PyObject *args) {
++	Py_BEGIN_ALLOW_THREADS
++	BrilliantOnMain([] {
++		const auto removed = Exd::Brilliant::SharedController::Instance().clearAll();
++		for (const auto &[account, dialog, message] : removed) {
++			const auto session = Exd::Brilliant::SessionForAccount(account);
++			if (!session) continue;
++			const auto peer = BrilliantResolvePeer(session, dialog);
++			const auto item = peer ? session->data().message(peer->id, MsgId(message)) : nullptr;
++			if (item) {
++				session->data().requestItemResize(item);
++				session->data().requestItemRepaint(item);
++			}
++		}
++	});
++	Py_END_ALLOW_THREADS
++	return PyBool_FromLong(1);
++}
++
++
+ PyMethodDef NativeMethods[] = {
+ 	{ "log", NativeLog, METH_VARARGS, nullptr },
+ 	{ "toast", NativeToast, METH_VARARGS, nullptr },
+@@ -2761,6 +2907,9 @@ PyMethodDef NativeMethods[] = {
+ 	{ "cancel_request", NativeCancelRequest, METH_VARARGS, nullptr },
+ 	{ "compose_reply", NativeComposeReply, METH_VARARGS, nullptr },
+ 	{ "message_info", NativeMessageInfo, METH_VARARGS, nullptr },
++	{ "set_brilliant_badge", NativeSetBrilliantBadge, METH_VARARGS, nullptr },
++	{ "set_brilliant_chat_enabled", NativeSetBrilliantChatEnabled, METH_VARARGS, nullptr },
++	{ "clear_brilliant_badges", NativeClearBrilliantBadges, METH_NOARGS, nullptr },
+ 	{ "download_document", NativeDownloadDocument, METH_VARARGS, nullptr },
+ 	{ "document_state", NativeDocumentState, METH_VARARGS, nullptr },
+ 	{ "current_peer", NativeCurrentPeer, METH_VARARGS, nullptr },
+@@ -3505,6 +3654,43 @@ int ExportAll(const QString &folder) {
+ 
+ void QueueFlush();
+ 
++bool IsCurrentBrilliantEvent(const QJsonObject &event) {
++	const auto name = event.value(u"name"_q).toString();
++	if (name != u"brilliantSeedContext"_q
++		&& name != u"brilliantNewMessage"_q
++		&& name != u"brilliantMessageEdited"_q
++		&& name != u"brilliantMessageDeleted"_q) {
++		return true;
++	}
++	bool accountOk = false;
++	const auto account = event.value(u"brilliant_account"_q).toString().toULongLong(&accountOk);
++	const auto update = event.value(u"update"_q).toObject();
++	bool dialogOk = false;
++	const auto dialog = update.value(u"dialog_id"_q).toString().toLongLong(&dialogOk);
++	const auto generation = quint64(update.value(u"optin_generation"_q).toDouble());
++	const auto &registry = Exd::Brilliant::SharedController::Instance();
++	const auto session = accountOk && account != 0
++		? Exd::Brilliant::SessionForAccount(account)
++		: nullptr;
++	const auto peer = dialogOk ? Exd::Brilliant::PeerFromDialogKey(dialog) : PeerId();
++	const auto current = accountOk && dialogOk && account != 0
++		&& session && peer && generation != 0
++		&& registry.chatEnabled(account, dialog)
++		&& registry.chatGeneration(account, dialog) == generation;
++	if (!current || name == u"brilliantSeedContext"_q) return current;
++	bool messageOk = false;
++	const auto message = MsgId(update.value(u"id"_q).toString().toLongLong(&messageOk));
++	if (!messageOk || !IsServerMsgId(message)) return false;
++	if (name == u"brilliantNewMessage"_q) {
++		// A queued creation can outlive its item (delete before the next flush).
++		const auto item = session->data().message(peer, message);
++		return item && item->isRegular() && !item->isService()
++			&& !session->data().exdIsDeleted(item->fullId());
++	}
++	return true;
++}
++
++
+ void FlushEvents() {
+ 	auto &state = Instance();
+ 	state.flushScheduled = false;
+@@ -3515,6 +3701,19 @@ void FlushEvents() {
+ 		}
+ 		auto event = std::move(state.pendingEvents.front());
+ 		state.pendingEvents.pop_front();
++		if (!IsCurrentBrilliantEvent(event)) {
++			continue;
++		}
++		if (event.contains(u"brilliant_account"_q)) {
++			const auto stable = event.value(u"brilliant_account"_q).toString().toULongLong();
++			for (const auto &entry : Core::App().domain().accounts()) {
++				const auto session = entry.account->maybeSession();
++				if (session && session->uniqueId() == stable) {
++					event.insert(u"account"_q, entry.index);
++					break;
++				}
++			}
++		}
+ 		state.eventInFlight = true;
+ 		Call(u"event"_q, event);
+ 		state.eventInFlight = false;
+@@ -3540,37 +3739,125 @@ void QueueEvent(QJsonObject event) {
+ 	QueueFlush();
+ }
+ 
++void NotifyBrilliantMessageRemoved(not_null<HistoryItem*> item) {
++	if (!Instance().started || !IsServerMsgId(item->id)) return;
++	const auto accountIndex = Exd::Brilliant::AccountIndexFor(item);
++	if (accountIndex < 0) return;
++	const auto account = Exd::Brilliant::AccountKey(item);
++	const auto brilliantDialog = Exd::Brilliant::DialogKey(item->history()->peer);
++	auto &registry = Exd::Brilliant::SharedController::Instance();
++	if (registry.chatEnabled(account, brilliantDialog)) {
++		const auto hadBadge = registry.badgeFor(account, brilliantDialog, item->id.bare).has_value();
++		registry.setBadge(account, brilliantDialog, item->id.bare, QString(), QString());
++		auto &owner = item->history()->owner();
++		if (hadBadge && owner.exdIsDeleted(item->fullId())) {
++			owner.requestItemResize(item);
++			owner.requestItemRepaint(item);
++		}
++		QueueEvent(QJsonObject{
++			{ u"type"_q, u"update"_q },
++			{ u"name"_q, u"brilliantMessageDeleted"_q },
++			{ u"account"_q, accountIndex },
++			{ u"brilliant_account"_q, QString::number(account) },
++			{ u"update"_q, QJsonObject{
++				{ u"id"_q, QString::number(item->id.bare) },
++				{ u"dialog_id"_q, QString::number(brilliantDialog) },
++				{ u"optin_generation"_q, double(registry.chatGeneration(account, brilliantDialog)) },
++			} },
++		});
++	}
++}
++
+ void NotifyMessageRemoved(not_null<HistoryItem*> item) {
+ 	auto &state = Instance();
+-	if (!state.started || state.eventInFlight || !HasUiHook(u"messages_deleted"_q)) {
++	if (!state.started) {
+ 		return;
+ 	}
++	const auto accountIndex = Exd::Brilliant::AccountIndexFor(item);
++	if (accountIndex < 0) return;
++	const auto dialog = DialogId(item->history()->peer);
++	if (!state.eventInFlight && HasUiHook(u"messages_deleted"_q)) {
+ 	QueueEvent(QJsonObject{
+ 		{ u"type"_q, u"update"_q },
+ 		{ u"name"_q, u"updateDeleteMessages"_q },
+-		{ u"account"_q, 0 },
++		{ u"account"_q, accountIndex },
+ 		{ u"update"_q, QJsonObject{
+ 			{ u"id"_q, double(item->id.bare) },
+-			{ u"dialog_id"_q, double(DialogId(item->history()->peer)) },
++			{ u"dialog_id"_q, double(dialog) },
+ 		} },
+ 	});
++	}
++	// Retained deletions are delivered by exdMarkDeleted, not twice on unload.
++	if (!item->history()->owner().exdIsDeleted(item->fullId())) {
++		NotifyBrilliantMessageRemoved(item);
++	}
+ }
+ 
+ void NotifyNewMessage(not_null<HistoryItem*> item) {
+ 	RememberLoginCode(item);
+ 	auto &state = Instance();
+-	if (!state.started || state.eventInFlight) {
++	if (!state.started) {
+ 		return;
+ 	}
++	const auto accountIndex = Exd::Brilliant::AccountIndexFor(item);
++	if (accountIndex < 0) return;
+ 	const auto json = MessageToJson(item);
+-	state.recent.push_back(json);
+-	while (state.recent.size() > 500) {
+-		state.recent.pop_front();
++	if (!state.eventInFlight) {
++		state.recent.push_back(json);
++		while (state.recent.size() > 500) {
++			state.recent.pop_front();
++		}
++		QueueEvent(QJsonObject{
++			{ u"type"_q, u"update"_q },
++			{ u"name"_q, u"updateNewMessage"_q },
++			{ u"account"_q, accountIndex },
++			{ u"update"_q, json },
++		});
++	}
++	NotifyBrilliantNewMessage(item);
++}
++
++void NotifyBrilliantNewMessage(not_null<HistoryItem*> item) {
++	// Only server-confirmed regular messages enter the private analysis path.
++	if (!Instance().started || !IsServerMsgId(item->id)
++		|| !item->isRegular() || item->isService()
++		|| item->history()->owner().exdIsDeleted(item->fullId())) return;
++	const auto accountIndex = Exd::Brilliant::AccountIndexFor(item);
++	if (accountIndex < 0) return;
++	const auto account = Exd::Brilliant::AccountKey(item);
++	const auto brilliantDialog = Exd::Brilliant::DialogKey(item->history()->peer);
++	const auto &registry = Exd::Brilliant::SharedController::Instance();
++	if (registry.chatEnabled(account, brilliantDialog)) {
++		auto brilliantJson = BrilliantMessageToJson(item);
++		brilliantJson.insert(u"optin_generation"_q,
++			double(registry.chatGeneration(account, brilliantDialog)));
++		QueueEvent(QJsonObject{
++			{ u"type"_q, u"update"_q },
++			{ u"name"_q, u"brilliantNewMessage"_q },
++			{ u"account"_q, accountIndex },
++			{ u"brilliant_account"_q, QString::number(account) },
++			{ u"update"_q, brilliantJson },
++		});
+ 	}
++}
++
++void NotifyMessageEdited(not_null<HistoryItem*> item) {
++	auto &state = Instance();
++	if (!state.started || !IsServerMsgId(item->id)
++		|| item->history()->owner().exdIsDeleted(item->fullId())) return;
++	const auto accountIndex = Exd::Brilliant::AccountIndexFor(item);
++	const auto account = Exd::Brilliant::AccountKey(item);
++	const auto dialog = Exd::Brilliant::DialogKey(item->history()->peer);
++	const auto &registry = Exd::Brilliant::SharedController::Instance();
++	if (accountIndex < 0 || !registry.chatEnabled(account, dialog)) return;
++	auto json = BrilliantMessageToJson(item);
++	json.insert(u"optin_generation"_q,
++		double(registry.chatGeneration(account, dialog)));
+ 	QueueEvent(QJsonObject{
+ 		{ u"type"_q, u"update"_q },
+-		{ u"name"_q, u"updateNewMessage"_q },
+-		{ u"account"_q, 0 },
++		{ u"name"_q, u"brilliantMessageEdited"_q },
++		{ u"account"_q, accountIndex },
++		{ u"brilliant_account"_q, QString::number(account) },
+ 		{ u"update"_q, json },
+ 	});
+ }
+diff --git a/Telegram/SourceFiles/exd/exd_plugins.h b/Telegram/SourceFiles/exd/exd_plugins.h
+index 6a475e1..61d9436 100644
+--- a/Telegram/SourceFiles/exd/exd_plugins.h
++++ b/Telegram/SourceFiles/exd/exd_plugins.h
+@@ -71,7 +71,10 @@ QJsonValue SandboxQuery(
+ void ClickMenuItem(const QString &id, QJsonObject context);
+ 
+ void NotifyNewMessage(not_null<HistoryItem*> item);
++void NotifyBrilliantNewMessage(not_null<HistoryItem*> item);
++void NotifyBrilliantMessageRemoved(not_null<HistoryItem*> item);
+ void NotifyMessageRemoved(not_null<HistoryItem*> item);
++void NotifyMessageEdited(not_null<HistoryItem*> item);
+ void NotifyAppEvent(const QString &name);
+ void NotifyScreen(const QString &screen, int64 dialogId);
+ [[nodiscard]] bool InterceptLocalUrl(const QString &url);
+diff --git a/Telegram/SourceFiles/exd/exd_plugins_ui.cpp b/Telegram/SourceFiles/exd/exd_plugins_ui.cpp
+index 4409035..d9a3efb 100644
+--- a/Telegram/SourceFiles/exd/exd_plugins_ui.cpp
++++ b/Telegram/SourceFiles/exd/exd_plugins_ui.cpp
+@@ -30,8 +30,10 @@
+ #include "exd/exd_plugins.h"
+ #include "ui/painter.h"
+ #include "exd/exd_config.h"
++#include "exd/brilliant_shared_controller.h"
+ #include "history/history.h"
+ #include "history/history_item.h"
++#include "history/view/history_view_element.h"
+ #include "lang/lang_keys.h"
+ #include "lang/lang_instance.h"
+ #include "settings/settings_common.h"
+@@ -4148,12 +4150,53 @@ void AddChatMenuItems(
+ 		return;
+ 	}
+ 	const auto dialog = DialogId(peer);
++	const auto account = Exd::Brilliant::AccountIndexFor(peer);
++	const auto peerId = peer->id;
++	const auto sessionId = Exd::Brilliant::AccountKey(peer);
++	const auto brilliantDialog = Exd::Brilliant::DialogKey(peer);
+ 	for (const auto &item : MenuItems(u"chat_action_menu"_q)) {
+ 		const auto id = item.id;
+ 		add(item.text, [=] {
+-			ClickMenuItem(id, QJsonObject{
++			auto context = QJsonObject{
+ 				{ u"peer"_q, double(dialog) },
+-			});
++				{ u"account"_q, account },
++			};
++			if (id == u"brilliant.toggle_chat_mode"_q || id == u"brilliant.review_loaded_history"_q) {
++				if (account < 0 || !Exd::Brilliant::SessionForAccount(sessionId)) return;
++				context.insert(u"brilliant_account"_q, QString::number(sessionId));
++				context.insert(u"brilliant_dialog"_q, QString::number(brilliantDialog));
++			}
++			if (id == u"brilliant.review_loaded_history"_q) {
++				if (!Exd::Brilliant::SharedController::Instance().chatEnabled(sessionId, brilliantDialog)) return;
++				auto messages = QJsonArray();
++				for (const auto &entry : Core::App().domain().accounts()) {
++					if (entry.index != account) continue;
++					const auto session = entry.account->maybeSession();
++					if (!session || session->uniqueId() != sessionId) return;
++					const auto history = session->data().historyLoaded(peerId);
++					if (!history) return;
++					for (const auto &block : history->blocks) {
++						for (const auto &view : block->messages) {
++							const auto message = view->data();
++							if (message->isService() || !IsServerMsgId(message->id)
++								|| session->data().exdIsDeleted(message->fullId())
++								|| message->originalText().text.trimmed().isEmpty()) continue;
++							messages.push_back(QJsonObject{
++								{ u"id"_q, QString::number(message->id.bare) },
++								{ u"dialog_id"_q, QString::number(brilliantDialog) },
++								{ u"sender_id"_q, double(DialogId(message->author())) },
++								{ u"author"_q, message->author()->name() },
++								{ u"date"_q, double(message->date()) },
++								{ u"text"_q, message->originalText().text },
++							});
++						}
++					}
++					break;
++				}
++				if (messages.isEmpty()) return;
++				context.insert(u"messages"_q, messages);
++			}
++			ClickMenuItem(id, context);
+ 		});
+ 	}
+ }
+@@ -4198,14 +4241,81 @@ void AddMessageMenuItems(
+ 	const auto dialog = DialogId(item->history()->peer);
+ 	const auto messageId = item->id.bare;
+ 	const auto text = item->originalText().text;
+-	for (const auto &entry : MenuItems(u"message_context_menu"_q)) {
++	const auto entries = MenuItems(u"message_context_menu"_q);
++	const auto account = Exd::Brilliant::AccountIndexFor(item);
++	const auto sessionId = Exd::Brilliant::AccountKey(item);
++	const auto brilliantDialog = Exd::Brilliant::DialogKey(item->history()->peer);
++	const auto hasBrilliantAction = ranges::any_of(entries, [](const auto &entry) {
++		return entry.id == u"brilliant.review_selected_message"_q;
++	});
++	const auto captureContext = hasBrilliantAction
++		&& account >= 0
++		&& Exd::Brilliant::SharedController::Instance().chatEnabled(sessionId, brilliantDialog);
++	const auto menuGeneration = Exd::Brilliant::SharedController::Instance().chatGeneration(sessionId, brilliantDialog);
++	const auto toContextMessage = [](not_null<HistoryItem*> message) {
++		const auto from = message->from();
++		return QJsonObject{
++			{ u"id"_q, QString::number(message->id.bare) },
++			{ u"dialog_id"_q, QString::number(Exd::Brilliant::DialogKey(message->history()->peer)) },
++			{ u"sender_id"_q, double(from ? DialogId(from) : 0) },
++			{ u"author"_q, message->author()->name() },
++			{ u"date"_q, double(message->date()) },
++			{ u"text"_q, message->originalText().text },
++			{ u"service"_q, message->isService() },
++		};
++	};
++	for (const auto &entry : entries) {
+ 		const auto id = entry.id;
+ 		menu->addAction(entry.text, [=] {
+-			ClickMenuItem(id, QJsonObject{
++			auto context = QJsonObject{
+ 				{ u"peer"_q, double(dialog) },
++				{ u"account"_q, account },
+ 				{ u"message_id"_q, double(messageId) },
+ 				{ u"message_text"_q, text },
+-			});
++			};
++			if (id == u"brilliant.review_selected_message"_q) {
++				const auto &registry = Exd::Brilliant::SharedController::Instance();
++				if (!captureContext || !Exd::Brilliant::SessionForAccount(sessionId)
++					|| !registry.chatEnabled(sessionId, brilliantDialog)
++					|| registry.chatGeneration(sessionId, brilliantDialog) != menuGeneration) return;
++				const auto session = Exd::Brilliant::SessionForAccount(sessionId);
++				const auto selected = session->data().message(
++					Exd::Brilliant::PeerFromDialogKey(brilliantDialog), MsgId(messageId));
++				if (!selected || selected->isService() || !IsServerMsgId(selected->id)
++					|| session->data().exdIsDeleted(selected->fullId())) return;
++				auto historyContext = QJsonArray();
++				if (const auto view = selected->mainView()) {
++					auto previous = std::vector<not_null<HistoryItem*>>();
++					for (auto cursor = view->previousInBlocks(); cursor && previous.size() < 30;
++							cursor = cursor->previousInBlocks()) {
++						previous.push_back(cursor->data());
++					}
++					for (auto i = previous.crbegin(); i != previous.crend(); ++i) {
++						if (IsServerMsgId((*i)->id) && !(*i)->isService()
++							&& !session->data().exdIsDeleted((*i)->fullId())) {
++							historyContext.push_back(toContextMessage(*i));
++						}
++					}
++				}
++				historyContext.push_back(toContextMessage(selected));
++				if (const auto view = selected->mainView()) {
++					auto following = 0;
++					for (auto cursor = view->nextInBlocks(); cursor && following < 5;
++							cursor = cursor->nextInBlocks(), ++following) {
++						const auto message = cursor->data();
++						if (IsServerMsgId(message->id) && !message->isService()
++							&& !session->data().exdIsDeleted(message->fullId())) {
++							historyContext.push_back(toContextMessage(message));
++						}
++					}
++				}
++				context.insert(u"message_id"_q, QString::number(messageId));
++				context.insert(u"message_text"_q, selected->originalText().text);
++				context.insert(u"brilliant_account"_q, QString::number(sessionId));
++				context.insert(u"brilliant_dialog"_q, QString::number(brilliantDialog));
++				context.insert(u"messages"_q, historyContext);
++			}
++			ClickMenuItem(id, context);
+ 		}, &st::menuIconBotCommands);
+ 	}
+ }
+diff --git a/Telegram/SourceFiles/exd/python/extera_host.py b/Telegram/SourceFiles/exd/python/extera_host.py
+index ac0516c..1ec7607 100644
+--- a/Telegram/SourceFiles/exd/python/extera_host.py
++++ b/Telegram/SourceFiles/exd/python/extera_host.py
+@@ -902,7 +902,10 @@ def _menu_click(args):
+     if not record or not record.instance:
+         return False
+     context = dict(args.get("context") or {})
+-    context.setdefault("account", 0)
++    if "brilliant_account" in context and plugin_id != "brilliant_telegram_windows":
++        return False
++    import client_utils
++    context.setdefault("account", client_utils.get_selected_account())
+     context.setdefault("dialog_id", context.get("peer"))
+     try:
+         import _compat
+@@ -928,6 +931,11 @@ def _menu_click(args):
+         log(f"menu context failed:\n{traceback.format_exc(limit=3)}")
+     try:
+         with _plugin_context(plugin_id):
++            if plugin_id == "brilliant_telegram_windows" and str(args.get("id") or "").startswith("brilliant."):
++                if not _perm(plugin_id, "messages.read") or "brilliant_account" not in context or "brilliant_dialog" not in context:
++                    return False
++                context["account"] = context.pop("brilliant_account")
++                context["dialog_id"] = context.pop("brilliant_dialog")
+             record.instance._extera_dispatch_menu_click(args.get("id"), context)
+     except Exception:
+         log(f"[{plugin_id}] menu click failed:\n{traceback.format_exc(limit=4)}")
+@@ -1532,13 +1540,16 @@ def _event(args):
+         for record in _records.values():
+             if not record.instance:
+                 continue
++            if name in ("brilliantSeedContext", "brilliantNewMessage", "brilliantMessageEdited", "brilliantMessageDeleted"):
++                if record.id != "brilliant_telegram_windows" or not _perm(record.id, "messages.read"):
++                    continue
+             method = type(record.instance).on_update_hook
+             if method is base.BasePlugin.on_update_hook:
+                 continue
+             try:
+                 with client_utils.hook_scope(account):
+                     with _plugin_context(record.id):
+-                        record.instance.on_update_hook(name, account, update)
++                        record.instance.on_update_hook(name, args.get("brilliant_account", account), update)
+             except Exception:
+                 log(f"[{record.id}] update hook failed:\n{traceback.format_exc(limit=4)}")
+         return True
+diff --git a/Telegram/SourceFiles/history/view/history_view_message.cpp b/Telegram/SourceFiles/history/view/history_view_message.cpp
+index f589361..a9a5ad6 100644
+--- a/Telegram/SourceFiles/history/view/history_view_message.cpp
++++ b/Telegram/SourceFiles/history/view/history_view_message.cpp
+@@ -6,6 +6,8 @@ For license and copyright information please follow this link:
+ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ */
+ #include "history/view/history_view_message.h"
++#include "exd/brilliant_shared_controller.h"
++#include "exd/exd_plugins.h"
+ #include "ayu/features/message_shot/message_shot.h"
+ #include "exd/exd_flood.h"
+ 
+@@ -75,6 +77,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "ui/painter.h"
+ #include "ui/unread_badge.h"
+ #include "window/window_session_controller.h"
++#include <QtGui/QCursor>
++#include <QtWidgets/QToolTip>
+ 
+ #include "styles/style_chat.h"
+ #include "styles/style_chat_helpers.h"
+@@ -100,6 +104,72 @@ base::options::toggle UnlimitedMessageWidth({
+ 	.restartRequired = true,
+ });
+ 
++
++constexpr auto kBrilliantBadgeSize = 18;
++constexpr auto kBrilliantBadgeGap = 4;
++constexpr auto kBrilliantBadgeLane = kBrilliantBadgeSize + 2 * kBrilliantBadgeGap;
++[[nodiscard]] QRect BrilliantBadgeRect(
++		const QRect &bubble,
++		bool rightLayout,
++		int elementWidth,
++		int elementHeight) {
++	// This lane is reserved by marginBottom() for rated bubbles only.
++	// Keep it outside the bubble, keyboard, reactions and side actions.
++	constexpr auto kSize = kBrilliantBadgeSize;
++	constexpr auto kGap = kBrilliantBadgeGap;
++	constexpr auto kLane = kBrilliantBadgeLane;
++	if (elementWidth < kSize || elementHeight < kLane || bubble.isEmpty()) {
++		return QRect();
++	}
++	const auto x = std::clamp(
++		rightLayout ? bubble.left() : bubble.right() - kSize + 1,
++		0,
++		elementWidth - kSize);
++	const auto y = elementHeight - kLane + kGap;
++	if (y <= bubble.bottom()) return QRect();
++	return QRect(x, y, kSize, kSize);
++}
++[[nodiscard]] QString BrilliantBadgeSymbol(const QString &category) {
++	if (category == u"brilliant"_q) return u"!!"_q;
++	if (category == u"great"_q) return u"!"_q;
++	if (category == u"best"_q) return u"B"_q;
++	if (category == u"excellent"_q) return u"E"_q;
++	if (category == u"good"_q) return u"+"_q;
++	if (category == u"book"_q) return u"="_q;
++	if (category == u"inaccuracy"_q) return u"?!"_q;
++	if (category == u"mistake"_q) return u"?"_q;
++	if (category == u"miss"_q) return u"x"_q;
++	if (category == u"blunder"_q) return u"??"_q;
++	return QString();
++}
++[[nodiscard]] QColor BrilliantBadgeColor(const QString &category) {
++	if (category == u"brilliant"_q || category == u"best"_q) return QColor(0xB6, 0x9A, 0x62);
++	if (category == u"great"_q || category == u"excellent"_q) return QColor(0x57, 0xBC, 0x9D);
++	if (category == u"good"_q || category == u"book"_q) return QColor(0x91, 0x99, 0xAD);
++	if (category == u"inaccuracy"_q) return QColor(0xDF, 0xBF, 0x79);
++	if (category == u"mistake"_q || category == u"miss"_q) return QColor(0xDE, 0x99, 0x67);
++	return QColor(0xDF, 0x72, 0x76);
++}
++[[nodiscard]] QString BrilliantTooltipText(const QString &text) {
++	auto escaped = text.toHtmlEscaped();
++	escaped.replace(u"\n"_q, u"<br>"_q);
++	return u"<qt>"_q + escaped + u"</qt>"_q;
++}
++class BrilliantBadgeClickHandler final : public UrlClickHandler {
++public:
++	explicit BrilliantBadgeClickHandler(QString explanation)
++	: UrlClickHandler(u"brilliant://message-badge"_q, false)
++	, _explanation(std::move(explanation)) {
++	}
++	void onClick(ClickContext context) const override {
++		QToolTip::showText(QCursor::pos(), BrilliantTooltipText(_explanation));
++	}
++	QString tooltip() const override { return BrilliantTooltipText(_explanation); }
++	QString copyToClipboardContextItemText() const override { return QString(); }
++private:
++	const QString _explanation;
++};
++
+ constexpr auto kPlayStatusLimit = 2;
+ constexpr auto kMaxWidth = (1 << 16) - 1;
+ constexpr auto kMaxNiceToReadLines = 6;
+@@ -1835,6 +1905,14 @@ int Message::marginBottom() const {
+ 	if (const auto margins = Get<ViewAddedMargins>()) {
+ 		result += margins->bottom;
+ 	}
++	if (drawBubble()) {
++		const auto item = data();
++		const auto account = Exd::Brilliant::AccountKey(item);
++		if (account && Exd::Brilliant::SharedController::Instance().badgeFor(
++				account, Exd::Brilliant::DialogKey(item->history()->peer), item->id.bare)) {
++			result += kBrilliantBadgeLane;
++		}
++	}
+ 	return result;
+ }
+ 
+@@ -1851,6 +1929,14 @@ void Message::draw(Painter &p, const PaintContext &context) const {
+ 	}
+ 
+ 	const auto item = data();
++	const auto badgeAccount = Exd::Brilliant::AccountKey(item);
++	const auto badge = (badgeAccount != 0)
++		? Exd::Brilliant::SharedController::Instance().badgeFor(
++			badgeAccount, Exd::Brilliant::DialogKey(item->history()->peer), item->id.bare)
++		: std::nullopt;
++	const auto badgeRect = (badge && drawBubble())
++		? BrilliantBadgeRect(g, hasRightLayout(), width(), height())
++		: QRect();
+ 	const auto media = this->media();
+ 
+ 	const auto gestureShift = context.gestureHorizontal.visualTranslationFor(
+@@ -2427,6 +2513,16 @@ void Message::draw(Painter &p, const PaintContext &context) const {
+ 	} else if (!context.skipSelectionCheck) {
+ 		_selectionRoundCheckbox = nullptr;
+ 	}
++	if (badge && badgeRect.isValid() && context.clip.intersects(badgeRect)) {
++		p.save();
++		p.setPen(Qt::NoPen);
++		p.setBrush(BrilliantBadgeColor(badge->category));
++		p.drawEllipse(badgeRect);
++		p.setPen(Qt::white);
++		p.setFont(QFont(u"Segoe UI"_q, 8, QFont::Bold));
++		p.drawText(badgeRect, Qt::AlignCenter, BrilliantBadgeSymbol(badge->category));
++		p.restore();
++	}
+ }
+ 
+ void Message::paintCommentsButton(
+@@ -3461,6 +3557,15 @@ PointState Message::pointState(QPoint point) const {
+ 	if (g.width() < 1 || isHidden()) {
+ 		return PointState::Outside;
+ 	}
++	if (drawBubble()) {
++		const auto item = data();
++		const auto account = Exd::Brilliant::AccountKey(item);
++		if (account != 0) {
++			const auto badge = Exd::Brilliant::SharedController::Instance().badgeFor(
++				account, Exd::Brilliant::DialogKey(item->history()->peer), item->id.bare);
++			if (badge && BrilliantBadgeRect(g, hasRightLayout(), width(), height()).contains(point)) return PointState::Inside;
++		}
++	}
+ 
+ 	const auto media = this->media();
+ 	const auto reactionsInBubble = _reactions && embedReactionsInBubble();
+@@ -4148,6 +4253,20 @@ TextState Message::textState(
+ 	if (g.width() < 1 || isHidden()) {
+ 		return result;
+ 	}
++	if (drawBubble()) {
++		const auto account = Exd::Brilliant::AccountKey(item);
++		if (account != 0) {
++			const auto badge = Exd::Brilliant::SharedController::Instance().badgeFor(
++				account, Exd::Brilliant::DialogKey(item->history()->peer), item->id.bare);
++			if (badge && BrilliantBadgeRect(g, hasRightLayout(), width(), height()).contains(point)) {
++				result.link = std::make_shared<BrilliantBadgeClickHandler>(badge->explanation);
++				result.cursor = CursorState::Default;
++				result.customTooltip = true;
++				result.customTooltipText = BrilliantTooltipText(badge->explanation);
++				return result;
++			}
++		}
++	}
+ 
+ 	if (const auto service = Get<ServicePreMessage>()) {
+ 		result.link = service->textState(point, request, g);
